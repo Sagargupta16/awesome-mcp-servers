@@ -2,6 +2,41 @@
 
 Version headings below are documentation milestones. No git tag or GitHub release has been cut for any of them yet.
 
+## [2.12.1] - 2026-11-17
+
+### Fixed
+
+- The format comment was never posted. Its first live run (44042134942) logged "comment posted" on #375, but no comment appeared: the job had `pull-requests: read`, and GitHub refuses a comment on a pull request without pull request write access, while `format_comment.py` ignored the error. The job now has `pull-requests: write`, and a refused write fails the run with the status code instead of logging success.
+
+## [2.12.0] - 2026-11-17
+
+### Added
+
+- A failed `Validate format` check now explains itself on the pull request. `format-comment.yml` (`scripts/format_comment.py`) posts one comment listing the problems the pull request adds to `README.md`, with the `--fix` hint, rewrites it when a push changes them, and turns it into a short "passes now" note once they are fixed. Before this, the findings sat only in the check log, so a submitter whose row broke a format rule was never told why the check was red. It runs from main on `pull_request_target` and reads the pull request's README as text; nothing from the pull request executes.
+
+## [2.11.1] - 2026-11-14
+
+### Fixed
+
+- The link check accepts HTTP 401. A remote MCP endpoint answers a request without a token with 401, which CONTRIBUTING's hosted rule already counts as live, but the check failed HoneyVid's `/mcp` (#366) and the Kling plugin URL in main's Kling AI MCP description.
+
+### Removed
+
+- Three entries whose repositories are gone (404), which had failed main's daily link check since 2026-11-10: AgentReader (account `grokbot1233` deleted), MailVeri MCP (account `mailveri` deleted a day after it was listed) and UpRes MCP (`auroracapital/upres-cli` deleted).
+
+## [2.11.0] - 2026-11-10
+
+On 2026-11-10, 19 of the 31 open pull requests conflicted with `main`, and three starred ones sat unmerged for reasons that were not their authors' fault.
+
+### Changed
+
+- `validate.py --fix` pads every table to one shared width per column, the widest cell in the whole README (144, 80 and 17 characters today), instead of each table's own widest cell. A new row a little longer than its neighbours used to re-pad its whole table, and every open pull request adding to that table then conflicted. Now padding touches only new rows, unless one is wider than all 500-odd others. This one-time re-pad changes whitespace and separator dashes only; no entry changes.
+
+### Fixed
+
+- The star-check sweep now also runs every 6 hours, not only on dispatch. For a starrer's list-only pull request it arms auto-merge that a GitHub error left off (#312's run hit a 502) and re-runs, once, a check that failed on its first attempt (#341's link check hit a 504). A check that fails a second time is left for the author.
+- An issue filed through the API arrives without the `addition` label, so the form bot never saw six of them. Adding the label now starts the bot, when someone other than the author adds it, so a form's own label still cannot run it twice.
+
 ## [2.10.4] - 2026-11-01
 
 ### Added
