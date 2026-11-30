@@ -259,7 +259,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [urlhub](https://urlhub.cloud/docs?lang=en)                                                                                                      | Turn many links into one short shareable link with a QR code                     | Remote            |
 | [US Federal Holidays Business Days MCP](https://github.com/theluckystrike/us-federal-holidays-business-days-mcp)                                 | Exact US business days, OPM and Federal Reserve holidays and invoice due dates   | TypeScript        |
 | [viaSocket](https://github.com/walkover-mcp/viasocket)                                                                                           | Infrastructure for building apps and AI agents, with integrations and automation | Remote            |
-| [Worklittle Jobs](https://docs.worklittle.com/mcp)                                                                                               | Search 4M+ jobs with visa, salary and distance filters, and apply from chat      | Remote            |
+| [Worklittle Jobs](https://docs.worklittle.com/mcp)                                                                                               | Search 7.5M+ jobs with visa, salary and distance filters, and apply from chat    | Remote            |
 | [Zovo Time Tracker](https://github.com/theluckystrike/mcp-servers/tree/main/servers/time-tracker)                                                | Log hours per client and project, with daily and weekly reports and CSV export   | TypeScript        |
 
 ### Search & Knowledge
