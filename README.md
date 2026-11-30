@@ -540,6 +540,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [VideoGen MCP](https://videogen.io/videogen-mcp)                                                                                                 | Create and edit videos, images, voiceovers, music, and avatars                   | TypeScript        |
 | [Vidocu MCP](https://github.com/CommonNinja/vidocu-mcp-server)                                                                                   | Turn videos, PDFs and slides into subtitles, voiceovers, translations and docs   | Remote            |
 | [Webflow MCP](https://github.com/webflow/mcp-server)                                                                                             | Official Webflow server for sites, pages, CMS, and components                    | TypeScript        |
+| [Widejoin](https://widejoin.com/docs/connect/) | WordPress pages, 8 page builders, WooCommerce and SEO plugins, with undo | Remote |
 
 ### Testing & QA
 
