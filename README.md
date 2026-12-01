@@ -603,6 +603,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [usb-rea](https://github.com/emirmrkaljevic/usb-rea)                                                                                             | Infer USB gadget protocols from captures and generate a pyusb driver             | Python            |
 | [vet](https://github.com/safedep/vet)                                                                                                            | Dependency and malicious package scanning with an MCP server                     | Go                |
 | [vibe-shield](https://github.com/avivgerz-hue/vibe-shield)                                                                                       | Static security scanner with 92 rules for AI-generated TypeScript apps           | TypeScript        |
+| [Vouchity](https://www.vouchity.com/api-docs) | Trust scores and install-safety checks for MCP servers | Remote |
 
 ### Web Browsing & Scraping
 
