@@ -615,6 +615,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [vet](https://github.com/safedep/vet)                                                                                                            | Dependency and malicious package scanning with an MCP server                     | Go                |
 | [vibe-shield](https://github.com/avivgerz-hue/vibe-shield)                                                                                       | Static security scanner with 92 rules for AI-generated TypeScript apps           | TypeScript        |
 | [Vouchity](https://www.vouchity.com/api-docs) | Trust scores and install-safety checks for MCP servers | Remote |
+| [Soloknuckle](https://github.com/z99wE/soloknuckle) | Secret scanning, destructive-command blocking, and quality/test gates | TypeScript |
 
 ### Web Browsing & Scraping
 
