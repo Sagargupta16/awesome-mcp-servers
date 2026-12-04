@@ -973,6 +973,7 @@ but not all of resources and prompts.
 - [MCP Course (Hugging Face)](https://huggingface.co/learn/mcp-course) - Hugging Face course covering MCP theory, SDKs and deployment.
 - [MCP Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) - Security write-up on hidden instructions in MCP tool descriptions.
 - [Accounting MCP Servers: Xero, Odoo, NetSuite, Holded Setups](https://agentsfinance.io/mcp-servers-accounting-erp/) - Documented setups linking AI agents to accounting ERPs over MCP, with read and write tools and evidence levels marked.
+- [I Had My Own Security Tool Audited Before Opening It](https://basartuncay.github.io/notes/firebreak-six-reviews/) - Six independent reviews of an MCP security gateway and the bypasses they found.
 
 ## Videos
 
