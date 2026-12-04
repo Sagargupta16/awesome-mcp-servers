@@ -640,6 +640,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [ATS Career Site Jobs API](https://github.com/tikzyre8-cmyk/ats-jobs-extractor) | Extract job postings and salaries from Greenhouse, Lever and Ashby ATS APIs | Remote |
 | [2Captcha MCP](https://github.com/2captcha/2captcha-mcp)                                                                                         | Official 2Captcha web scraping, search, browser automation and CAPTCHA solving   | JavaScript        |
 | [Bright Data MCP](https://github.com/brightdata/brightdata-mcp)                                                                                  | Official Bright Data web search, scraping, and browser automation                | JavaScript        |
 | [Browser Tools MCP](https://github.com/AgentDeskAI/browser-tools-mcp)                                                                            | Read browser console logs, network traffic and DOM via a Chrome extension        | TypeScript        |
