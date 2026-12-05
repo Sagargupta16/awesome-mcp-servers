@@ -819,6 +819,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [App Store Tools by Volution Technology](https://volutiontechnology.com/apps/guides/app-store-mcp-in-claude-cursor-vs-code/) | App Store keyword ranks, reviews, top charts and app changes | Remote |
 | [App Store Reviews Pain Analyzer](https://github.com/little7-qaq/app-store-reviews-pain-analyzer)                                                  | Fetch Apple App Store reviews and cluster 1-3 star pain points and regressions   | JavaScript        |
 | [A/B Test Sample Size Calculator MCP](https://github.com/theluckystrike/ab-test-sample-size-calculator-mcp)                                      | A/B test sample size, duration, z-test, chi-square and Fisher exact tests        | TypeScript        |
 | [Ahel](https://github.com/ahel-technologies/ahel)                                                                                                | Company, people, SEO, social and EU register data for agents, pay per call       | Remote            |
