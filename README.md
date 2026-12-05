@@ -957,6 +957,7 @@ but not all of resources and prompts.
 | [VS Code + Claude](https://marketplace.visualstudio.com/items?itemName=Anthropic.claude-code)                                                    | Claude Code extension for VS Code                                                | Full              |
 | [Warp](https://www.warp.dev/)                                                                                                                    | AI terminal with an agent mode                                                   | Tools + resources |
 | [Windsurf](https://windsurf.com)                                                                                                                 | Windsurf AI IDE (formerly Codeium)                                               | Standard          |
+| [YPipe](https://ypipe.com/)                                                                                                                      | Local-first desktop & Docker MCP client for compact models with bundled runtimes | Standard          |
 | [Zed](https://zed.dev/)                                                                                                                          | High-performance code editor                                                     | Partial           |
 
 ## Tutorials & Articles
