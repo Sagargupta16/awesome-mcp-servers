@@ -403,6 +403,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Google Sheets MCP](https://github.com/xing5/mcp-google-sheets)                                                                                  | Create and edit Google Sheets spreadsheets via Google Drive                      | Python            |
 | [Markdownify MCP](https://github.com/zcaceres/markdownify-mcp)                                                                                   | Convert PDF, Office, audio and web files to Markdown                             | TypeScript        |
 | [OneDrive / SharePoint MCP](https://github.com/ftaricano/mcp-onedrive-sharepoint)                                                                | OneDrive and SharePoint document access                                          | TypeScript        |
+| [PDF Toolkit](https://github.com/apifymcpfactory-droid/mcp-factory-servers/tree/main/apify/pdf-toolkit) | Merge, split, compress, convert, rotate and watermark PDF files | Remote |
 | [S3 Tables MCP](https://github.com/awslabs/mcp/tree/main/src/s3-tables-mcp-server)                                                               | Official AWS S3 Tables                                                           | Python            |
 
 ### AI & ML
