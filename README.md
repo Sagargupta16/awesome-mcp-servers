@@ -363,6 +363,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [StormDue](https://stormdue.com/mcp)                                                                                                             | US industrial stormwater permit facts by state, duties and coverage              | Remote            |
 | [Tavily MCP](https://github.com/tavily-ai/tavily-mcp)                                                                                            | Tavily AI search for agents                                                      | JavaScript        |
 | [Vegetable Yield Percentage MCP](https://github.com/theluckystrike/vegetable-yield-percentage-mcp)                                               | Edible portion, trim waste and produce to buy from USDA refuse data              | TypeScript        |
+| [Wellnizz](https://wellnizz.com) | Free personal health MCP: blood labs, Levine PhenoAge, wearables & 1000G DNA | Remote |
 | [zodiak.info.pl](https://zodiak.info.pl/dla-ai)                                                                                                  | Astrology from astronomy: birth charts, transits, synastry, Vedic chart          | Remote            |
 
 ### Communication
