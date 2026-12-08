@@ -743,6 +743,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Video Frame Evidence](https://howthtechnologyfactory.pro/products/video-frame-evidence.html)                                                    | Check WebM frames at edit cues and export a timestamped contact sheet            | Remote            |
 | [YouTube MCP](https://github.com/ZubeidHendricks/youtube-mcp-server)                                                                             | YouTube API videos and analytics                                                 | TypeScript        |
 | [YouTube Transcript MCP](https://github.com/kimtaeyoon83/mcp-server-youtube-transcript)                                                          | Download YouTube video transcripts                                               | TypeScript        |
+| [Zadely](https://zadely.com/mcp-server/) | Search verified AI-made browser games and prepare indie submission drafts | Remote |
 
 ### Travel & Location
 
