@@ -669,6 +669,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 ### Security
 
+- [x402.fored.id](https://x402.fored.id/) - Hosted MCP server (`https://x402.fored.id/mcp`) and A2A 0.3.0 agent with 242 Base USDC x402 pay-per-call API routes for web security, TLS/DNS/SEO audits ([fored.id/audit](https://fored.id/audit)), and automated verification.
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
 | [AffixIO](https://www.affix-io.com/mcp/)                                                                                                         | Verification infrastructure: circuits, prove, verify and attestation             | Remote            |
