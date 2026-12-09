@@ -53,6 +53,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 ## Official
 
+- [OLEG Verification & Security Audit (x402 MCP)](https://github.com/foredstudio/oleg-x402-tools) - Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) with 90 Base USDC x402 v2 security, Web3, and DevSecOps audit endpoints ($0.02-$0.10/call) plus 86 free `sample_*` preview tools (live & approved on mcpservers.org).
 - [MCP Specification](https://modelcontextprotocol.io/specification) - The official protocol specification.
 - [MCP Servers (Reference)](https://github.com/modelcontextprotocol/servers) - Official reference server implementations (everything, fetch, filesystem, Git, memory, sequentialthinking, time).
 - [MCP Inspector](https://github.com/modelcontextprotocol/inspector) - Visual testing tool for MCP servers.
