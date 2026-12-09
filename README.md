@@ -764,10 +764,10 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [TMDB MCP](https://github.com/Laksh-star/mcp-server-tmdb)                                                                                        | The Movie Database (TMDB)                                                        | TypeScript        |
 | [Vertov](https://vertov.app/docs/mcp)                                                                                                            | Search recordings, read timestamped briefs, and upload existing videos           | Remote            |
 | [Video Frame Evidence](https://howthtechnologyfactory.pro/products/video-frame-evidence.html)                                                    | Check WebM frames at edit cues and export a timestamped contact sheet            | Remote            |
+| [video2mp4](https://video2mp4.com/mcp/) | Hosted Streamable HTTP (OAuth 2.1 / API key) server to inspect public video links across 10 platforms and issue MP4/MP3 download links (paid/gifted credits) | Remote |
 | [YouTube MCP](https://github.com/ZubeidHendricks/youtube-mcp-server)                                                                             | YouTube API videos and analytics                                                 | TypeScript        |
 | [YouTube Transcript MCP](https://github.com/kimtaeyoon83/mcp-server-youtube-transcript)                                                          | Download YouTube video transcripts                                               | TypeScript        |
 | [Zadely](https://zadely.com/mcp-server/) | Search verified AI-made browser games and prepare indie submission drafts | Remote |
-
 ### Travel & Location
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
