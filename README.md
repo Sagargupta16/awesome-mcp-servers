@@ -1027,6 +1027,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 ## Clients
 
+- [foredstudio/oleg-x402-tools](https://github.com/foredstudio/oleg-x402-tools) - Live Base USDC x402 v2.18 remote MCP server (`https://x402.fored.id/mcp`, 173 tools, 89 paid routes) for Clarity/Solidity/Soroban security audits, x402 facilitator conformance, OSV CVE scans, and TLS/HTTP audits.
 Support tiers reflect which MCP primitives each client implements, verified against its own docs:
 **Full** tools, resources, prompts, plus sampling or elicitation. **Standard** tools, resources and
 prompts. **Tools + resources** no prompts. **Tools only** tools alone. **Partial** tools plus some
