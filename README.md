@@ -606,6 +606,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [SolidPing MCP](https://github.com/fclairamb/solidping)                                                                                          | Official SolidPing uptime checks, incidents and status pages                     | Go                |
 | [VictoriaMetrics MCP](https://github.com/VictoriaMetrics/mcp-victoriametrics)                                                                    | Official VictoriaMetrics metrics and logs queries                                | Go                |
 | [Zabbix MCP](https://github.com/mpeirone/zabbix-mcp-server)                                                                                      | Zabbix monitoring hosts, triggers, problems and templates                        | Python            |
+| [Zabbix MCP Server (initMAX)](https://github.com/initMAX/zabbix-mcp-server)                                                                      | Self-hosted server for the complete Zabbix API, OAuth 2.1, read-only default     | Python            |
 
 ### Design & Creative
 
