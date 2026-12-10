@@ -497,9 +497,12 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Coinbase MCP](https://github.com/coinbase/agentkit)                                                                                             | Coinbase crypto trading and wallet                                               | TypeScript        |
 | [CoinGecko Long-Tail Agent](https://github.com/xgbtxy/coingecko-longtail-agent) | Long-tail token analytics and Solana Actions MCP server with x402 USDC | TypeScript |
 | [Contha](https://contha.com/ai)                                                                                                                  | Personal and small-business books, US tax and bills over OAuth                   | Remote            |
-| [CPI Inflation Calculator MCP](https://github.com/theluckystrike/cpi-inflation-calculator-mcp)                                                   | BLS CPI inflation from 1913, raise vs inflation and Social Security COLA         | TypeScript        |
+| [CPI Inflation Calculator MCP](https://github.om/theluckystrike/cpi-inflation-calculator-mcp)                                                   | BLS CPI inflation from 1913, raise vs inflation and Social Security COLA         | TypeScript        |
+
 | [CrowdWisdom Trading](https://github.com/CrowdWisdomTradingx402/crowdwisdomtrading-python)                                                       | Crowd sentiment score -100 to +100 and pro trader count per ticker, no key       | Remote            |
-| [Deep Blue Alpha](https://deepbluealpha.io/mcp)                                                                                                  | Ethereum whale moves, exchange flows and a daily whale index; no API key         | Remote            |
+
+|[Dark Money](https://github.com/jamesdamonstone/dark-money-mcp)|Cashback at 200+ stores: search programs and generate cashback links|TypeScript|
+|[Deep Blue Alpha](https://deepbluealpha.io/mcp)                                                                                                  | Ethereum whale moves, exchange flows and a daily whale index; no API key         | Remote            |
 | [DilutionScan](https://dilutionscan.com/ai-agents)                                                                                               | Small-cap dilution from SEC filings: warrants, ATMs, shelves, cash runway        | Remote            |
 | [DSCR Loan Calculator MCP](https://github.com/theluckystrike/dscr-loan-calculator-mcp)                                                           | DSCR, max loan, rent needed and amortization for rental property loans           | TypeScript        |
 | [EdgeRadar](https://github.com/ROy19012e/edgeradar)                                                                                              | Hyperliquid vs Binance L2 slippage traps & raw SEC Form 4 XML parser, no key     | Python            |
