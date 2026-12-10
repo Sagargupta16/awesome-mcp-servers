@@ -298,6 +298,8 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 ### Search & Knowledge
 
+- [AIDriveLab AI News](https://github.com/aidrivelab/ai-news-mcp) - Zero-auth remote MCP server (`https://ainews.pcfox.cn/api/mcp`) for real-time bilingual AI industry news, hot-topic clusters, and daily briefings.
+
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
 | [Aethel](https://aethel.pro/mcp)                                                                                                                 | What 42 companies' own pages say about their AI and video interviews             | Remote            |
