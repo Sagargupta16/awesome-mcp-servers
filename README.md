@@ -111,6 +111,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [US Building Permits & Form D MCP](https://github.com/luxiaolei/b2b-permits-formd-mcp-workflows)                                                 | US commercial permits, Texas business permits and SEC Form D KYB feeds via MCP   | Remote            |
 | [USPS Holiday Shipping Deadlines MCP](https://github.com/theluckystrike/usps-holiday-shipping-deadlines-mcp)                                     | USPS Christmas send-by dates by mail class, days left and APO/FPO dates          | TypeScript        |
 | [YunCMS](https://github.com/Yunsoft-Software/yuncms)                                                                                             | Inspect CMS schema and read or write collection data with YunCMS RBAC            | JavaScript        |
+| [Wattlas](https://wattlas.io/mcp/) | US data center projects, moratoriums, power markets and cited .gov filings | Remote |
 
 ### Developer Tools
 
