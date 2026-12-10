@@ -1140,6 +1140,7 @@ but not all of resources and prompts.
 - [Awesome Agent Skills](https://github.com/Sagargupta16/awesome-skills) - The sister list: Agent Skills, curated and checked by the same CI.
 - [TradingAIHub](https://tradingaihub.com) - Free directory of finance MCP servers, agent skills and APIs, re-checked weekly.
 - [AllMCPs](https://allmcps.com/) - Directory of 33,500 MCP servers with install configs and live health checks.
+- [OLEG x402 Tools](https://x402.fored.id) - Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`, Official MCP Registry `io.github.foredstudio/oleg-x402-tools`) offering pay-per-call Base USDC DNS/TLS, webhook, GitHub, SEO, and A2A audit tools.
 
 ---
 
