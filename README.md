@@ -194,6 +194,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Vicem](https://github.com/RAKKUNN/vicem)                                                                                                        | Context baton, 0-100% salience compaction, and lossless AST rehydration          | JavaScript        |
 | [Vulnify](https://github.com/vulnify/vulnify-mcp)                                                                                                | Runtime authorization for AI agent actions: ALLOW, REVIEW or BLOCK               | TypeScript        |
 | [XcodeBuildMCP](https://github.com/getsentry/MobileBuildMCP)                                                                                     | Build, run and debug Xcode iOS and macOS projects from an agent                  | TypeScript        |
+| [2027 AI API & SaaS Sunset Auditor MCP](https://github.com/jintao818/n8n-2027-api-sunset-auditor) | Audit n8n workflows and repos against 201 verified 2027 API deprecation & billing cutoffs (OpenAI, Meta Graph v21, Google Workspace MCP) | Python |
 
 ### Cloud & Infrastructure
 
@@ -581,6 +582,9 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Yahoo Finance MCP](https://github.com/Alex2Yang97/yahoo-finance-mcp)                                                                            | Stock data and financial info                                                    | Python            |
 | [Zerodha Kite MCP](https://github.com/zerodha/kite-mcp-server)                                                                                   | Official Zerodha Kite server for Indian holdings, orders and quotes              | Go                |
 | [Zovo Grant Finder](https://grant-finder.zovo.one/)                                                                                              | Search Grants.gov federal grants and export XLSX trackers and ICS deadlines      | Remote            |
+| [Etsy CSV & IRS Schedule C Reconciler MCP](https://github.com/jintao818/etsy-schedule-c-2026-reconciler-kit) | Reconcile Etsy Monthly Statement CSVs, audit 12%/15% Offsite Ads bleed, and export QuickBooks/Xero/Wave/Schedule C CSVs via Streamable HTTP MCP | Python |
+| [Stripe & Shopify 2026 Form 1099-K Reconciler MCP](https://github.com/jintao818/stripe-shopify-1099k-2026-kit) | Reconcile Stripe Balance Transactions & Shopify Payout CSVs against 2026 Form 1099-K Box 1a thresholds and hidden payment fees | Python |
+| [US SaaS Sales Tax Nexus & 2027 CA SB 122 MCP](https://github.com/jintao818/us-saas-sales-tax-2027-ca-sb122-kit) | Screen all 51 US jurisdictions for B2B SaaS taxability, economic nexus thresholds, and 2027 CA SB 122 seat apportionment | Python |
 
 ### Monitoring & Observability
 
