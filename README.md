@@ -796,6 +796,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [webfetch.run](https://webfetch.run/docs)                                                                                                        | Fetch JS-rendered pages as markdown, HTML or screenshots                         | Remote            |
 | [webmcp-gate](https://github.com/hon2be/webmcp-gate)                                                                                             | Call tools of a logged-in web app tab from your MCP agent, with in-page approval | TypeScript        |
 | [Xquik MCP](https://github.com/Xquik-dev/x-twitter-scraper)                                                                                      | X/Twitter search, profile tweets, posting, and media tools                       | TypeScript        |
+| [DiffPulse Core](https://github.com/Leet-Publishing-Inc/diffpulse-core) | Self-hosted SaaS pricing & changelog snapshot/diff MCP server and CLI with local history and robots.txt checks (zero API keys, MIT) | TypeScript |
 
 ### Media & Entertainment
 
