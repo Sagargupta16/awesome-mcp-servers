@@ -829,6 +829,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [YouTube MCP](https://github.com/ZubeidHendricks/youtube-mcp-server)                                                                             | YouTube API videos and analytics                                                 | TypeScript        |
 | [YouTube Transcript MCP](https://github.com/kimtaeyoon83/mcp-server-youtube-transcript)                                                          | Download YouTube video transcripts                                               | TypeScript        |
 | [Zadely](https://zadely.com/mcp-server/)                                                                                                         | Search verified AI-made browser games and prepare indie submission drafts        | Remote            |
+| [MediaScribe Core](https://github.com/Leet-Publishing-Inc/mediascribe-core) | Local podcast RSS inspector, faster-whisper (tiny/base int8) audio transcription & deterministic chapter digests (zero API keys, MIT) | Python |
 
 ### Travel & Location
 
