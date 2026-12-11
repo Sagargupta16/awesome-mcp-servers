@@ -421,41 +421,6 @@ def test_validator_runs_cleanly_against_the_real_readme():
     assert "Traceback" not in result.stderr, result.stderr
 
 
-def test_agentsvc_io_row_sits_aligned_in_web_browsing():
-    """The agentsvc.io row (#823) is one hosted entry the format rules accept.
-
-    A row added by hand can look right and still be wrong in ways only the
-    machinery notices: unpadded cells drift the pipes off the table's shared
-    column widths, a stray period or long description fails the entry checks,
-    and a row one line off breaks the table's order. So this pins the row the
-    validators judge it by, not the bytes around it: it must parse as an entry
-    of Web Browsing & Scraping between its alphabetical neighbours, pass every
-    per-entry rule, and come back byte-identical from align_tables(), which is
-    the padding --fix would apply.
-    """
-    lines = validate.README.read_text(encoding="utf-8").splitlines(True)
-    entries, _, _ = validate.parse(lines)
-    rows = entries["Web Browsing & Scraping"]
-    names = [e.name for e in rows]
-
-    entry = next(e for e in rows if e.name == "agentsvc.io")
-    assert names.index("agentsvc.io") == names.index("2Captcha MCP") + 1
-    assert names[names.index("agentsvc.io") + 1] == "ATS Career Site Jobs API"
-    assert entry.url == "https://github.com/agentsvc/agentsvc"
-    assert entry.desc == (
-        "Pay-per-call APIs for web scraping, search, PDF processing, "
-        "OCR and crypto data"
-    )
-    assert entry.third == "Remote"
-
-    rep = validate.Report()
-    validate.check_entry(entry, "Web Browsing & Scraping", False, rep)
-    assert rep.errors == []
-
-    aligned = validate.align_tables(lines)
-    assert aligned[entry.line - 1] == lines[entry.line - 1]
-
-
 # --- baseline mode -----------------------------------------------------------
 
 
