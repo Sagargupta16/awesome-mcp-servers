@@ -117,6 +117,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [500Toolbox](https://www.500toolbox.com/api/mcp) | 30 hosted utility tools with Bearer key authentication | Remote |
 | [AdaptOrch MCP](https://github.com/dmae97/Adaptorch-MCP)                                                                                         | DAG topology routing, multi-model synthesis and execution receipts               | Python            |
 | [Agent Nexus](https://github.com/Strategiumfinancepartner/AgentNexus)                                                                            | Discover APIs, MCP servers and CLIs with health and schema evidence              | TypeScript        |
 | [Agentlas OS](https://github.com/agentlas-ai/Agentlas-OS)                                                                                        | Portable agent teams and cross-host orchestration over MCP                       | Python            |
