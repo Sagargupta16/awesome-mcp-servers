@@ -609,6 +609,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Yahoo Finance MCP](https://github.com/Alex2Yang97/yahoo-finance-mcp)                                                                            | Stock data and financial info                                                    | Python            |
 | [Zerodha Kite MCP](https://github.com/zerodha/kite-mcp-server)                                                                                   | Official Zerodha Kite server for Indian holdings, orders and quotes              | Go                |
 | [Zovo Grant Finder](https://grant-finder.zovo.one/)                                                                                              | Search Grants.gov federal grants and export XLSX trackers and ICS deadlines      | Remote            |
+| [Forbidden Peach](https://forbiddenpeach.adamland.net/llms.txt) | Turn a text prompt into a short story video | Remote |
 
 ### Monitoring & Observability
 
@@ -1168,7 +1169,6 @@ but not all of resources and prompts.
 - [MCP Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) - Security write-up on hidden instructions in MCP tool descriptions.
 - [Accounting MCP Servers: Xero, Odoo, NetSuite, Holded Setups](https://agentsfinance.io/mcp-servers-accounting-erp/) - Documented setups linking AI agents to accounting ERPs over MCP, with read and write tools and evidence levels marked.
 - [I Had My Own Security Tool Audited Before Opening It](https://basartuncay.github.io/notes/firebreak-six-reviews/) - Six independent reviews of an MCP security gateway and the bypasses they found.
-- [Forbidden Peach](https://forbiddenpeach.adamland.net/mcp) - Free AI story videos.
 
 ## Videos
 
