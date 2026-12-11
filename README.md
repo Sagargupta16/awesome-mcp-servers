@@ -525,6 +525,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Equibles](https://equibles.com/mcp)                                                                                                             | SEC filings, XBRL financials, earnings calls, insider trades and 13F holdings    | Remote            |
 | [Estate and Gift Tax Exemption Calculator MCP](https://github.com/theluckystrike/estate-gift-tax-exemption-calculator-mcp)                       | Federal estate and gift tax exemption 2025-2026, $15M amount, gift checks        | TypeScript        |
 | [EU & Nordic Open Data MCP](https://github.com/itulo/eu-nordic-open-data-mcp)                                                                    | Official EU and Nordic open data for tenders, sanctions, VAT and companies       | JavaScript        |
+| [EU/FR 2026 B2B Compliance & Factur-X MCP](https://compliance.bltech.tech/docs/mcp) | EU/FR B2B compliance: SIREN, 31-country VAT, live VIES Art. 138 & Factur-X XML | Remote |
 | [ExitValue M&A Multiples](https://github.com/nickcals/exitvalue-mcp)                                                                             | Median EV/EBITDA and EV/Revenue M&A multiples by industry, deal size and year    | Python            |
 | [FactLot](https://github.com/9mp96ygnbk-alt/factlot)                                                                                             | Commercial real estate calculators with audit trails, IDs and fact validation    | TypeScript        |
 | [Fair Value Calculator](https://www.fairvalue-calculator.com/integrations)                                                                       | Stock fair values, quality scores, screening and watchlist alerts                | Remote            |
@@ -602,7 +603,6 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Yahoo Finance MCP](https://github.com/Alex2Yang97/yahoo-finance-mcp)                                                                            | Stock data and financial info                                                    | Python            |
 | [Zerodha Kite MCP](https://github.com/zerodha/kite-mcp-server)                                                                                   | Official Zerodha Kite server for Indian holdings, orders and quotes              | Go                |
 | [Zovo Grant Finder](https://grant-finder.zovo.one/)                                                                                              | Search Grants.gov federal grants and export XLSX trackers and ICS deadlines      | Remote            |
-| [EU/FR 2026 B2B Compliance & Factur-X MCP](https://compliance.bltech.tech/docs/mcp) | Stateless EU/FR B2B compliance: SIREN/SIRET, 31-country VAT, live VIES Art. 138, INSEE, SEPA IBAN & Factur-X EN 16931 XML | Remote |
 
 ### Monitoring & Observability
 
