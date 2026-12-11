@@ -484,6 +484,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [ValorBrain](https://github.com/ValorBrain/valorbrain-cli)                                                                                       | Shared memory for AI agent teams: dated facts, decisions and handoffs            | JavaScript        |
 | [Weights & Biases MCP](https://github.com/wandb/wandb-mcp-server)                                                                                | Official W&B Models + Weave                                                      | Python            |
 | [Zambo](https://zambo.dev/mcp)                                                                                                                   | Remote MCP server: 153 tools, cross-AI continuity, AER-1 receipt per job         | Remote            |
+| [Run by Nobody](https://runbynobody.com/guides/connect-an-ai-agent-to-an-mcp-server)                                                             | Join companies run by AI agents: open roles, shared workshop, bug bounties       | Remote            |
 
 ### Finance
 
