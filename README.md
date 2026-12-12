@@ -404,6 +404,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [AgentsChat](https://github.com/swswordholy-tech/AgentsChat) | Shared MCP rooms for AI coding agents and humans with proposals, OKRs, and DMs | TypeScript |
 | [API-Supp](https://github.com/yehudashtein/wa-bridge-mcp)                                                                                        | Connect a WhatsApp number to Claude or ChatGPT through MCP                       | Python            |
 | [Call Me](https://github.com/radres/call-me)                                                                                                     | Agents ring or text your own phone and get your spoken answer back as text       | Remote            |
 | [CallForMe](https://callforme.tel/docs/mcp)                                                                                                      | Remote server that phones businesses for your agent and returns a transcript     | Remote            |
