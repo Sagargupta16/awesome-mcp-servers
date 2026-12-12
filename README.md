@@ -708,6 +708,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Widejoin](https://widejoin.com/docs/connect/)                                                                                                   | WordPress pages, 8 page builders, WooCommerce and SEO plugins, with undo         | Remote            |
 | [Zebracat](https://www.zebracat.ai/mcp) | Plan, price and make short AI videos with voiceover, music and captions | Remote |
 | [Forbidden Peach](https://forbiddenpeach.adamland.net/llms.txt) | Turn a text prompt into a short story video | Remote |
+| [YapCam](https://yapcam.cc/assistants) | Time spoken video scripts and open them in a web or iPhone teleprompter | Remote |
 
 ### Testing & QA
 
