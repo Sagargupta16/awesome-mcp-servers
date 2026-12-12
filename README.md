@@ -1035,6 +1035,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [PostHog MCP](https://github.com/PostHog/posthog/tree/master/services/mcp)                                                                       | Official PostHog product analytics                                               | TypeScript        |
 | [PostWharf](https://postwharf.com/mcp) | Publish one post to 10 social networks, with a delivery receipt per network | Remote |
 | [Posty](https://posty.hu/en/docs/mcp)                                                                                                            | Hungarian social media scheduler: schedule posts to 20 platforms                 | Remote            |
+| [Publishr MCP](https://github.com/CancelYourSaas/publishr-mcp)                                                                                   | Score SEO articles and save drafts to WordPress, Ghost, Notion and Shopify       | Python            |
 | [QR-hi](https://qr-hi.com/docs/mcp) | Create dynamic QR codes and short links, re-point printed codes, read scan stats | Remote |
 | [Publora](https://github.com/publora/mcp-server)                                                                                                 | Draft, schedule and publish posts to LinkedIn, X, Instagram, TikTok and 6 more   | JavaScript        |
 | [PulsePost](https://nindzia.com/ai-agents) | Social media scheduler: draft, schedule and publish posts from AI assistants | Remote |
