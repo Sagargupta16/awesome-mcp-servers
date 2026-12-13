@@ -736,6 +736,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [mcp-contract-check](https://github.com/mheci/mcp-contract-check)                                                                                | Zero-dependency Node 22+ MCP server contract validator for stdio & HTTP JSON-RPC | JavaScript        |
 | [Oh My Android](https://github.com/ateymoori/oh-my-android)                                                                                      | Android Emulator control panel with built-in MCP server                          | Swift             |
 | [Playwright MCP](https://github.com/microsoft/playwright-mcp)                                                                                    | Official Microsoft Playwright browser automation                                 | TypeScript        |
+| [Revyl](https://github.com/RevylAI/revyl-cli) | Run and check apps on cloud iOS simulators, Android emulators and browsers | Go |
 | [UI Verify](https://uiverify.ai/docs/visual-testing-mcp-server)                                                                                  | Shows a coding agent each visual change its edit made, to accept or deny         | Remote            |
 
 ### Security
