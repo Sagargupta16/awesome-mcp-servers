@@ -408,6 +408,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [TinyFish MCP](https://github.com/tinyfish-io/tinyfish-mcp-server) | TinyFish web search, page fetch as markdown and a browser web agent | TypeScript |
 | [Tivrin](https://github.com/Tivrin/tivrin-mcp-server)                                                                                            | AI job search, stated-pay benchmarks & 1-click apply across 600,000+ live roles  | Remote            |
 | [Vegetable Yield Percentage MCP](https://github.com/theluckystrike/vegetable-yield-percentage-mcp)                                               | Edible portion, trim waste and produce to buy from USDA refuse data              | TypeScript        |
+| [Wellnizz](https://wellnizz.com) | Free personal health MCP: blood labs, Levine PhenoAge, wearables & 1000G DNA | Remote |
 | [zodiak.info.pl](https://zodiak.info.pl/dla-ai)                                                                                                  | Astrology from astronomy: birth charts, transits, synastry, Vedic chart          | Remote            |
 
 ### Communication
