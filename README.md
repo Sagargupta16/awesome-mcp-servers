@@ -632,6 +632,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Yahoo Finance MCP](https://github.com/Alex2Yang97/yahoo-finance-mcp)                                                                            | Stock data and financial info                                                    | Python            |
 | [Zerodha Kite MCP](https://github.com/zerodha/kite-mcp-server)                                                                                   | Official Zerodha Kite server for Indian holdings, orders and quotes              | Go                |
 | [Zovo Grant Finder](https://grant-finder.zovo.one/)                                                                                              | Search Grants.gov federal grants and export XLSX trackers and ICS deadlines      | Remote            |
+| [FilingSignal SEC EDGAR MCP](https://github.com/yun87457-web/sec-edgar-funding-insider-mcp) | Query official SEC EDGAR Form D startup funding rounds with SPV filtering, Form 4 insider cluster buys, and 8-K press releases | Go, Remote, Local |
 
 ### Monitoring & Observability
 
@@ -831,6 +832,8 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [webfetch.run](https://webfetch.run/docs)                                                                                                        | Fetch JS-rendered pages as markdown, HTML or screenshots                         | Remote            |
 | [webmcp-gate](https://github.com/hon2be/webmcp-gate)                                                                                             | Call tools of a logged-in web app tab from your MCP agent, with in-page approval | TypeScript        |
 | [Xquik MCP](https://github.com/Xquik-dev/x-twitter-scraper)                                                                                      | X/Twitter search, profile tweets, posting, and media tools                       | TypeScript        |
+| [Unified 9-ATS Jobs MCP](https://github.com/yun87457-web/ats-jobs-hiring-intel-mcp) | Fetch normalized jobs, USD salary bands, and tech signals across 9 ATS platforms including Ashby, Greenhouse, Lever, Workday, Recruitee, Workable, and Personio | Go, Remote, Local |
+| [Website Contacts and Pricing MCP](https://github.com/yun87457-web/website-contacts-pricing-mcp) | Extract MX-checked emails, Cloudflare decoded emails, contact forms, socials, SaaS pricing, and /llms.txt briefs | Go, Remote, Local |
 
 ### Media & Entertainment
 
@@ -1097,6 +1100,8 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Youtube Advanced Suite](https://github.com/nicklaunches/youtube-advanced-suite)                                                                 | Read-only YouTube Studio channel analytics captured locally into SQLite          | TypeScript        |
 | [zaDojo](https://zadojo.com/docs/mcp)                                                                                                            | Search Console, GA4, rank tracking, SERP and AI visibility data for SEO and GEO  | Remote            |
 | [ZeroBounce MCP](https://github.com/zerobounce/zerobounce-mcp)                                                                                   | Email validation, scoring, finder, bulk cleaning and inbox placement             | TypeScript        |
+| [Google Ads Transparency MCP](https://github.com/yun87457-web/google-ads-transparency-mcp) | Search active Google Search, YouTube, and Display ad creatives, video metadata, HTML5 clickTag URLs, and EU DSA reach | Go, Remote, Local |
+| [Tech Stack and Ad Pixel MCP](https://github.com/yun87457-web/tech-stack-ad-pixel-mcp) | Detect 180+ web technologies, consent-gated GTM ad pixels, /ads.txt lines, and 70+ DNS-verified SaaS tools | Go, Remote, Local |
 
 ### Knowledge Management
 
