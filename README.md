@@ -804,6 +804,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [vibe-shield](https://github.com/avivgerz-hue/vibe-shield)                                                                                       | Static security scanner with 92 rules for AI-generated TypeScript apps           | TypeScript        |
 | [Vouchity](https://www.vouchity.com/api-docs)                                                                                                    | Trust scores and install-safety checks for MCP servers                           | Remote            |
 | [Vulnerability Exposure MCP](https://github.com/MRFrazer25/Vulnerability-Exposure-MCP)                                                           | Check IPs, domains, CVEs and software versions for confirmed vulnerabilities     | Python            |
+| [Webin Studio x402 Intelligence Gateway](https://github.com/webinstudio-plugins/webin-x402-mcp-gateway)                                         | Hosted MCP + x402 API for DNS/SSL audit, OSV CVEs, URL-to-MD & KRX intel         | Remote            |
 
 ### Web Browsing & Scraping
 
