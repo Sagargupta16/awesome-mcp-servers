@@ -1108,6 +1108,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [zaDojo](https://zadojo.com/docs/mcp)                                                                                                            | Search Console, GA4, rank tracking, SERP and AI visibility data for SEO and GEO  | Remote            |
 | [ZeroBounce MCP](https://github.com/zerobounce/zerobounce-mcp)                                                                                   | Email validation, scoring, finder, bulk cleaning and inbox placement             | TypeScript        |
 | [Zilfu](https://github.com/zilfu/app) | Schedule, draft and analyze social posts across 8 networks, self-hosted or cloud | PHP |
+| [Synter Ads](https://github.com/Synter-Media-AI/mcp-server) | Campaign reporting and governed changes across 30+ ad platforms: $0.00 live reads, PAUSED on create, dry_run, 2x budget ceiling, readback, read-only mode | TypeScript |
 
 ### Knowledge Management
 
