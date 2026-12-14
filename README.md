@@ -19,6 +19,7 @@ Those rules are enforced by [CI](.github/workflows/), not by good intentions: a 
 An MCP server runs as a trusted extension of your assistant, with your files and your credentials. Read the source before you configure one -- a place on this list is a filter, not an audit. See [SECURITY.md](SECURITY.md).
 
 ## Contents
+- [awe](https://github.com/awehq/awe-mcp) - Personal assistant MCP — memory, calendar, mail, files, reminders, and browser errands. Remote Streamable HTTP + OAuth: `https://mcp.awe.run/mcp` · docs: https://awe.run/mcp/.
 
 - [Official](#official)
 - [Servers](#servers)
