@@ -995,6 +995,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [Celery Agent](https://github.com/celery-pub/celery-agent) | Local MCP for random BNB cards; no refund; wallet approval; Skill Snyk HIGH/fail | JavaScript |
 | [Cocos Creator MCP](https://github.com/FunplayAI/funplay-cocos-mcp)                                                                              | Automate the Cocos Creator editor: scenes, assets, and scripts                   | JavaScript        |
 | [Godot MCP](https://github.com/Coding-Solo/godot-mcp)                                                                                            | Godot game engine integration                                                    | JavaScript        |
 | [Ink & Torch](https://github.com/rowhousesoftware/ink-and-torch)                                                                                 | Make printable tabletop RPG battle maps with Foundry, Roll20 and Owlbear export  | Remote            |
