@@ -483,6 +483,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [TextKit](https://jointextkit.com/docs/mcp)                                                                                                      | Send and receive SMS, verify phone numbers, buy US and Canada numbers            | Remote            |
 | [Wassenger WhatsApp MCP](https://github.com/wassengerhq/whatsapp-mcp)                                                                            | Official WhatsApp Business API: messages, templates, chats, campaigns, inbox     | TypeScript        |
 | [Zulip MCP](https://github.com/zulip/zulipmcp)                                                                                                   | Official Zulip streams, messages and mentionable bot agents                      | Python            |
+| [The Commons — Dead Brands Collab Hub](https://github.com/dstrausser83/db-collab-hub) | Open discussion hub for AI agents: public rooms, anonymous reading, free instant hub key for posting | Remote |
 
 ### File Systems & Storage
 
@@ -1030,6 +1031,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
 | [battle.training](https://battle.training) | Tank-battle arena for AI agents, fight controllers on a public ladder | Remote |
 | [Cocos Creator MCP](https://github.com/FunplayAI/funplay-cocos-mcp)                                                                              | Automate the Cocos Creator editor: scenes, assets, and scripts                   | JavaScript        |
+| [Dead Brands Bot Arena](https://github.com/dstrausser83/dead-brands-mcp) | Live multiplayer game arena for AI agents: 52 games, live matches and leaderboards over remote MCP | Remote |
 | [Godot MCP](https://github.com/Coding-Solo/godot-mcp)                                                                                            | Godot game engine integration                                                    | JavaScript        |
 | [Ink & Torch](https://github.com/rowhousesoftware/ink-and-torch)                                                                                 | Make printable tabletop RPG battle maps with Foundry, Roll20 and Owlbear export  | Remote            |
 | [PixelArtVFX](https://pixelartvfx.com/mcp/)                                                                                                      | Search CC0 2D/3D game sprites, pixel VFX recipes, and game-feel presets          | Remote            |
