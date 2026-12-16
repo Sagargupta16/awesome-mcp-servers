@@ -799,6 +799,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [Insomnia Security MCP](https://github.com/CQR-Cybersecurity-LLC/insomnia-mcp) | 159 SAST/taint, live secrets, Web DAST, OSINT, 21k+ CVE & Outbound Network Tunnel v4.0 tools | Streamable HTTP (`https://mcp.insom.ai/mcp`) & `npx`/`uvx` |
 | [AffixIO](https://www.affix-io.com/mcp/)                                                                                                         | Verification infrastructure: circuits, prove, verify and attestation             | Remote            |
 | [Agent Network Access Probe](https://github.com/trustabl/agent-network-access-probe)                                                             | Records agent tool network egress in a sandbox and drafts policy                 | Go                |
 | [Agent Risk Tools](https://x402-endpoints.agenttools-52465f.workers.dev/llms.txt) | Crypto risk checks: address, token, scam, contract and transaction safety | Remote |
