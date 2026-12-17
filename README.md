@@ -919,7 +919,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Fast HTTP Markdown Crawler](https://github.com/tikzyre8-cmyk/fast-http-markdown-crawler)                                                        | Crawl URLs, sitemaps & llms.txt to clean RAG Markdown via Apify                  | Remote            |
 | [FetchX](https://fetchx.ai/docs/mcp) | Fetch web pages as HTML, markdown, text, links, JSON or screenshots | Remote |
 
-| [Firecrawl MCP](https://github.com/firecrawl/firecrawl-mcp-server)                                                                               | Official Firecrawl web scraping and search                                       | TypeScript        |
+| [Firecrawl MCP](https://github.com/firecrawl/firecrawl-mcp-server)                                                                               | Official Firecrawl web search, scraping and Firecrawl Alexandria data providers  | TypeScript        |
 | [Geekflare MCP](https://github.com/geekflare/geekflare-api-mcp)                                                                                  | Official Geekflare web scraping, search, crawling and screenshots                | TypeScript        |
 | [Groundsocial](https://groundsocial.dev/docs/mcp)                                                                                                | Public data from 77 platforms incl. Reddit, X, TikTok, YouTube and Google        | Remote            |
 | [Jina AI MCP](https://github.com/jina-ai/MCP)                                                                                                    | Official Jina AI web reader, search, and content reranking                       | TypeScript        |
