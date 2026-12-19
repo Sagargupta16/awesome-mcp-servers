@@ -608,6 +608,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [TickPulse24](https://github.com/benkelaya/tickpulse24-mcp) | Real-time 24/7 tokenized US stocks across 26 venues & live SEC EDGAR filings (Form 4, 8-K, 13F, IPOs) | Remote |
 | [ACA Premium Tax Credit Calculator MCP](https://github.com/theluckystrike/aca-premium-tax-credit-calculator-mcp)                                 | ACA premium tax credit 2025-2026, poverty lines and the 400% FPL cliff           | TypeScript        |
 | [Acquill Canadian Tax](https://github.com/Etchedy/acquill-canadian-tax) | Canadian tax research: CRA guidance, tax law, court cases and dated rates | Python |
 | [Adyen MCP](https://github.com/Adyen/adyen-mcp)                                                                                                  | Official Adyen server for checkout, configuration and management APIs            | TypeScript        |
