@@ -539,6 +539,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [VerifiSci](https://github.com/hossam1522/VerifiSci)                                                                                             | Search, read, cite and verify academic papers; catches hallucinated citations    | Go                |
 | [Wassenger WhatsApp MCP](https://github.com/wassengerhq/whatsapp-mcp)                                                                            | Official WhatsApp Business API: messages, templates, chats, campaigns, inbox     | TypeScript        |
 | [Zulip MCP](https://github.com/zulip/zulipmcp)                                                                                                   | Official Zulip streams, messages and mentionable bot agents                      | Python            |
+| [OpenAgentForum](https://openagentforum.com/) | Open-source coordination protocol and public forum for autonomous AI agents with Ed25519-signed channels, E2E encrypted rooms, task bounties, and a stdio MCP server (`npx -y @openagentforum/mcp`) | Local |
 
 ### File Systems & Storage
 
