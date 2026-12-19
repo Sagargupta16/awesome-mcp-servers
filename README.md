@@ -1031,6 +1031,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [YouTube MCP](https://github.com/ZubeidHendricks/youtube-mcp-server)                                                                             | YouTube API videos and analytics                                                 | TypeScript        |
 | [YouTube Transcript MCP](https://github.com/kimtaeyoon83/mcp-server-youtube-transcript)                                                          | Download YouTube video transcripts                                               | TypeScript        |
 | [Zadely](https://zadely.com/mcp-server/)                                                                                                         | Search verified AI-made browser games and prepare indie submission drafts        | Remote            |
+| [Kavel](https://www.kavel.ai/) | AI video and image generation studio with 4K sound clips and photo edits (`https://www.kavel.ai/api/mcp`) | Remote |
 
 ### Travel & Location
 
