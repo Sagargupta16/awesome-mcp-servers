@@ -193,6 +193,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [MCPGateway](https://mcpgateway.evios.app/SKILL.md) | Multi-MCP edge proxy with read-only guardrails, PII redaction, and audits | Remote |
 | [mcpgen](https://github.com/shipofficial/mcpgen) | Generate curated MCP servers from OpenAPI specs, with mock-API test harness | Python |
 | [mcpo](https://github.com/open-webui/mcpo)                                                                                                       | MCP-to-OpenAPI proxy that exposes MCP servers as REST endpoints                  | Python            |
+| [mcpserverlist-mcp](https://github.com/sudomichael/mcpserverlist-mcp) | Check if your MCP server is ready for MCP directories, then get it submitted | Remote |
 | [meta-agentic-mcp](https://github.com/gogoymh/meta-agentic-mcp)                                                                                  | Single-entrypoint MCP hub with 4 meta-tools, AI routing & zero-restart hot-swap  | TypeScript        |
 | [MetaMCP](https://github.com/metatool-ai/metamcp)                                                                                                | MCP aggregator, orchestrator and gateway in one container                        | TypeScript        |
 | [Molt Code](https://moltcode.com/docs/connect-claude-chatgpt/)                                                                                   | Files, git and approved shell commands on your own Mac and Linux computers       | Remote            |
