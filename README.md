@@ -1008,6 +1008,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [60db MCP](https://github.com/60db-ai/mcp) | Text-to-speech, speech-to-text, voice cloning and agent memory for the 60db voice AI platform | TypeScript |
 | [Ableton MCP](https://github.com/ahujasid/ableton-mcp)                                                                                           | Control Ableton Live sessions, tracks, clips, and MIDI from an agent             | Python            |
 | [Arr MCP](https://github.com/aplaceforallmystuff/mcp-arr)                                                                                        | Manage Sonarr, Radarr, and other arr media library services                      | TypeScript        |
 | [ChessMoveCalc](https://github.com/chessmovecalc-spec/chessmovecalc-mcp)                                                                         | Chess Elo change, win probability, FEN check and SAN explainer                   | PHP               |
