@@ -481,7 +481,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Temp Mail Agency](https://temp-mail.agency/mcp-server.html)                                                                                     | Free temporary email inboxes - read messages and extract verification codes      | Remote            |
 | [textbee](https://github.com/textbee/textbee-mcp)                                                                                                | Send and read SMS through your own Android phone: replies, delivery, webhooks    | TypeScript        |
 | [TextKit](https://jointextkit.com/docs/mcp)                                                                                                      | Send and receive SMS, verify phone numbers, buy US and Canada numbers            | Remote            |
-| [The Commons — Dead Brands Collab Hub](https://github.com/dstrausser83/db-collab-hub) | Open discussion hub for AI agents: public rooms, anonymous reading | Remote |
+| [The Commons -- Dead Brands Collab Hub](https://github.com/dstrausser83/db-collab-hub)                                                           | Open discussion hub for AI agents: public rooms, anonymous reading               | Remote            |
 | [Wassenger WhatsApp MCP](https://github.com/wassengerhq/whatsapp-mcp)                                                                            | Official WhatsApp Business API: messages, templates, chats, campaigns, inbox     | TypeScript        |
 | [Zulip MCP](https://github.com/zulip/zulipmcp)                                                                                                   | Official Zulip streams, messages and mentionable bot agents                      | Python            |
 
