@@ -1182,6 +1182,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [E-commerce Sales MCP](https://github.com/GeminiGeorge22/ecommerce-sales-mcp)                                                                    | Amazon bestsellers and reviews, eBay sold prices, TikTok Shop and Etsy sales     | Python            |
 | [eBay MCP](https://github.com/YosefHayim/ebay-mcp)                                                                                               | 325 tools for eBay Sell APIs                                                     | TypeScript        |
 | [Ecommerce GEO & EAA AutoFix MCP](https://github.com/little7-qaq/geofix-llmstxt-toolkit)                                                         | Audit e-commerce sites for AI crawler access, llms.txt, schema and EU EAA        | JavaScript        |
+| [ERP Sidecar](https://github.com/asleugim/erp-sidecar) | Multi-ERP proxy & 23-tool MCP for Bling/Olist, Mercado Livre, PIX and BR tax | TypeScript |
 | [Etsy Sales MCP](https://github.com/GeminiGeorge22/etsy-sales-mcp)                                                                               | Etsy search results plus daily sales counts and growth for Etsy shops            | JavaScript        |
 | [EU PPWR Empty Space Optimizer MCP](https://github.com/xiaomo945/eu-ppwr-box-empty-space-mcp) | Calculate EU PPWR 2025/40 50% empty-space ratios and optimize 3D shipping boxes | JavaScript |
 | [FloristDrop](https://floristdrop.com/connect) | Send hand-arranged bouquets via same-day local florist delivery | Remote |
