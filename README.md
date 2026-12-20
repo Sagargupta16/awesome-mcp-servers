@@ -799,6 +799,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Zerodha Kite MCP](https://github.com/zerodha/kite-mcp-server)                                                                                   | Official Zerodha Kite server for Indian holdings, orders and quotes              | Go                |
 | [Zovo Grant Finder](https://grant-finder.zovo.one/)                                                                                              | Search Grants.gov federal grants and export XLSX trackers and ICS deadlines      | Remote            |
 | [CompanyGraph EU](https://github.com/stephanet88/companygraph-eu) | EU company registry, BODACC insolvency, VIES VAT and GLEIF LEI MCP server | JavaScript |
+| [Public Data Tools & Market Intel MCP](https://github.com/hibrahimates/x402-trading-intel-mcp) | 16 market, weather, news and public-data tools via hosted remote MCP | TypeScript |
 
 ### Monitoring & Observability
 
