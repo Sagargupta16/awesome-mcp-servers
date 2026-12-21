@@ -633,6 +633,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Together AI MCP](https://github.com/shipofficial/together-mcp) | Together AI models, fine-tunes, files, batches and chat completions | Python |
 | [TokenRadar MCP](https://github.com/xgbtxy/tokenradar)                                                                                           | Zero-dep LLM API cost calculator, 80/20 hybrid router, free credits and redlines | JavaScript        |
 | [ValorBrain](https://github.com/ValorBrain/valorbrain-cli)                                                                                       | Shared memory for AI agent teams: dated facts, decisions and handoffs            | JavaScript        |
+| [Veselo MCP](https://veselo.ai/docs/mcp) | Unified AI gateway MCP for 200+ text, image, video, audio, and rerank models | Remote |
 | [Weights & Biases MCP](https://github.com/wandb/wandb-mcp-server)                                                                                | Official W&B Models + Weave                                                      | Python            |
 | [Zambo](https://zambo.dev/mcp)                                                                                                                   | Remote MCP server: 153 tools, cross-AI continuity, AER-1 receipt per job         | Remote            |
 
