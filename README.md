@@ -6,6 +6,7 @@
 
 **This list is curated, not exhaustive, and open to anyone.** Bigger MCP lists exist. The point of this one is that everything on it has been checked. Curated does not mean famous: your project needs no minimum star count or age, and submitting your own server is welcome. Every entry:
 
+| [Extractivio](https://www.extractivio.com/docs/mcp) | Convert PDF bank and credit card statements to transactions with a balance check | Remote |
 - implements MCP for real -- not a README with a `server.json` next to it
 - states an open-source licence -- a `LICENSE` file, or a licence field in its package manifest
 - was pushed within the last 180 days, and is not archived
