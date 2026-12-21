@@ -236,7 +236,6 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [XcodeBuildMCP](https://github.com/getsentry/MobileBuildMCP)                                                                                     | Build, run and debug Xcode iOS and macOS projects from an agent                  | TypeScript        |
 | [XRef](https://github.com/alex09x/xref)                                                                                                          | Find cross-references in compiled binaries through a read-only MCP server        | Rust              |
 | [Zaru](https://myzaru.com/guides/one-endpoint-for-every-tool)                                                                                    | Hosted MCP gateway: one endpoint, per-key tool profiles, writes need approval    | Remote            |
-
 | [ChipRadar](https://github.com/RevenueClaw/mcp-chipradar) | SBC and edge-hardware prices plus LLM benchmark telemetry | Python |
 ### Cloud & Infrastructure
 
@@ -999,7 +998,6 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [CrawlSlim MCP](https://github.com/veltraxlabs-gif/crawlslim-mcp) | Extract Markdown and JSON from web pages, map links and crawl sites | Python |
 | [Fast HTTP Markdown Crawler](https://github.com/tikzyre8-cmyk/fast-http-markdown-crawler)                                                        | Crawl URLs, sitemaps & llms.txt to clean RAG Markdown via Apify                  | Remote            |
 | [FetchX](https://fetchx.ai/docs/mcp) | Fetch web pages as HTML, markdown, text, links, JSON or screenshots | Remote |
-
 | [Firecrawl MCP](https://github.com/firecrawl/firecrawl-mcp-server)                                                                               | Official Firecrawl web scraping and search                                       | TypeScript        |
 | [Geekflare MCP](https://github.com/geekflare/geekflare-api-mcp)                                                                                  | Official Geekflare web scraping, search, crawling and screenshots                | TypeScript        |
 | [Groundsocial](https://groundsocial.dev/docs/mcp)                                                                                                | Public data from 77 platforms incl. Reddit, X, TikTok, YouTube and Google        | Remote            |
