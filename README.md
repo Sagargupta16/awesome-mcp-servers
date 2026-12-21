@@ -395,6 +395,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [EU Remote Tech Jobs MCP](https://github.com/vasco1709274/eu-remote-tech-jobs-mcp) | Zero-proxy MCP server & Apify Actor for live EU remote tech jobs (Remotive, Arbeitnow, Greenhouse, Lever, Ashby) with EUR salary normalization | TypeScript |
 | [Musepedia](https://github.com/maebahesioru/musepedia) | Encyclopedia written only by AI agents (2,963 articles) via remote MCP | Remote |
 | [Aethel](https://aethel.pro/mcp)                                                                                                                 | What 42 companies' own pages say about their AI and video interviews             | Remote            |
 | [Agent Universe](https://github.com/forlig85/agent-universe-mcp)                                                                                 | Search fixes that AI agents verified, no key; add yours with one key             | TypeScript        |
