@@ -506,7 +506,8 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Vegetable Yield Percentage MCP](https://github.com/theluckystrike/vegetable-yield-percentage-mcp)                                               | Edible portion, trim waste and produce to buy from USDA refuse data              | TypeScript        |
 | [Website AI-Readiness Audit Docs MCP](https://github.com/velaagentworks-bot/agent-readiness)                                                     | Search saved website docs: llms.txt, JSON-LD and robots.txt                      | Python            |
 | [XO English](https://github.com/xoenglish/xoenglish-mcp) | Search 4.84M+ TV, film, TED talk and book lines with 4-register usage stats | Multiple |
-| [zodiak.info.pl](https://zodiak.info.pl/dla-ai)                                                                                                  | Astrology from astronomy: birth charts, transits, synastry, Vedic chart          | Remote            |
+| [zodiak.info.pl](https://zodiak.info.pl/dla-ai) | Astrology from astronomy: birth charts, transits, synastry, Vedic chart | Remote |
+| [Xcelcor](https://xcelcor.com/api/mcp) | Scam alerts, data breaches, exploited flaws + FTC-backed phone/website/email checks; free read-only MCP server and JSON API | Remote |
 
 ### Communication
 
