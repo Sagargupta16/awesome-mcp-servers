@@ -304,6 +304,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Zorven](https://github.com/tkodcumpeg4/zorven)                                                                                                  | Publish localhost services over HTTPS with private networking and MCP            | Go                |
 
 ### Productivity
+- [Image to Excel](https://imagetoexcel.io/) - Online AI OCR tool that extracts structured Excel (`.xlsx`) and CSV tables from images, receipts, and scanned PDFs without column drift.
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
