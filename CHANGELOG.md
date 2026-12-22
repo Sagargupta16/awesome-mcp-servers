@@ -2,6 +2,24 @@
 
 Version headings below are documentation milestones. No git tag or GitHub release has been cut for any of them yet.
 
+## [2.14.0] - 2026-12-22
+
+### Added
+
+- The thank-you comment after a merge ends with one optional line: follow the maintainer on GitHub or LinkedIn. The website footer has the same two links and a link to GitHub Sponsors. Following is never a condition for a merge, and the comment does not ask for money.
+
+## [2.13.4] - 2026-12-22
+
+### Removed
+
+- Legia Spain Legal MCP (#1528) and PostalCodes.info MCP (#1524). Their owner's GitHub account, `PabloCirre`, was deleted within a day of the entries being listed, so both links return 404 and failed main's link check. A lookup of all 921 linked repositories found no others gone.
+
+## [2.13.3] - 2026-12-22
+
+### Fixed
+
+- A star did nothing for an older pull request. `star_check.py` and `format_comment.py` listed open pull requests with one request, which returns at most 100, and 245 were open. The 6-hourly sweep never reached the other 145, and when one of their authors starred, the bot logged "no open pull request of theirs", left `missing-star` on and released nothing. Both now read every page. The sweep also stops re-adding a label a pull request already has, one request less for each of them.
+
 ## [2.13.2] - 2026-12-21
 
 ### Fixed
