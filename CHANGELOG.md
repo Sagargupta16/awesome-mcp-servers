@@ -2,6 +2,52 @@
 
 Version headings below are documentation milestones. No git tag or GitHub release has been cut for any of them yet.
 
+## [2.14.0] - 2026-12-22
+
+### Added
+
+- The thank-you comment after a merge ends with one optional line: follow the maintainer on GitHub or LinkedIn. The website footer has the same two links and a link to GitHub Sponsors. Following is never a condition for a merge, and the comment does not ask for money.
+
+## [2.13.4] - 2026-12-22
+
+### Removed
+
+- Legia Spain Legal MCP (#1528) and PostalCodes.info MCP (#1524). Their owner's GitHub account, `PabloCirre`, was deleted within a day of the entries being listed, so both links return 404 and failed main's link check. A lookup of all 921 linked repositories found no others gone.
+
+## [2.13.3] - 2026-12-22
+
+### Fixed
+
+- A star did nothing for an older pull request. `star_check.py` and `format_comment.py` listed open pull requests with one request, which returns at most 100, and 245 were open. The 6-hourly sweep never reached the other 145, and when one of their authors starred, the bot logged "no open pull request of theirs", left `missing-star` on and released nothing. Both now read every page. The sweep also stops re-adding a label a pull request already has, one request less for each of them.
+
+## [2.13.2] - 2026-12-21
+
+### Fixed
+
+- The format comment blamed pull requests for problems they inherited. It judged a pull request's README against main alone, so a problem main fixed after the branch was cut looked new: once 2.13.1 removed two blank lines from main and made them an error, a dispatched sweep posted on 72 pull requests that each "added" them. A problem present where the pull request branched off main (its merge base, from the compare API) now counts as inherited. The lookup runs only for a pull request that shows problems main does not have. The 72 comments were corrected: deleted where nothing else was wrong, rewritten where something was.
+
+## [2.13.1] - 2026-12-21
+
+### Fixed
+
+- Two tables ended early. A blank line sat between two rows of Developer Tools (before XRef) and of Web Browsing & Scraping (before Firecrawl MCP), and GitHub ends a table at a blank line, so every row after it showed as plain text with its pipes. Neither the validator nor awesome-lint noticed: the rows still parsed as entries, and awesome-lint read them as a paragraph. `validate.py` now reports a blank line between two table rows as an error, and `--fix` deletes it. Before, `--fix` sorted rows into fixed line positions and left the blank line in place, between whichever rows landed around it.
+
+## [2.13.0] - 2026-12-21
+
+### Changed
+
+- `validate.py --fix` never narrows a column. An aligned separator row (`| --- |`) now counts toward the shared column width, so removing the widest row leaves every other line alone. The widest Server cell on main was a dead entry, and dropping it re-padded 1,300 rows, which would have put all 281 open pull requests in conflict. An unpadded separator (`|---|`) still says nothing about width.
+
+### Fixed
+
+- The pull request bots ran again. Since 2026-12-02 23:40 UTC GitHub blocks `pull_request_target` in public repositories by default, so every run of auto-merge, star-check (pull request events), format-comment and thanks (hand merges) failed at startup, and new pull requests got no star ask, no auto-merge and no format comment. A repository Actions policy (Settings, Actions, Policies; id 37533) now allows `pull_request_target`, `schedule`, `watch`, `workflow_dispatch` and `workflow_run` for those four workflows only. None of them checks out or runs pull request code.
+- sne.space (#1016) was a server listed as a bold item under Tutorials & Articles, which awesome-lint rejects. It is now a `Remote` row under Communication, the category its pull request named.
+- Make MCP pointed at `integromat/make-mcp-server`, which is gone. Make now runs the server itself (`https://mcp.make.com/v2`, documented at developers.make.com/mcp-server), so the row links the docs and is `Remote`.
+
+### Removed
+
+- 85 entries whose links return 404, which had failed main's daily link check since 2026-11-16. 58 were theluckystrike's (the account is deleted), one more was its `zovo-one` transfer, and 26 came from 23 other owners, including BuyWhere MCP and three hosted pages (depot.fitness, a specgate workers.dev page and a Codespaces URL). Three of them (two theluckystrike repositories and `sonnyman2014/solana-rent-rug-shield-mcp`) never showed in the link check, most likely because of its two-day cache; a GraphQL lookup of all 952 linked repositories found them.
+
 ## [2.12.1] - 2026-11-17
 
 ### Fixed
