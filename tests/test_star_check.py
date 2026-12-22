@@ -322,6 +322,127 @@ def test_a_sweep_leaves_a_pull_request_already_auto_merging_alone(fake):
     assert api.writes() == []
 
 
+def _held_routes(*files: str, heads=("abc",)) -> dict:
+    seen = iter(heads)
+    last = [heads[-1]]
+
+    def pull(_path):
+        last[0] = next(seen, last[0])
+        return {"head": {"sha": last[0]}, "labels": [], "draft": False}, None
+
+    runs = [
+        {"id": 11, "name": "Lint", "event": "pull_request", "head_sha": "abc"},
+        {"id": 12, "name": "Lint", "event": "pull_request", "head_sha": "older"},
+        {
+            "id": 13,
+            "name": "Auto merge",
+            "event": "pull_request_target",
+            "head_sha": "abc",
+        },
+    ]
+    return {
+        ("GET", f"repos/{star_check.REPO}/pulls/7"): pull,
+        ("GET", f"repos/{star_check.REPO}/pulls/7/files"): _files(
+            *(files or ("README.md",))
+        ),
+        ("GET", f"repos/{star_check.REPO}/actions/runs?"): (
+            {"workflow_runs": runs},
+            None,
+        ),
+    }
+
+
+def test_held_runs_for_the_exact_head_are_approved(fake):
+    """#215: auto-merge waited 7h20m on runs GitHub held for a new account."""
+    api = fake(_held_routes())
+
+    star_check.approve_held(_pr(), dry_run=False)
+
+    assert api.writes() == [
+        ("POST", f"repos/{star_check.REPO}/actions/runs/11/approve")
+    ]
+
+
+def test_held_runs_are_never_approved_for_a_pull_request_touching_a_workflow(fake):
+    api = fake(_held_routes("README.md", ".github/workflows/lint.yml"))
+
+    star_check.approve_held(_pr(), dry_run=False)
+
+    assert api.writes() == []
+
+
+def test_held_runs_are_left_when_the_head_moves_during_the_file_check(fake):
+    """A push between the two reads could carry a workflow change."""
+    api = fake(_held_routes(heads=("abc", "def")))
+
+    star_check.approve_held(_pr(), dry_run=False)
+
+    assert api.writes() == []
+
+
+def test_a_starrers_pull_request_event_approves_its_held_runs(fake):
+    api = fake(
+        {STARGAZERS: ([{"login": "someone"}], None), NO_COMMENTS: ([], None)}
+        | _held_routes()
+    )
+
+    star_check.check(_pr() | {"auto_merge": None}, dry_run=False)
+
+    assert ("POST", f"repos/{star_check.REPO}/actions/runs/11/approve") in api.writes()
+
+
+def _failed_routes(*files: str, attempt: int = 1) -> dict:
+    runs = [
+        {"id": 21, "name": "Lint", "event": "pull_request", "run_attempt": attempt},
+        {
+            "id": 22,
+            "name": "Auto merge",
+            "event": "pull_request_target",
+            "run_attempt": 1,
+        },
+    ]
+    return {
+        ("GET", f"repos/{star_check.REPO}/pulls/7"): (
+            {"head": {"sha": "abc"}, "labels": [], "draft": False},
+            None,
+        ),
+        ("GET", f"repos/{star_check.REPO}/pulls/7/files"): _files(
+            *(files or ("README.md",))
+        ),
+        ("GET", f"repos/{star_check.REPO}/actions/runs?"): (
+            {"workflow_runs": runs},
+            None,
+        ),
+    }
+
+
+def test_a_first_attempt_failure_is_retried_once(fake):
+    """#341: one 504 failed its link check and nothing ran it again."""
+    api = fake(_failed_routes())
+
+    star_check.retry_failed(_pr(), dry_run=False)
+
+    assert api.writes() == [
+        ("POST", f"repos/{star_check.REPO}/actions/runs/21/rerun-failed-jobs")
+    ]
+
+
+def test_a_check_that_failed_again_is_left_for_the_author(fake):
+    api = fake(_failed_routes(attempt=2))
+
+    star_check.retry_failed(_pr(), dry_run=False)
+
+    assert api.writes() == []
+
+
+def test_a_failed_check_on_a_workflow_change_is_never_retried(fake):
+    api = fake(_failed_routes("README.md", "scripts/validate.py"))
+
+    star_check.retry_failed(_pr(), dry_run=False)
+
+    assert api.writes() == []
+
+
 def test_dry_run_writes_nothing(fake):
     api = fake({STARGAZERS: ([], None)})
 
@@ -339,3 +460,51 @@ def test_starred_probe_exit_code(fake, monkeypatch, stars, code):
     monkeypatch.setattr("sys.argv", ["star_check.py", "--starred", "fan"])
 
     assert star_check.main() == code
+
+
+# --- more than one page of open pull requests --------------------------------------
+
+
+def _two_pages(path: str):
+    """100 pull requests on page 1, one older one by `early` on page 2."""
+    if path.endswith("&page=2"):
+        return [_pr("early", labels=[star_check.LABEL])], None
+    return [_pr("other", number=n) for n in range(200, 100, -1)], None
+
+
+OPEN_LIST = ("GET", f"repos/{star_check.REPO}/pulls?state=open")
+
+
+def test_every_page_of_open_pull_requests_is_read(fake):
+    """The sweep saw the newest 100 of 245 open pull requests (2026-12-22)."""
+    fake({OPEN_LIST: _two_pages})
+
+    prs = star_check.open_prs()
+
+    assert len(prs) == 101
+    assert prs[-1]["number"] == 7
+
+
+def test_a_star_reaches_a_pull_request_past_the_first_page(fake):
+    pull = f"repos/{star_check.REPO}/pulls/7"
+    api = fake(
+        {
+            OPEN_LIST: _two_pages,
+            NO_COMMENTS: ([], None),
+            ("GET", f"{pull}/files"): ([{"filename": "README.md"}], None),
+            ("GET", pull): ({"mergeable_state": "clean"}, None),
+        }
+    )
+
+    star_check.on_star("early", dry_run=False)
+
+    label = f"repos/{star_check.REPO}/issues/7/labels/{star_check.LABEL}"
+    assert api.writes() == [("DELETE", label), ("PUT", f"{pull}/merge")]
+
+
+def test_a_label_already_there_is_not_added_again(fake):
+    api = fake({NO_COMMENTS: ([], None)})
+
+    star_check.flag(_pr(labels=[star_check.LABEL]), dry_run=False)
+
+    assert not [p for _, p in api.writes() if p.endswith("/labels")]

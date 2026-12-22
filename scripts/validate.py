@@ -526,6 +526,54 @@ def check_link_target(
         rep.err(lineno, f"link target '{path}' does not exist")
 
 
+# The lines git writes around each side of an unresolved conflict.
+CONFLICT_MARKER_RE = re.compile(r"^(?:<<<<<<< .*|>>>>>>> .*|=======)$")
+
+
+def check_conflict_markers(lines, rep: Report) -> None:
+    """Flag the marker lines of a merge conflict nobody resolved.
+
+    A marker parses as nothing, so every other check reads straight past it: a
+    README with both sides of a conflict between a table header and its rows
+    passed as valid (2026-10-24, merging main into #207's branch). A marker
+    inside a fenced block is an illustration, so only prose lines count.
+    """
+    for i, line in prose_lines(lines):
+        if CONFLICT_MARKER_RE.match(line):
+            rep.err(
+                i,
+                "unresolved merge conflict marker; keep the side you want and "
+                "delete the marker lines",
+            )
+
+
+def split_table_lines(lines) -> list:
+    """Line numbers of blank lines that sit between two table rows.
+
+    A blank line ends a GFM table, so GitHub shows every row after it as plain
+    text with the pipes in it. Nothing else catches this: the rows still parse
+    as entries and awesome-lint reads them as a paragraph. On 2026-12-21 two of
+    them hid the end of Developer Tools and Web Browsing & Scraping.
+    """
+    prose = dict(prose_lines(lines))
+    return [
+        i
+        for i, line in prose.items()
+        if line.strip() == ""
+        and prose.get(i - 1, "").startswith("|")
+        and prose.get(i + 1, "").startswith("|")
+    ]
+
+
+def check_split_tables(lines, rep: Report) -> None:
+    for i in split_table_lines(lines):
+        rep.err(
+            i,
+            "a blank line splits this table, so GitHub shows the rows after it "
+            "as plain text; delete the blank line",
+        )
+
+
 def check_whitespace_and_dashes(lines, rep: Report) -> None:
     for i, raw in enumerate(lines, 1):
         line = raw.rstrip("\n")
@@ -586,33 +634,59 @@ def align_tables(lines):
     anyone has to follow by hand. Widths are UTF-16 code units, as the lint rule
     measures them, and a column's separator colons set how its cells justify.
     Lines inside fenced code blocks are examples, not tables, and stay as written.
+
+    Every table in the file shares one width per column: the widest cell in that
+    column anywhere. With per-table widths a new row only slightly longer than
+    its neighbours re-padded its whole table, and every open pull request adding
+    to that table then conflicted (19 of 31 open on 2026-11-10). The shared width
+    is the widest of 500-odd rows, and descriptions stop at 80, so a new row
+    almost never moves it and padding touches only the rows that need it.
+
+    An aligned separator row (| --- |) counts toward that width, so a column
+    widens but never narrows on its own. Removing the widest row would otherwise
+    shrink the column and re-pad every row in the file: on 2026-12-21 the widest
+    Server cell was a dead entry, and dropping it re-padded 1,300 rows under 281
+    open pull requests.
     """
-    out, i, in_fence = [], 0, False
+    segments, i, in_fence = [], 0, False
+    widths = []
     while i < len(lines):
         if lines[i].lstrip().startswith("```"):
             in_fence = not in_fence
         if in_fence or not lines[i].startswith("|"):
-            out.append(lines[i])
+            segments.append(lines[i])
             i += 1
             continue
         block = []
         while i < len(lines) and lines[i].startswith("|"):
-            block.append(_cells(lines[i]))
+            row = _cells(lines[i])
+            separator = all(SEPARATOR_CELL_RE.match(c) for c in row)
+            # An unpadded separator (|---|) says nothing about the width; an
+            # aligned one (| --- |) is the width the file already has.
+            if not separator or lines[i].startswith("| "):
+                widths += [3] * (len(row) - len(widths))
+                for col, cell in enumerate(row):
+                    widths[col] = max(widths[col], _width(cell))
+            block.append(row)
             i += 1
-        out.extend(_align_block(block))
+        segments.append(block)
+    out = []
+    for segment in segments:
+        if isinstance(segment, list):
+            out.extend(_align_block(segment, widths))
+        else:
+            out.append(segment)
     return out
 
 
-def _align_block(block: list) -> list:
-    """Render one table, given as rows of cells, with its pipes lined up."""
+def _align_block(block: list, shared: list) -> list:
+    """Render one table, given as rows of cells, at the file's shared widths."""
     is_separator = [all(SEPARATOR_CELL_RE.match(c) for c in row) for row in block]
-    widths = [3] * max(len(row) for row in block)
+    columns = max(len(row) for row in block)
+    widths = (shared + [3] * columns)[:columns]
     separators = [row for row, sep in zip(block, is_separator) if sep]
     aligns = [_alignment(c) for c in separators[0]] if separators else []
     aligns += ["left"] * (len(widths) - len(aligns))
-    for row in (r for r, sep in zip(block, is_separator) if not sep):
-        for col, cell in enumerate(row):
-            widths[col] = max(widths[col], _width(cell))
     out = []
     for row, sep in zip(block, is_separator):
         if sep:
@@ -625,7 +699,8 @@ def _align_block(block: list) -> list:
 
 def fix(lines):
     """Repair the mechanical problems: ordering, alignment, whitespace, dashes."""
-    out = list(lines)
+    split = set(split_table_lines(lines))
+    out = [ln for i, ln in enumerate(lines, 1) if i not in split]
     entries, _, _ = parse(out)
 
     for section, rows in entries.items():
@@ -650,9 +725,11 @@ def run_checks(lines) -> tuple:
     """Return (errors, entry_count, notes) for a README given as a list of lines."""
     rep = Report()
     entries, heading_lines, order = parse(lines)
+    check_conflict_markers(lines, rep)
     check_structure(lines, order, heading_lines, rep)
     check_toc(lines, heading_lines, rep)
     check_table_headers(lines, heading_lines, rep)
+    check_split_tables(lines, rep)
     check_entry_syntax(lines, rep)
     check_entries(entries, rep)
     check_duplicates(entries, rep)
@@ -727,6 +804,8 @@ def main() -> int:
 
     if args.fix:
         lines = apply_fixes(lines)
+        if lines is None:
+            return 1
 
     errors, total, notes = run_checks(lines)
     inherited = split_inherited(errors, args.baseline)
@@ -755,7 +834,24 @@ def print_notes(notes) -> None:
 
 
 def apply_fixes(lines):
-    """Write the auto-repairable fixes back to README.md and return the result."""
+    """Write the auto-repairable fixes back to README.md and return the result.
+
+    Returns None, writing nothing, when the file still holds conflict markers.
+    A marker cuts a table in two, so the sort would move rows across it and the
+    alignment would re-pad a header stranded above it as a one-row table.
+    """
+    conflicts = Report()
+    check_conflict_markers(lines, conflicts)
+    if conflicts.errors:
+        for e in conflicts.errors:
+            print(f"  {e}", file=sys.stderr)
+        print(
+            "\nREADME.md: not fixing a file with unresolved merge conflicts. "
+            "Resolve them, then run --fix again.",
+            file=sys.stderr,
+        )
+        return None
+
     fixed = fix(lines)
     if fixed == lines:
         print("README.md: nothing to fix")
