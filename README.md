@@ -858,6 +858,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [3D Room Design](https://3droomdesign.ai/mcp) | Generate floor plans, interior renders, 3D tours, design videos and CAD | Remote |
 | [3Dstudio.co AI Render](https://app.3dstudio.co/connect)                                                                                         | Turn 3D model screenshots into photorealistic architectural renders              | Remote            |
 | [A1 Gallery](https://www.a1.gallery/mcp)                                                                                                         | Search real website designs, sections, fonts and measured design tokens          | Remote            |
 | [Adobe Premiere Pro MCP](https://github.com/hetpatel-11/Adobe_Premiere_Pro_MCP)                                                                  | Drive Adobe Premiere Pro timelines and edits from an agent                       | TypeScript        |
