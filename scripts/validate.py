@@ -547,6 +547,33 @@ def check_conflict_markers(lines, rep: Report) -> None:
             )
 
 
+def split_table_lines(lines) -> list:
+    """Line numbers of blank lines that sit between two table rows.
+
+    A blank line ends a GFM table, so GitHub shows every row after it as plain
+    text with the pipes in it. Nothing else catches this: the rows still parse
+    as entries and awesome-lint reads them as a paragraph. On 2026-12-21 two of
+    them hid the end of Developer Tools and Web Browsing & Scraping.
+    """
+    prose = dict(prose_lines(lines))
+    return [
+        i
+        for i, line in prose.items()
+        if line.strip() == ""
+        and prose.get(i - 1, "").startswith("|")
+        and prose.get(i + 1, "").startswith("|")
+    ]
+
+
+def check_split_tables(lines, rep: Report) -> None:
+    for i in split_table_lines(lines):
+        rep.err(
+            i,
+            "a blank line splits this table, so GitHub shows the rows after it "
+            "as plain text; delete the blank line",
+        )
+
+
 def check_whitespace_and_dashes(lines, rep: Report) -> None:
     for i, raw in enumerate(lines, 1):
         line = raw.rstrip("\n")
@@ -614,8 +641,15 @@ def align_tables(lines):
     to that table then conflicted (19 of 31 open on 2026-11-10). The shared width
     is the widest of 500-odd rows, and descriptions stop at 80, so a new row
     almost never moves it and padding touches only the rows that need it.
+
+    An aligned separator row (| --- |) counts toward that width, so a column
+    widens but never narrows on its own. Removing the widest row would otherwise
+    shrink the column and re-pad every row in the file: on 2026-12-21 the widest
+    Server cell was a dead entry, and dropping it re-padded 1,300 rows under 281
+    open pull requests.
     """
     segments, i, in_fence = [], 0, False
+    widths = []
     while i < len(lines):
         if lines[i].lstrip().startswith("```"):
             in_fence = not in_fence
@@ -625,17 +659,17 @@ def align_tables(lines):
             continue
         block = []
         while i < len(lines) and lines[i].startswith("|"):
-            block.append(_cells(lines[i]))
+            row = _cells(lines[i])
+            separator = all(SEPARATOR_CELL_RE.match(c) for c in row)
+            # An unpadded separator (|---|) says nothing about the width; an
+            # aligned one (| --- |) is the width the file already has.
+            if not separator or lines[i].startswith("| "):
+                widths += [3] * (len(row) - len(widths))
+                for col, cell in enumerate(row):
+                    widths[col] = max(widths[col], _width(cell))
+            block.append(row)
             i += 1
         segments.append(block)
-    widths = []
-    for block in (s for s in segments if isinstance(s, list)):
-        for row in block:
-            if all(SEPARATOR_CELL_RE.match(c) for c in row):
-                continue
-            widths += [3] * (len(row) - len(widths))
-            for col, cell in enumerate(row):
-                widths[col] = max(widths[col], _width(cell))
     out = []
     for segment in segments:
         if isinstance(segment, list):
@@ -665,7 +699,8 @@ def _align_block(block: list, shared: list) -> list:
 
 def fix(lines):
     """Repair the mechanical problems: ordering, alignment, whitespace, dashes."""
-    out = list(lines)
+    split = set(split_table_lines(lines))
+    out = [ln for i, ln in enumerate(lines, 1) if i not in split]
     entries, _, _ = parse(out)
 
     for section, rows in entries.items():
@@ -694,6 +729,7 @@ def run_checks(lines) -> tuple:
     check_structure(lines, order, heading_lines, rep)
     check_toc(lines, heading_lines, rep)
     check_table_headers(lines, heading_lines, rep)
+    check_split_tables(lines, rep)
     check_entry_syntax(lines, rep)
     check_entries(entries, rep)
     check_duplicates(entries, rep)
