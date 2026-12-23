@@ -1717,6 +1717,7 @@ but not all of resources and prompts.
 - [TradingAIHub](https://tradingaihub.com) - Free directory of finance MCP servers, agent skills and APIs, re-checked weekly.
 - [AllMCPs](https://allmcps.com/) - Directory of 33,500 MCP servers with install configs and live health checks.
 - [Best MCP Servers](https://bestmcpservers.ai/) - A directory of all the best MCP servers.
+- [MCP Server List](https://mcpserverlist.dev/) - Directory of open-source MCP servers that shows which tools read, change or delete data.
 
 ---
 - [BestMCPServers.dev](https://bestmcpservers.dev/) - Searchable directory of Model Context Protocol (MCP) servers categorized by use case, setup requirements, and client compatibility.
