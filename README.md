@@ -142,6 +142,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [Free API Local Tools](https://github.com/aiconvg/free-api-local-tools-mcp) | Run 22 offline local developer tools via MCP without keys | JavaScript |
 | [2027 AI API & SaaS Sunset Auditor MCP](https://github.com/jintao818/n8n-2027-api-sunset-auditor)                                                | Audit n8n workflows and repos against 201 verified 2027 API sunset rules         | Python            |
 | [Actions CI/CD Security & Cost MCP](https://github.com/xiaomo945/actions-cicd-security-cost-mcp)                                                 | Audit GitHub Actions workflows for pinning, injections, perms, and runner cost   | JavaScript        |
 | [AdaptOrch MCP](https://github.com/dmae97/Adaptorch-MCP)                                                                                         | DAG topology routing, multi-model synthesis and execution receipts               | Python            |
