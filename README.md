@@ -1038,6 +1038,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Playwright MCP](https://github.com/microsoft/playwright-mcp)                                                                                    | Official Microsoft Playwright browser automation                                 | TypeScript        |
 | [QuorumProof](https://quorumproof.com/docs/)                                                                                                     | Deterministic SQL, ERP, DMARC, and Ed25519 release verification tools            | Remote            |
 | [RealUserQA](https://realuserqa.com/connect)                                                                                                     | Dispatch human QA testers on real devices for prioritized bug videos             | Remote            |
+| [Site Access Check](https://github.com/ricco020/siteaccesscheck-mcp) | WCAG 2.2 accessibility scan of a public URL with axe-core in headless Chrome | Remote |
 | [UI Verify](https://uiverify.ai/docs/visual-testing-mcp-server)                                                                                  | Shows a coding agent each visual change its edit made, to accept or deny         | Remote            |
 
 ### Security
