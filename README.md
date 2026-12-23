@@ -330,6 +330,8 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Vercel Next DevTools MCP](https://github.com/vercel/next-devtools-mcp)                                                                          | Official Next.js dev tools for coding agents                                     | TypeScript        |
 | [wrangler-local-mcp](https://github.com/xudukongju/wrangler-local-mcp)                                                                           | Read-only MCP server for local Cloudflare Wrangler v3 D1, KV, R2, DO and traces  | TypeScript        |
 | [Zorven](https://github.com/tkodcumpeg4/zorven)                                                                                                  | Publish localhost services over HTTPS with private networking and MCP            | Go                |
+- [NoctHost MCP](https://nocthost.com/docs/mcp) - Remote Streamable HTTP MCP server (OAuth 2.1 PKCE) for provisioning and managing hourly European NVMe KVM servers (AS218109) and NVIDIA GPUs with built-in spend caps.
+
 
 ### Productivity
 
