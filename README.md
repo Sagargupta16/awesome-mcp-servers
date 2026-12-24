@@ -665,6 +665,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [PDF Toolkit](https://github.com/apifymcpfactory-droid/mcp-factory-servers/tree/main/apify/pdf-toolkit)                                          | Merge, split, compress, convert, rotate and watermark PDF files                  | Remote            |
 | [pdf-table-pull-lite](https://github.com/tidybytetools/pdf-table-pull-lite)                                                                      | Pull tables out of text PDFs and save each one as a CSV file                     | Python            |
 | [PDFops MCP](https://github.com/pdfops/pdfops-mcp)                                                                                               | Inspect and fill PDF form fields by name and extract invoice data with checks    | TypeScript        |
+| [ReadAnyDoc](https://github.com/arpitpatel25/ReadAnyDoc) | Parse PDFs, scans and Office files to Markdown or JSON with cited values | Python |
 | [S3 Tables MCP](https://github.com/awslabs/mcp/tree/main/src/s3-tables-mcp-server)                                                               | Official AWS S3 Tables                                                           | Python            |
 
 ### AI & ML
