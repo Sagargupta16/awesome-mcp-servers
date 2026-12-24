@@ -458,6 +458,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [TRTcompare.co](https://trtcompare.co/assistants)                                                                                                | Dated US online TRT clinic prices, 12-month all-in cost and lab-number tools     | Remote            |
 | [Vegetable Yield Percentage MCP](https://github.com/theluckystrike/vegetable-yield-percentage-mcp)                                               | Edible portion, trim waste and produce to buy from USDA refuse data              | TypeScript        |
 | [zodiak.info.pl](https://zodiak.info.pl/dla-ai)                                                                                                  | Astrology from astronomy: birth charts, transits, synastry, Vedic chart          | Remote            |
+| [XERJ](https://github.com/xerj-org/xerj)                                                                                                         | AI-native search engine with MCP support for code and agent memory               | Rust              |
 
 ### Communication
 
