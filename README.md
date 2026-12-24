@@ -1412,6 +1412,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Unreal MCP](https://github.com/ChiR24/Unreal_mcp)                                                                                               | Unreal Engine C++ Automation Bridge                                              | Multiple          |
 | [UnrealGenAISupport](https://github.com/prajwalshettydev/UnrealGenAISupport)                                                                     | UE5 plugin for LLM/GenAI + MCP                                                   | C++               |
 | [VfxSmith](https://vfxsmith.com/agents/)                                                                                                         | Search pixel art game VFX, remix with AI, and export Godot 4 or Unity 2D sheets  | Remote            |
+| [Vodka GTA MCP](https://github.com/lpm-ai/vodkagta-mcp)                                                                                          | Local read-only VODKA GPU compatibility, stutter and frame-time analysis         | JavaScript        |
 | [xbox-codemode](https://github.com/0xBreadguy/xbox-codemode)                                                                                     | Local-first Code Mode MCP for Xbox GDK, xbox CLI, docs, and 763 PlayFab APIs     | TypeScript        |
 
 ### IoT & Home Automation
