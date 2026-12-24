@@ -37,10 +37,10 @@ Server entries are table rows in this exact shape:
 | [Name](URL) | Description | Language |
 ```
 
-You do not need to line up the pipes with the rows around yours. The tables are padded so the list passes [awesome-lint](https://github.com/sindresorhus/awesome-lint), and a bot pads new rows after they land. Every table shares one width per column, set by the widest cell in the whole list, so padding a new row leaves the other rows alone. Only a row wider than every other one widens the tables, and that can leave an open pull request in conflict with `main`; merging `main` into your branch, keeping `main`'s version of the table plus your row, and running `python scripts/validate.py --fix` clears it, or a maintainer can.
+You do not need to line up the pipes with the rows around yours. The tables are padded so the list passes [awesome-lint](https://github.com/sindresorhus/awesome-lint), and a bot pads new rows after they land. Every table has the same fixed column widths, so padding a new row leaves the other rows alone. Please do not re-pad or reformat the tables: it changes every row, puts every other open pull request in conflict, and fails the format check. `python scripts/validate.py --fix` puts the widths back. If your own pull request is in conflict with `main`, merge `main` into your branch and keep `main`'s version of the table plus your row, or leave it to a maintainer.
 
 - **Name** -- the project name, as a user would recognise it. Keep it short.
-- **URL** -- a direct `https://` link to the repository or official project page. No tracking parameters, no redirect shorteners.
+- **URL** -- a direct `https://` link to the repository or official project page. No tracking parameters, no redirect shorteners. Name and link together, written as `[Name](URL)`, take at most 144 characters.
 - **Description** -- what it does, in **80 characters or fewer**. Start with a capital letter. No trailing period. No em-dash or en-dash; write `--` or `-` instead. Describe the function, not the pitch: "Query and optimise PostgreSQL databases" rather than "The ultimate AI-powered database companion".
 - **Language** -- the primary implementation language, one of: `TypeScript`, `JavaScript`, `Python`, `Go`, `Rust`, `Java`, `Kotlin`, `C#`, `C++`, `C`, `Ruby`, `PHP`, `Swift`, `Elixir`, `Scala`, `Dart`, `Lua`, `Shell`, `Zig`, `Multiple` for a polyglot monorepo, `Remote` for a hosted endpoint with no public source (see [hosted servers](#hosted-servers)), or `Built-in` for a server shipped inside another product.
 

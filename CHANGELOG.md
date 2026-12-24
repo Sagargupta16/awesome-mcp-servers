@@ -2,6 +2,17 @@
 
 Version headings below are documentation milestones. No git tag or GitHub release has been cut for any of them yet.
 
+## [2.15.1] - 2026-12-24
+
+### Fixed
+
+- One merge put every open pull request in conflict. #1712 added one entry and re-padded 1,548 rows: its author had run `--fix` over an 85-character description, which widened the column in every table, and 2.13.0's rule that a column never narrows kept the width after the description was shortened. All 224 open pull requests conflicted. The tables are back to their widths, which cleared about two thirds of the conflicts without a push to anyone's branch.
+- Table widths are fixed (`COLUMN_WIDTHS`, 144 / 80 / 17) instead of taken from the contents, so no row can re-pad another. A cell that is too long sticks out until it is shortened.
+
+### Added
+
+- `Validate format` fails a pull request that re-pads the tables, and an entry whose name and link take more than 144 characters or whose last column takes more than 17. The longest link on the list takes 142. CONTRIBUTING.md says both.
+
 ## [2.15.0] - 2026-12-22
 
 Ported from the sister list's 0.6.0 ([awesome-skills#103](https://github.com/Sagargupta16/awesome-skills/pull/103)) and fitted to MCP servers. Most visitors here came to submit, not to look: 283 visitors and 20 arrivals from Google in the 14 days before, against more than 750 merged pull requests since 2026-11-14.
