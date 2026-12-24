@@ -948,6 +948,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [TinyRex MCP](https://github.com/emirmrkaljevic/tinyrex-mcp)                                                                                     | Run TinyRex Apify scrapers for remote jobs, Shopify stores and B2B leads         | Python            |
 | [webfetch.run](https://webfetch.run/docs)                                                                                                        | Fetch JS-rendered pages as markdown, HTML or screenshots                         | Remote            |
 | [webmcp-gate](https://github.com/hon2be/webmcp-gate)                                                                                             | Call tools of a logged-in web app tab from your MCP agent, with in-page approval | TypeScript        |
+| [Xiaohongshu MCP](https://github.com/xpzouying/xiaohongshu-mcp)                                                                                  | Access RedNote (Xiaohongshu) data for AI assistants via MCP                      | Go                |
 | [Xquik MCP](https://github.com/Xquik-dev/x-twitter-scraper)                                                                                      | X/Twitter search, profile tweets, posting, and media tools                       | TypeScript        |
 
 ### Media & Entertainment
