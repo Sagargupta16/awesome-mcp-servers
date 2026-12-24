@@ -30,6 +30,7 @@ GITHUB_TOKEN=$(gh auth token) python scripts/check_submission.py --base-ref orig
 python scripts/check_new_links.py --base-ref origin/main   # only the links a change adds
 GITHUB_TOKEN=$(gh auth token) python scripts/thank_contributors.py --dry-run   # who the thank-you bot would comment on
 GITHUB_TOKEN=$(gh auth token) python scripts/staleness_report.py
+GITHUB_TOKEN=$(gh auth token) python scripts/rebuild_conflicts.py   # starred PRs only a conflict blocks; --push rebuilds them
 GITHUB_TOKEN=$(gh auth token) python scripts/build_site.py      # site into _site/; without a token it builds with no stars
 python -m http.server 8766 --directory _site                   # preview it
 ```
@@ -77,6 +78,7 @@ Ten workflows:
 - `site/banner.svg` -- README banner; `site/social.png` is a 1280x640 render of it, used as `og:image` (the repo's own Social preview setting takes the same file by hand; GitHub has no API for it)
 - `build_site.landing_pages()` -- one page per category and per language with 10 or more servers, for search engines; `panels()` draws `most-starred.svg` (one entry per repository, since a monorepo's servers share its stars) and `just-added.svg`, which README.md embeds from the live site
 - `scripts/star_check.py` -- the star ask and the star requirement. No contributor PR merges itself without its author's star (tidy.yml's whitespace-and-order PR, which carries only main's own content, is the one exception); the star never gets an entry past a failing required check, and a maintainer can merge any PR by hand
+- `scripts/rebuild_conflicts.py` -- clears merge conflicts on starred authors' PRs by pushing main plus their own new rows to their branch. Runs daily on Sagar's PC (Windows task `awesome-mcp rebuild conflicts`, `~/.claude/scripts/awesome-mcp-rebuild.sh`, log `~/.claude/local/awesome-mcp-rebuild.log`), because `GITHUB_TOKEN` cannot push to a fork. A form PR it has the bot rebuild still waits for its held checks to be approved
 - `tests/` -- pytest suite covering all three scripts, plus a guard that CONTRIBUTING's category table matches `SERVER_CATEGORIES`
 - `ruff.toml` -- pins the lint rule set so a local run and CI agree
 - `.github/ISSUE_TEMPLATE/add-server.yml` -- structured server-submission form
