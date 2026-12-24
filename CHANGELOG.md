@@ -2,6 +2,16 @@
 
 Version headings below are documentation milestones. No git tag or GitHub release has been cut for any of them yet.
 
+## [2.16.0] - 2026-12-24
+
+### Added
+
+- `scripts/rebuild_conflicts.py` rebuilds a starred author's pull request that only a merge conflict holds back: main plus the rows that pull request adds, pushed as a merge commit to its branch, never forced and with the text unchanged. It leaves edits, removals, more than 5 entries at once and rows the format check would reject for a maintainer. It runs on a maintainer's machine, since a workflow's `GITHUB_TOKEN` cannot push to a fork, and only says what it would do unless given `--push`.
+
+### Removed
+
+- Five entries whose repositories return 404: PackOpt MCP (#1221), SQLite Graph Memory (#227), and MCPCheck, TokenCut and FXCut (#1522). A lookup of all 1,026 linked repositories found no others gone.
+
 ## [2.15.1] - 2026-12-24
 
 ### Fixed
