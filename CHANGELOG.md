@@ -2,6 +2,12 @@
 
 Version headings below are documentation milestones. No git tag or GitHub release has been cut for any of them yet.
 
+## [2.16.2] - 2026-12-24
+
+### Removed
+
+- Gemini Local Master Hub (#794), whose repository returns 404. The `441777523` account is gone, and main's Link check failed on it on 2026-12-24.
+
 ## [2.16.1] - 2026-12-24
 
 ### Removed
