@@ -723,6 +723,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Wiro MCP](https://github.com/wiroai/Wiro-MCP)                                                                                                   | Search, price and run 1,000+ image, video, audio and LLM models                  | JavaScript        |
 | [X-APIKEY MCP](https://github.com/thieuhoangviet/x-apikey-mcp)                                                                                   | Unified LLM, 4K image, TTS and B2B catalog MCP via one key                       | Python            |
 | [Zambo](https://zambo.dev/mcp)                                                                                                                   | Remote MCP server: 153 tools, cross-AI continuity, AER-1 receipt per job         | Remote            |
+| [Velma MCP](https://github.com/modulate-ai/velma-mcp) | Voice AI: transcription, deepfake and AI music detection, PII redaction | Python |
 
 ### Finance
 
