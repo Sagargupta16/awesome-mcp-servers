@@ -835,6 +835,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Playwright MCP](https://github.com/microsoft/playwright-mcp)                                                                                    | Official Microsoft Playwright browser automation                                 | TypeScript        |
 | [QuorumProof](https://quorumproof.com/docs/)                                                                                                     | Deterministic SQL, ERP, DMARC, and Ed25519 release verification tools            | Remote            |
 | [UI Verify](https://uiverify.ai/docs/visual-testing-mcp-server)                                                                                  | Shows a coding agent each visual change its edit made, to accept or deny         | Remote            |
+| [Windows Sandbox MCP](https://github.com/shanselman/sandbox-mcp)                                                                                 | Spin up disposable Windows 11 sandboxes for app testing via MCP                  | JavaScript        |
 
 ### Security
 
