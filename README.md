@@ -13,6 +13,7 @@ npx skills add Sagargupta16/awesome-mcp-servers
 It works in Claude Code, Codex, Cursor and other agents that load skills, and asks before it sets anything up.
 
 **Or browse it yourself** at [sagargupta.online/awesome-mcp-servers](https://sagargupta.online/awesome-mcp-servers/), with search, category and language filters, and live stars. It is rebuilt from this README every hour, and so are these:
+| [RAQIM](https://raqim.pro) | Persistent project memory, structured briefs, and multi-angle content workflows via remote MCP | Remote |
 
 <a href="https://sagargupta.online/awesome-mcp-servers/"><img src="https://sagargupta.online/awesome-mcp-servers/most-starred.svg" width="400" alt="The most-starred MCP servers on the list right now"></a>
 <a href="https://sagargupta.online/awesome-mcp-servers/?sort=added"><img src="https://sagargupta.online/awesome-mcp-servers/just-added.svg" width="400" alt="The newest MCP servers on the list"></a>
