@@ -442,6 +442,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [viaSocket](https://github.com/walkover-mcp/viasocket)                                                                                           | Infrastructure for building apps and AI agents, with integrations and automation | Remote            |
 | [WebResume](https://webresume.live/connect)                                                                                                      | Write resumes and cover letters and track job applications over OAuth            | Remote            |
 | [Worklittle Jobs](https://docs.worklittle.com/mcp)                                                                                               | Search 7.5M+ jobs with visa, salary and distance filters, and apply from chat    | Remote            |
+| [Workspace369](https://workspace369.com/integrations/mcp/)                                                                                       | Official remote MCP server for client-work CRM, proposals, invoices and projects | Remote            |
 | [Zitieku](https://www.zitieku.com/developers/)                                                                                                   | Generate printable Chinese and English A4 handwriting worksheets (24 templates)  | Remote            |
 
 ### Search & Knowledge
