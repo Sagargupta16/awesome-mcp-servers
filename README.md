@@ -1071,6 +1071,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Revyl](https://github.com/RevylAI/revyl-cli)                                                                                                    | Run and check apps on cloud iOS simulators, Android emulators and browsers       | Go                |
 | [Site Access Check](https://github.com/ricco020/siteaccesscheck-mcp)                                                                             | WCAG 2.2 accessibility scan of a public URL with axe-core in headless Chrome     | Remote            |
 | [UI Verify](https://uiverify.ai/docs/visual-testing-mcp-server)                                                                                  | Shows a coding agent each visual change its edit made, to accept or deny         | Remote            |
+| [Windows Sandbox MCP](https://github.com/shanselman/sandbox-mcp)                                                                                 | Spin up disposable Windows 11 sandboxes for app testing via MCP                  | JavaScript        |
 
 ### Security
 
