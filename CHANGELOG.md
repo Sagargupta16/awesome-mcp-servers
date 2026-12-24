@@ -2,6 +2,12 @@
 
 Version headings below are documentation milestones. No git tag or GitHub release has been cut for any of them yet.
 
+## [2.16.1] - 2026-12-24
+
+### Removed
+
+- DianSou MCP (#1661) and myjoyu (#944), whose repositories return 404. The `diansou-org` account is gone and `hamaguti0000/myjoyu-mcp` was deleted or made private, so main's link check failed on 2026-12-24 on exactly these two links.
+
 ## [2.16.0] - 2026-12-24
 
 ### Added
