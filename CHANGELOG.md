@@ -2,6 +2,46 @@
 
 Version headings below are documentation milestones. No git tag or GitHub release has been cut for any of them yet.
 
+## [2.16.0] - 2026-12-24
+
+### Added
+
+- `scripts/rebuild_conflicts.py` rebuilds a starred author's pull request that only a merge conflict holds back: main plus the rows that pull request adds, pushed as a merge commit to its branch, never forced and with the text unchanged. It leaves edits, removals, more than 5 entries at once and rows the format check would reject for a maintainer. It runs on a maintainer's machine, since a workflow's `GITHUB_TOKEN` cannot push to a fork, and only says what it would do unless given `--push`.
+
+### Removed
+
+- Five entries whose repositories return 404: PackOpt MCP (#1221), SQLite Graph Memory (#227), and MCPCheck, TokenCut and FXCut (#1522). A lookup of all 1,026 linked repositories found no others gone.
+
+## [2.15.1] - 2026-12-24
+
+### Fixed
+
+- One merge put every open pull request in conflict. #1712 added one entry and re-padded 1,548 rows: its author had run `--fix` over an 85-character description, which widened the column in every table, and 2.13.0's rule that a column never narrows kept the width after the description was shortened. All 224 open pull requests conflicted. The tables are back to their widths, which cleared about two thirds of the conflicts without a push to anyone's branch.
+- Table widths are fixed (`COLUMN_WIDTHS`, 144 / 80 / 17) instead of taken from the contents, so no row can re-pad another. A cell that is too long sticks out until it is shortened.
+
+### Added
+
+- `Validate format` fails a pull request that re-pads the tables, and an entry whose name and link take more than 144 characters or whose last column takes more than 17. The longest link on the list takes 142. CONTRIBUTING.md says both.
+
+## [2.15.0] - 2026-12-22
+
+Ported from the sister list's 0.6.0 ([awesome-skills#103](https://github.com/Sagargupta16/awesome-skills/pull/103)) and fitted to MCP servers. Most visitors here came to submit, not to look: 283 visitors and 20 arrivals from Google in the 14 days before, against more than 750 merged pull requests since 2026-11-14.
+
+### Added
+
+- `skills/find-mcp-server`: an installable skill that lets an agent search this list. `scripts/find.py` (standard library only) reads the published `servers.json`, filters by hosted or local, language and category, and ranks entries that match every word first. The skill has the agent show options, say what a server can reach, and wait for a yes before setting anything up.
+- A landing page per category (`/security-mcp-servers/`) and per language with 10 or more servers (`/python-mcp-servers/`, `/remote-mcp-servers/`), each with its own title and description, plus `sitemap.xml`, canonical links and a social preview image (`site/social.png`).
+- "Just added" as a site sort and an `added` date in `servers.json`, read from README.md's git history, so `pages.yml` now checks out the full history.
+- A banner and two live images at the top of README.md, most starred and just added. The site build redraws both, so they need no commits here.
+
+### Fixed
+
+- On phones the site was 60px wider than a 375px screen, so every page scrolled sideways: one long repository name set the width of the whole card column, and the hero glow stretched the page. Cards now shrink to the screen, buttons are 44px tall, and the header fits a 360px screen.
+
+### Not ported
+
+- The sister list's "Copy install" button. Every skill installs with one command; an MCP server's setup differs per server and client, and the list does not store it, so a generated command would often be wrong.
+
 ## [2.14.0] - 2026-12-22
 
 ### Added
