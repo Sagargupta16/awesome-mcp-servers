@@ -1638,6 +1638,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Publora](https://github.com/publora/mcp-server)                                                                                                 | Draft, schedule and publish posts to LinkedIn, X, Instagram, TikTok and 6 more   | JavaScript        |
 | [PulseAgent AX](https://pulseagent.io/llms.txt) | Keyless AI buyer readiness audits, PR patches, catalog search and B2A quotes | Remote |
 | [PulseAgent Trade CRM](https://crm.pulseagent.io/.well-known/mcp/server-card.json) | Multi-tenant B2B trade CRM for leads, deals, quotes, invoices and WhatsApp | Remote |
+| [PulseAgent Workspace](https://console.pulseagent.io/api/agent/install.md) | GEO visibility, enterprise knowledge, B2B prospecting and CRM via OAuth 2.1 | Remote |
 | [PulsePost](https://nindzia.com/ai-agents)                                                                                                       | Social media scheduler: draft, schedule and publish posts from AI assistants     | Remote            |
 | [QR-hi](https://qr-hi.com/docs/mcp)                                                                                                              | Create dynamic QR codes and short links, re-point printed codes, read scan stats | Remote            |
 | [QuestionPunk](https://www.questionpunk.com/features/mcp-server)                                                                                 | Create and publish surveys and AI interviews, then read responses and cross-tabs | Remote            |
