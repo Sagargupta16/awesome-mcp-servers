@@ -1245,6 +1245,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [webmcp-gate](https://github.com/hon2be/webmcp-gate)                                                                                             | Call tools of a logged-in web app tab from your MCP agent, with in-page approval | TypeScript        |
 | [Xiaohongshu MCP](https://github.com/xpzouying/xiaohongshu-mcp)                                                                                  | Access RedNote (Xiaohongshu) data for AI assistants via MCP                      | Go                |
 | [Xquik MCP](https://github.com/Xquik-dev/x-twitter-scraper)                                                                                      | X/Twitter search, profile tweets, posting, and media tools                       | TypeScript        |
+| [XTikAPI](https://github.com/xtikapi/xtikapi)                                                                                                    | Public social data from 21 platforms (Douyin, Xiaohongshu, TikTok, YouTube, X)   | TypeScript        |
 
 ### Media & Entertainment
 
