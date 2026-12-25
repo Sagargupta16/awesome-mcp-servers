@@ -1386,6 +1386,7 @@ but not all of resources and prompts.
 - [MCP GitHub Discussions](https://github.com/modelcontextprotocol/modelcontextprotocol/discussions) - Official community discussions.
 - [r/ClaudeAI](https://www.reddit.com/r/ClaudeAI/) - Reddit community with MCP discussions.
 - [MCP Servers Directory](https://mcpservers.org/) - Web directory of MCP servers.
+- [MCPMails Open Directory](https://mcpmails.com/directory) - Free open directory of 450+ MCP servers, Agent Skills and HTTP x402 APIs with live JSON, RSS and llms.txt feeds.
 - [MCP Contributors Discord](https://discord.gg/6CSzBmMkjX) - Official Discord for MCP spec, SDK and working group discussion.
 - [Glama MCP Registry](https://glama.ai/mcp/servers) - Searchable registry of open-source MCP servers.
 - [Smithery](https://smithery.ai/) - Hosted MCP server registry and marketplace for agent tool connections.
