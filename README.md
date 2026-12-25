@@ -590,6 +590,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [XO English](https://github.com/xoenglish/xoenglish-mcp)                                                                                         | Search 4.84M+ TV, film, TED talk and book lines with 4-register usage stats      | Multiple          |
 | [zodiak.info.pl](https://zodiak.info.pl/dla-ai)                                                                                                  | Astrology from astronomy: birth charts, transits, synastry, Vedic chart          | Remote            |
 | [XERJ](https://github.com/xerj-org/xerj)                                                                                                         | AI-native search engine with MCP support for code and agent memory               | Rust              |
+| [ZoneIA](https://zoneia.fr/llms.txt) | Search a French-language directory of 480+ AI tools and read each tool's page | Remote |
 
 ### Communication
 
