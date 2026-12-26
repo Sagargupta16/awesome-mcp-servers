@@ -250,7 +250,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [XcodeBuildMCP](https://github.com/getsentry/MobileBuildMCP)                                                                                     | Build, run and debug Xcode iOS and macOS projects from an agent                  | TypeScript        |
 | [XRef](https://github.com/alex09x/xref)                                                                                                          | Find cross-references in compiled binaries through a read-only MCP server        | Rust              |
 | [Zaru](https://myzaru.com/guides/one-endpoint-for-every-tool)                                                                                    | Hosted MCP gateway: one endpoint, per-key tool profiles, writes need approval    | Remote            |
-| [Stealthified MCP](https://github.com/BernathYoni/stealthified-mcp) | AI text humanizer & live GPTZero AI detection MCP server | Node.js |
+| [Stealthified MCP](https://github.com/BernathYoni/stealthified-mcp) | AI text humanizer & live GPTZero AI detection MCP server | JavaScript |
 
 
 ### Cloud & Infrastructure
