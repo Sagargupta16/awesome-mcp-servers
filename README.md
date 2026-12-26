@@ -1308,6 +1308,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [GetIt Download](https://getit.itera102.cloud/en/docs/agents/) | Save permitted public video as MP4 or M4A, check quotas and track jobs | Remote |
 | [GetYouTubeTranscript](https://github.com/tubeagentkit/youtube-mcp)                                                                              | Get YouTube transcripts with timestamps, search videos, browse channels          | TypeScript        |
 | [GrooveSheet](https://www.groovesheet.net/developers/docs)                                                                                       | Sheet music, MIDI and isolated stems for songs from AI transcriptions            | Remote            |
+| [HyperFrames AI Assets](https://github.com/AthrunChen/hyperframes-ai-assets) | Generate and cache style-locked AI visual assets for HTML video compositions | JavaScript |
 | [HyperFrames by HeyGen](https://hyperframes.heygen.com/guides/mcp)                                                                               | Make, revise and render MP4 videos from chat, built as HTML compositions         | Remote            |
 | [Bump Tools MCP](https://github.com/BumpIntoPresent/bump-tools-mcp) | Audio mastering, LUFS, cover art, stem, royalty, mix QC, DJ & hardware tools | Remote |
 | [Importly](https://www.importly.io/docs)                                                                                                         | Turn any video, audio or podcast link into files, transcripts and metadata       | Remote            |
