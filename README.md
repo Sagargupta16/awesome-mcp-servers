@@ -347,6 +347,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [TiHub](https://github.com/ximmit/tihub-mcp)                                                                                                     | Databricks, Snowflake, Redshift, Glue and AWS cost estimates on list prices      | JavaScript        |
 | [Vercel Next DevTools MCP](https://github.com/vercel/next-devtools-mcp)                                                                          | Official Next.js dev tools for coding agents                                     | TypeScript        |
 | [wrangler-local-mcp](https://github.com/xudukongju/wrangler-local-mcp)                                                                           | Read-only MCP server for local Cloudflare Wrangler v3 D1, KV, R2, DO and traces  | TypeScript        |
+| [ZeroLog Firmware Index](https://firmware-index.zerolog.ch/api-docs)                                                                             | Read-only hardware firmware, security advisory, and CISA KEV lifecycle lookup    | Remote            |
 | [Zorven](https://github.com/tkodcumpeg4/zorven)                                                                                                  | Publish localhost services over HTTPS with private networking and MCP            | Go                |
 
 ### Productivity
