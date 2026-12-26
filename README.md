@@ -1852,6 +1852,7 @@ but not all of resources and prompts.
 ## Tutorials & Articles
 
 - **[A1 Lane](https://a1lane.ai/mcp)** - Official hosted remote MCP server (`https://a1lane.ai/mcp/v1`, Streamable HTTP + OAuth 2.1) for scheduling and publishing across 12 social platforms, plus 6 community connectors, with post-publish delivery receipts ([docs](https://docs.a1lane.ai/mcp/overview)).
+- [tengbot/claude-motion-mcp-starter](https://github.com/tengbot/claude-motion-mcp-starter) - MIT-licensed MCP starter for zero-setup 60fps browser motion graphics generation via [nene.video](https://nene.video/claude-motion) (free daily preview, one-time credits).
 - [ChargebackDesk](https://github.com/dheerajitbhu/chargebackdesk-plugin) - Remote MCP server for Stripe chargebacks and disputes: inspect deadlines, answer evidence questions, and review draft responses.
 - [Introduction to MCP](https://modelcontextprotocol.io/introduction) - Official introduction to the protocol.
 - [Building Your First MCP Server](https://modelcontextprotocol.io/quickstart/server) - Step-by-step server tutorial.
