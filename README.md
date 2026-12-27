@@ -510,6 +510,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Website AI-Readiness Audit Docs MCP](https://github.com/velaagentworks-bot/agent-readiness)                                                     | Search saved website docs: llms.txt, JSON-LD and robots.txt                      | Python            |
 | [XO English](https://github.com/xoenglish/xoenglish-mcp) | Search 4.84M+ TV, film, TED talk and book lines with 4-register usage stats | Multiple |
 | [zodiak.info.pl](https://zodiak.info.pl/dla-ai)                                                                                                  | Astrology from astronomy: birth charts, transits, synastry, Vedic chart          | Remote            |
+| [IPtorch Patent Search](https://iptorch.com/free-patent-search-connector)                                                                        | Free US/EP patent prior-art search and mechanical claim-chart MCP server         | Remote            |
 
 ### Communication
 
