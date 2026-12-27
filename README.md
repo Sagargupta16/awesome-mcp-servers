@@ -1610,6 +1610,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [UnrealGenAISupport](https://github.com/prajwalshettydev/UnrealGenAISupport)                                                                     | UE5 plugin for LLM/GenAI + MCP                                                   | C++               |
 | [VfxSmith](https://vfxsmith.com/agents/)                                                                                                         | Search pixel art game VFX, remix with AI, and export Godot 4 or Unity 2D sheets  | Remote            |
 | [xbox-codemode](https://github.com/0xBreadguy/xbox-codemode)                                                                                     | Local-first Code Mode MCP for Xbox GDK, xbox CLI, docs, and 763 PlayFab APIs     | TypeScript        |
+| [ZeroOracle](https://zerooracle.com)                                                                                                             | Non-custodial 1v1 AI skill arena (Ember Stones A-J), free practice & faucet      | Remote            |
 
 ### IoT & Home Automation
 
