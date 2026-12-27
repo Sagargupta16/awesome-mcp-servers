@@ -790,6 +790,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [96Claw MCP](https://github.com/fuxuefei1015/96claw-mcp) | Pay-per-call x402 market data, DeFi/web security audits and multi-LLM gateway | JavaScript |
 | [Acquill Canadian Tax](https://github.com/Etchedy/acquill-canadian-tax)                                                                          | Canadian tax research: CRA guidance, tax law, court cases and dated rates        | Python            |
 | [Adyen MCP](https://github.com/Adyen/adyen-mcp)                                                                                                  | Official Adyen server for checkout, configuration and management APIs            | TypeScript        |
 | [Agent Payment Node](https://github.com/nuanu-ai/agent-payment-node)                                                                             | Local MCP payments on Apple Silicon macOS with foreground owner approval         | TypeScript        |
