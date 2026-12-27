@@ -1942,6 +1942,9 @@ but not all of resources and prompts.
 | [Windsurf](https://windsurf.com)                                                                                                                 | Windsurf AI IDE (formerly Codeium)                                               | Standard          |
 | [YPipe](https://ypipe.com/)                                                                                                                      | Local-first desktop & Docker MCP client for compact models with bundled runtimes | Standard          |
 | [Zed](https://zed.dev/)                                                                                                                          | High-performance code editor                                                     | Partial           |
+| [Jobrona](https://github.com/lightsmite/jobrona-mcp) | Search 8M+ live ATS jobs, match resumes, check salaries & auto-apply (44 tools) | Tools + resources |
+| [YGift (GiftChecker)](https://github.com/lightsmite/giftchecker-mcp) | Read-only Telegram collectible gift prices, rarity, sales & cheapest listings | Tools + resources |
+| [Fixlane Security](https://github.com/lightsmite/fixlane-plugin) | Check installed developer software & CVEs against reviewed security fixes | Tools only |
 ## Tutorials & Articles
 
 - **[A1 Lane](https://a1lane.ai/mcp)** - Official hosted remote MCP server (`https://a1lane.ai/mcp/v1`, Streamable HTTP + OAuth 2.1) for scheduling and publishing across 12 social platforms, plus 6 community connectors, with post-publish delivery receipts ([docs](https://docs.a1lane.ai/mcp/overview)).
