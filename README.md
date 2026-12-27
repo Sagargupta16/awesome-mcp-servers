@@ -490,6 +490,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Well Stockd](https://github.com/SamWylde/wellstockd-skills)                                                                                     | See your kitchen, recipes and meal plan, and add to your shopping list           | Remote            |
 | [Worklittle Jobs](https://docs.worklittle.com/mcp)                                                                                               | Search 7.5M+ jobs with visa, salary and distance filters, and apply from chat    | Remote            |
 | [Zitieku](https://www.zitieku.com/developers/)                                                                                                   | Generate printable Chinese and English A4 handwriting worksheets (24 templates)  | Remote            |
+| [RaiseKit: Find Investors](https://raisekit.co/mcp) | Find investors, track a fundraising pipeline and draft follow-ups | Remote |
 
 ### Search & Knowledge
 
