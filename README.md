@@ -630,6 +630,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [YC-Radar](https://github.com/R7lab/yc-radar) | Search 6,425+ YC startups, cohort analytics, founder LinkedIn/X & open jobs | Python |
 | [zodiak.info.pl](https://zodiak.info.pl/dla-ai)                                                                                                  | Astrology from astronomy: birth charts, transits, synastry, Vedic chart          | Remote            |
 | [ZoneIA](https://zoneia.fr/llms.txt)                                                                                                             | Search a French-language directory of 480+ AI tools and read each tool's page    | Remote            |
+| [CPSC eFiling & CAS Compliance MCP](https://github.com/ldc861117/industrial-compliance-lab-cas-mcp) | US CPSC lab scope verification and REACH, RoHS, TSCA CAS lookup | JavaScript |
 
 ### Communication
 
@@ -993,6 +994,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [ZapToll](https://zaptoll.com/docs)                                                                                                              | Pay-per-call stock and crypto quotes, SEC filings, web search and token risk     | Remote            |
 | [Zerodha Kite MCP](https://github.com/zerodha/kite-mcp-server)                                                                                   | Official Zerodha Kite server for Indian holdings, orders and quotes              | Go                |
 | [Zovo Grant Finder](https://grant-finder.zovo.one/)                                                                                              | Search Grants.gov federal grants and export XLSX trackers and ICS deadlines      | Remote            |
+| [Global B2B Compliance MCP](https://github.com/ldc861117/global-b2b-compliance-mcp) | Official EU VIES VAT, Brazil BCB PTAX FX and US Federal Register checks | JavaScript |
 
 ### Monitoring & Observability
 
@@ -1285,6 +1287,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Vulnerability Exposure MCP](https://github.com/MRFrazer25/Vulnerability-Exposure-MCP)                                                           | Check IPs, domains, CVEs and software versions for confirmed vulnerabilities     | Python            |
 | [web-intel-cli](https://github.com/tuonili/web-intel-cli)                                                                                        | Zero-dep website audit: tech stack, DNS/SPF/DMARC, RDAP/WHOIS, llms.txt & RSS    | Python            |
 | [Xcelcor](https://xcelcor.com/developers)                                                                                                        | Scam alerts, data breaches, exploited flaws and FTC-backed checks                | Remote            |
+| [Perspective Migration & Video Safety Gate MCP](https://github.com/ldc861117/jev-perspective-video-safety-gate-mcp) | Drop-in Perspective API replacement and short-video safety gate | JavaScript |
 
 ### Web Browsing & Scraping
 
