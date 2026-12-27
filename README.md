@@ -1047,6 +1047,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [AgencyX](https://agencyx.dev/developers) | Edit and publish hosted websites: pages, posts, forms, SEO and version restore | Remote |
 | [aicad-mcp](https://github.com/ACs-del/aicad-mcp)                                                                                                | Generate watertight STL, B-rep STEP, and DXF parts for 3D printing               | TypeScript        |
 | [Ainestra Multimodal MCP](https://github.com/AthrunChen/ainestra-multimodal-mcp) | Generate video, 4K images, Suno music, 3D meshes and quote costs via stdio MCP | JavaScript |
+| [AIVoiceDB](https://aivoicedb.com/mcp) | Look up ElevenLabs voice IDs and find replacements for expiring ones | Remote |
 | [Animate4Me](https://animate4me.com/api.html#mcp)                                                                                                | Turn a picture into a Spine 2D animation and save the Spine files to a project   | Remote            |
 | [Annodine Studio Paris MCP](https://github.com/DONJELESEIN/annodine-studio-tools) | Studio photometry, Paris solar path, FOV, power load, gear & quote tools | JavaScript |
 | [AntV Chart MCP](https://github.com/antvis/mcp-server-chart)                                                                                     | Official AntV server generating 25+ chart types                                  | TypeScript        |
