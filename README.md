@@ -471,6 +471,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [WebResume](https://webresume.live/connect)                                                                                                      | Write resumes and cover letters and track job applications over OAuth            | Remote            |
 | [Worklittle Jobs](https://docs.worklittle.com/mcp)                                                                                               | Search 7.5M+ jobs with visa, salary and distance filters, and apply from chat    | Remote            |
 | [Zitieku](https://www.zitieku.com/developers/)                                                                                                   | Generate printable Chinese and English A4 handwriting worksheets (24 templates)  | Remote            |
+| [GRAF](https://rec.2brain.pro/help/mcp) | Read-only OAuth 2.1 MCP for meeting summaries, speaker-attributed transcripts, and cross-meeting search | Remote |
 
 ### Search & Knowledge
 
