@@ -296,7 +296,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [XRef](https://github.com/alex09x/xref)                                                                                                          | Find cross-references in compiled binaries through a read-only MCP server        | Rust              |
 | [Zaru](https://myzaru.com/guides/one-endpoint-for-every-tool)                                                                                    | Hosted MCP gateway: one endpoint, per-key tool profiles, writes need approval    | Remote            |
 | [Stealthified MCP](https://github.com/BernathYoni/stealthified-mcp) | AI text humanizer & live GPTZero AI detection MCP server | JavaScript |
-- [ShipPulse Audit](https://github.com/Darren-Ter/shippulse-audit-mcp) - Free Remote MCP Server (`https://shippulse-audit.tzyong990808.workers.dev/mcp`, Streamable HTTP, no auth) and zero-dependency CLI for auditing website speed, security headers, SEO, and `llms.txt`.
+| [ShipPulse Audit](https://github.com/Darren-Ter/shippulse-audit-mcp) | Audit website speed, security headers, SEO and llms.txt via MCP or CLI | Remote |
 
 
 ### Cloud & Infrastructure
