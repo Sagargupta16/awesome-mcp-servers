@@ -1050,6 +1050,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Yahoo Finance MCP](https://github.com/Alex2Yang97/yahoo-finance-mcp)                                                                            | Stock data and financial info                                                    | Python            |
 | [ZapToll](https://zaptoll.com/docs)                                                                                                              | Pay-per-call stock and crypto quotes, SEC filings, web search and token risk     | Remote            |
 | [Zerodha Kite MCP](https://github.com/zerodha/kite-mcp-server)                                                                                   | Official Zerodha Kite server for Indian holdings, orders and quotes              | Go                |
+| [zestify-fee-calc](https://github.com/zestifym1771-sketch/zestify-fee-calc) | Forward and reverse fee math for Stripe, PayPal, Square, Shopify, Etsy, Upwork | JavaScript |
 | [Zovo Grant Finder](https://grant-finder.zovo.one/)                                                                                              | Search Grants.gov federal grants and export XLSX trackers and ICS deadlines      | Remote            |
 
 ### Monitoring & Observability
