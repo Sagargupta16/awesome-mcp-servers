@@ -1,3 +1,4 @@
+
 # Awesome MCP Servers [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 > [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) is an open protocol that lets AI applications such as Claude, ChatGPT, Cursor and Windsurf connect to local and remote tools and data through servers.
@@ -1764,6 +1765,8 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [App Store Reviews Pain Analyzer](https://github.com/little7-qaq/app-store-reviews-pain-analyzer)                                                | Fetch Apple App Store reviews and cluster 1-3 star pain points and regressions   | JavaScript        |
 | [App Store Tools by Volution Technology](https://volutiontechnology.com/apps/guides/app-store-mcp-in-claude-cursor-vs-code/)                     | App Store keyword ranks, reviews, top charts and app changes                     | Remote            |
 | [Appcanto](https://github.com/Younkyum/appcanto-mcp)                                                                                             | App Store, Google Play, AdMob, AdSense and GA4 revenue, payouts and ASO ranks    | Remote            |
+|[Fresh ATS Jobs MCP](https://github.com/binbin7418-dotcom/fresh-ats-jobs-mcp)|Live normalized job postings from Greenhouse, Lever and Ashby boards as hiring signals, no login|Python|
+|[Website Contact Finder MCP](https://github.com/binbin7418-dotcom/website-contact-finder-mcp)|Extract MX-verified business emails, phones and social links from any website domain|Python|
 | [Aron Dental Tools](https://github.com/Arondental/aron-dental-tools)                                                                             | Dental front-desk calculators, scripts, review links and SEO checks              | TypeScript        |
 | [Ascension](https://ascension.fyi/ai/)                                                                                                           | Daily blended iOS and Android ranks for consumer AI apps                         | Remote            |
 | [ASOClimb](https://asoclimb.com/docs/mcp)                                                                                                        | App Store and Google Play ASO: keyword research, rank tracking, competitor gaps  | Remote            |
