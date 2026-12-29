@@ -1095,6 +1095,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [VictoriaMetrics MCP](https://github.com/VictoriaMetrics/mcp-victoriametrics)                                                                    | Official VictoriaMetrics metrics and logs queries                                | Go                |
 | [Zabbix MCP](https://github.com/mpeirone/zabbix-mcp-server)                                                                                      | Zabbix monitoring hosts, triggers, problems and templates                        | Python            |
 | [Zabbix MCP Server (initMAX)](https://github.com/initMAX/zabbix-mcp-server)                                                                      | Self-hosted server for the complete Zabbix API, OAuth 2.1, read-only default     | Python            |
+| [Zhongzhuancha MCP](https://github.com/abcabc354/zhongzhuancha-mcp) | Read-only zero-dependency MCP server for querying public AI API relay rankings and 72h availability monitoring | JavaScript |
 
 ### Design & Creative
 
