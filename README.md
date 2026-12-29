@@ -1638,6 +1638,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [MealPrepFinder](https://mealprepfinder.com/mcp/) | Verified all-in US meal delivery pricing, fees, and cook-vs-buy math | Remote |
 | [Merchant Legitimacy & Checkout-Fee Estimator](https://github.com/northstar-venture-studio/merchant-oracle) | Checks online store legitimacy and extracts disclosed checkout fees | Remote |
 | [Nexscope](https://github.com/nexscope-ai/nexscope-ecommerce-api)                                                                                | Ecommerce product research API and remote MCP for Amazon                         | Python            |
+| [Open Shop](https://buyopenshop.com/for-agents) | Search Open Shop products, check part fit, quote orders and make checkout links | Remote |
 | [Oppi Digital Products](https://github.com/Reggiebro/oppi-digital-products)                                                                      | Storefront MCP for digital products: catalog, free samples, crypto checkout      | JavaScript        |
 | [Packrift MCP](https://github.com/Packrift/packrift-mcp)                                                                                         | Packaging catalog search, pricing, inventory, and cart URLs                      | TypeScript        |
 | [Perklo](https://www.perklo.lol/developers)                                                                                                      | Live UK deals, global voucher codes and ticket announcements                     | Remote            |
