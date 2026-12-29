@@ -1,12 +1,6 @@
 # CLAUDE.md
 
-> This file stacks on top of the workspace root at `C:\Code\GitHub\`:
-> - Root [`CLAUDE.md`](../../CLAUDE.md) -- voice, rules, routing map, references, skills, slash commands, conventions.
-> - Root [`MEMORY.md`](../../MEMORY.md) -- live facts across repos.
-> - Root [`STATUS.md`](../../STATUS.md) -- live PR/CI/security dashboard.
-> - [`.claude/resources/`](../../.claude/resources/README.md) -- deep reference for collaboration, workflow, git, OSS, debugging, voice.
->
-> Read those first. The guidance below only adds **repo-specific context** -- it does not override anything in the root.
+> This file stacks on top of the workspace root `CLAUDE.md`, which loads by itself. It holds only what is specific to this repo.
 
 ## Project
 
@@ -109,6 +103,7 @@ Ten workflows:
 
 - Follow `CONTRIBUTING.md` when adding entries: most-appropriate existing category, and alphabetical order where convenient. Neither one-server-per-PR nor ordering is enforced; both are preferences the checks only mention.
 - Only add servers meeting the quality bar: open source, documented README, actively maintained, working MCP implementation, not a duplicate. A hosted server with closed source meets the "Hosted servers" rules in CONTRIBUTING.md instead; a closed-source server you run yourself (Axe MCP's container) has no written rule yet.
+- On a pull request whose author has not starred, the star-check comment is the only comment. Post no status or hold note beside it, and put a change the contributor must make in one review.
 - Don't remove entries without a stated reason (broken link, abandoned, no longer MCP, over the 180-day bar, no licence). Community depends on the list.
 - New categories need an issue discussion first, not a direct PR. Adding one means editing `SERVER_CATEGORIES` in `scripts/validate.py` and the table in `CONTRIBUTING.md` together -- a test fails if they disagree.
 - Changing a rule in `CONTRIBUTING.md` means changing `scripts/check_submission.py` in the same commit. A documented bar the gate does not enforce, or a gate stricter than the docs, is the defect this repo keeps producing.
