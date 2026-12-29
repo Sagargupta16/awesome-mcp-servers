@@ -1600,6 +1600,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Dropify](https://github.com/xozxro/dropify-mcp) | Restocks, drops and prices from official artist merch stores | TypeScript |
 | [DutyMeter MCP](https://github.com/folkkey/mcp-compliance-servers)                                                                               | Cross-border landed cost, US Sec 321, EU IOSS & 2026 de minimis calculator       | Python            |
 | [E-commerce Sales MCP](https://github.com/GeminiGeorge22/ecommerce-sales-mcp)                                                                    | Amazon bestsellers and reviews, eBay sold prices, TikTok Shop and Etsy sales     | Python            |
+| [Electric Peace](https://github.com/electricpeace/electric-peace-mcp) | List custom art products, create Stripe Checkout orders, and check order status | JavaScript |
 | [Fine Goods Gift Catalog](https://github.com/enigma-1111/gift-catalog) | Search personalized gift guides and picks by recipient and occasion | JavaScript |
 | [eBay MCP](https://github.com/YosefHayim/ebay-mcp)                                                                                               | 325 tools for eBay Sell APIs                                                     | TypeScript        |
 | [Ecommerce GEO & EAA AutoFix MCP](https://github.com/little7-qaq/geofix-llmstxt-toolkit)                                                         | Audit e-commerce sites for AI crawler access, llms.txt, schema and EU EAA        | JavaScript        |
