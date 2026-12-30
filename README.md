@@ -1814,6 +1814,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [ABG Media](https://1000print.ru/agents/) | GEO service catalog, RUB pricing, public benchmarks and AI Radar check links | Remote |
 | [AdClaw](https://adclaw-mcp.sbae36175.workers.dev/docs)                                                                                          | Generate product shots, ad creatives, campaign packs and commercial storyboards  | Remote            |
 | [AdCreator AI](https://adcreator-ai.com/public/mcp.html)                                                                                         | Generate ad images and ad headlines for e-commerce and Shopify products          | Remote            |
 | [AdRadar MCP](https://adradarmcp.cloud/en/setup/)                                                                                                | Search the public Meta Ad Library and rank active ads by run time                | Remote            |
