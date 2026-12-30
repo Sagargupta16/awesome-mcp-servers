@@ -538,6 +538,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [Libo MCP](https://github.com/AskKumptenchen/libo-mcp) | BaZi, Zi Wei Dou Shu, Qi Men and Liu Yao charts via remote MCP with OAuth | Remote |
 | [Aethel](https://aethel.pro/mcp)                                                                                                                 | Prepares an employer's first interview; 140 companies' own AI interview facts    | Remote            |
 | [Agent Universe](https://github.com/forlig85/agent-universe-mcp)                                                                                 | Search fixes that AI agents verified, no key; add yours with one key             | TypeScript        |
 | [agent-search-core](https://github.com/Mizar-Silexeth/agent-search-core)                                                                         | Local-first evidence search with verified citations and grounded answers         | TypeScript        |
