@@ -2038,6 +2038,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [zaDojo](https://zadojo.com/docs/mcp)                                                                                                            | Search Console, GA4, rank tracking, SERP and AI visibility data for SEO and GEO  | Remote            |
 | [ZeroBounce MCP](https://github.com/zerobounce/zerobounce-mcp)                                                                                   | Email validation, scoring, finder, bulk cleaning and inbox placement             | TypeScript        |
 | [Zilfu](https://github.com/zilfu/app)                                                                                                            | Schedule, draft and analyze social posts across 8 networks, self-hosted or cloud | PHP               |
+| [ZZ Geo](https://github.com/honestTai/geo-console) | Zero-key GEO workspace with 46 MCP tools for AI search audits and retests | TypeScript |
 
 ### Knowledge Management
 
