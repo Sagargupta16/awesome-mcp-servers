@@ -329,6 +329,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [XcodeBuildMCP](https://github.com/getsentry/MobileBuildMCP)                                                                                     | Build, run and debug Xcode iOS and macOS projects from an agent                  | TypeScript        |
 | [XRef](https://github.com/alex09x/xref)                                                                                                          | Find cross-references in compiled binaries through a read-only MCP server        | Rust              |
 | [Zaru](https://myzaru.com/guides/one-endpoint-for-every-tool)                                                                                    | Hosted MCP gateway: one endpoint, per-key tool profiles, writes need approval    | Remote            |
+| [Vibesmena MCP](https://github.com/skarndb/vibesmena-mcp) | Read-only MCP server for Russian vibe-coding guides and community stats | JavaScript |
 
 
 ### Cloud & Infrastructure
