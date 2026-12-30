@@ -2295,3 +2295,4 @@ A remote server. `type` is not optional here: an entry with a `url` and no `type
 ```
 
 Where that JSON lives, and which extra keys it takes, differs per client -- check your own client's docs. The protocol's [guide to connecting a local server](https://modelcontextprotocol.io/docs/develop/connect-local-servers) walks through the stdio case, and each server's README lists the arguments, tokens and environment variables it expects.
+- [YWave Global Studio MCP](https://github.com/yuanweizhang94-crypto/ywave-ai-video-mcp) - Zero-dependency stdio & hosted 16-tool Streamable HTTP MCP (`https://studio.imzyw.com/api/mcp`) for 40+ AI video/image/audio models, Infinite Canvas workflows (`https://studio.imzyw.com/canvas`), and CapCut/FCPXML timeline export.
