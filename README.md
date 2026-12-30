@@ -821,6 +821,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [PDFops MCP](https://github.com/pdfops/pdfops-mcp)                                                                                               | Inspect and fill PDF form fields by name and extract invoice data with checks    | TypeScript        |
 | [Priviy Cloud Storage](https://www.priviy.com/llms.txt)                                                                                          | Cheapest free or end-to-end encrypted cloud storage for a size, cost over years  | Remote            |
 | [S3 Tables MCP](https://github.com/awslabs/mcp/tree/main/src/s3-tables-mcp-server)                                                               | Official AWS S3 Tables                                                           | Python            |
+| [Simple Agent Store](https://github.com/darkrishabh/simple-agent-store)                                                                          | Store and retrieve notes, tasks and JSON across agents using local SQLite        | TypeScript        |
 | [Vacumify](https://github.com/kuroi17/vacumify)                                                                                                  | Audit disk usage, find duplicates, and recycle dev caches or AI model bloat      | Multiple          |
 
 ### AI & ML
@@ -2167,4 +2168,147 @@ but not all of resources and prompts.
 | [Cline](https://github.com/cline/cline)                                                                                                          | Autonomous coding agent extension for VS Code                                    | Tools + resources |
 | [Continue](https://continue.dev/)                                                                                                                | Open-source AI code assistant for VS Code and JetBrains                          | Standard          |
 | [Cursor](https://cursor.com/)                                                                                                                    | AI-powered code editor                                                           | Full              |
-| [Fixlane Security](https://github.com/lightsmite/fixlane-plugin)                                                                                 | Check installed developer software & CVEs against reviewed security fixes        | Tools only      
+| [Fixlane Security](https://github.com/lightsmite/fixlane-plugin)                                                                                 | Check installed developer software & CVEs against reviewed security fixes        | Tools only        |
+| [Gemini CLI](https://github.com/google-gemini/gemini-cli)                                                                                        | Google's open-source terminal AI agent                                           | Standard          |
+| [Goose](https://github.com/aaif-goose/goose)                                                                                                     | Block's extensible AI agent for desktop and CLI                                  | Full              |
+| [Jobrona](https://github.com/lightsmite/jobrona-mcp)                                                                                             | Search 8M+ live ATS jobs, match resumes, check salaries & auto-apply (44 tools)  | Tools + resources |
+| [Kilo Code](https://github.com/Kilo-Org/kilocode)                                                                                                | AI coding agent for VS Code, JetBrains and the CLI                               | Standard          |
+| [Langflow](https://github.com/langflow-ai/langflow)                                                                                              | Visual low-code builder for agents and flows                                     | Tools only        |
+| [LibreChat](https://github.com/LibreChat-AI/LibreChat)                                                                                           | Self-hosted multi-model chat web app                                             | Tools only        |
+| [MCP Inspector & Client](https://github.com/adityawirawan002/mcp-inspector-vscode)                                                               | Zero-dependency VS Code/Open VSX Streamable HTTP MCP tester and config generator | Tools only        |
+| [OpenAI Codex CLI](https://github.com/openai/codex)                                                                                              | OpenAI's terminal coding agent                                                   | Tools + resources |
+| [opencode](https://github.com/anomalyco/opencode)                                                                                                | Open-source terminal coding agent for any model                                  | Standard          |
+| [OpenHands](https://github.com/OpenHands/OpenHands)                                                                                              | Autonomous coding agent with a web UI                                            | Tools only        |
+| [Qwen Code](https://github.com/QwenLM/qwen-code)                                                                                                 | Alibaba's open-source terminal coding agent                                      | Standard          |
+| [SCODE](https://github.com/sidra-ai-development/scode)                                                                                           | Open-source terminal coding runtime with persistent sessions and MCP tools       | Tools only        |
+| [VS Code + Claude](https://marketplace.visualstudio.com/items?itemName=Anthropic.claude-code)                                                    | Claude Code extension for VS Code                                                | Full              |
+| [Warp](https://www.warp.dev/)                                                                                                                    | AI terminal with an agent mode                                                   | Tools + resources |
+| [Windsurf](https://windsurf.com)                                                                                                                 | Windsurf AI IDE (formerly Codeium)                                               | Standard          |
+| [YGift (GiftChecker)](https://github.com/lightsmite/giftchecker-mcp)                                                                             | Read-only Telegram collectible gift prices, rarity, sales & cheapest listings    | Tools + resources |
+| [YPipe](https://ypipe.com/)                                                                                                                      | Local-first desktop & Docker MCP client for compact models with bundled runtimes | Standard          |
+| [Zed](https://zed.dev/)                                                                                                                          | High-performance code editor                                                     | Partial           |
+## Tutorials & Articles
+
+- **[A1 Lane](https://a1lane.ai/mcp)** - Official hosted remote MCP server (`https://a1lane.ai/mcp/v1`, Streamable HTTP + OAuth 2.1) for scheduling and publishing across 12 social platforms, plus 6 community connectors, with post-publish delivery receipts ([docs](https://docs.a1lane.ai/mcp/overview)).
+- [tengbot/claude-motion-mcp-starter](https://github.com/tengbot/claude-motion-mcp-starter) - MIT MCP starter for 60fps browser motion graphics via [nene.video](https://nene.video/claude-motion) (free preview, one-time credits).
+- [ChargebackDesk](https://github.com/dheerajitbhu/chargebackdesk-plugin) - Remote MCP server for Stripe chargebacks and disputes: inspect deadlines, answer evidence questions, and review draft responses.
+- [Introduction to MCP](https://modelcontextprotocol.io/introduction) - Official introduction to the protocol.
+- [Building Your First MCP Server](https://modelcontextprotocol.io/quickstart/server) - Step-by-step server tutorial.
+- [MCP for Claude Desktop](https://modelcontextprotocol.io/quickstart/user) - Getting started as a user.
+- [Build an MCP Server (Python / Node / Java)](https://modelcontextprotocol.io/docs/develop/build-server) - Multi-language build guide.
+- [MCP for Beginners](https://github.com/microsoft/mcp-for-beginners) - Microsoft open curriculum with hands-on MCP lessons and labs.
+- [YouTube MCP transcript lab](https://arcmira.com/speech-glossary/spoken-nlp/youtube-mcp) - Interactive reference for MCP schema, YouTube quota math and runnable CLI recipes.
+- [Writing Effective Tools for AI Agents](https://www.anthropic.com/engineering/writing-tools-for-agents) - Anthropic guide to designing effective tools for AI agents.
+- [Code Execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp) - Anthropic write-up on calling MCP tools as code to cut token usage.
+- [MCP Architecture Overview](https://modelcontextprotocol.io/docs/learn/architecture) - Official docs on how MCP hosts, clients, servers and transports fit together.
+- [MCP Authorization Spec](https://modelcontextprotocol.io/specification/latest/basic/authorization) - OAuth 2.1 authorization requirements for remote MCP servers.
+- [MCP Security Best Practices](https://modelcontextprotocol.io/specification/latest/basic/security_best_practices) - Spec threat model and mitigations for token passthrough and confused deputy.
+- [MCP Course (Hugging Face)](https://huggingface.co/learn/mcp-course) - Hugging Face course covering MCP theory, SDKs and deployment.
+- [MCP Server Pre-Ship Checklist](https://agentcartridge.com/rules/mcp-checklist) - A 12-item checklist of things to verify before shipping an MCP server, with each item linked to the official MCP specification or client docs.
+- [MCP Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) - Security write-up on hidden instructions in MCP tool descriptions.
+- [Accounting MCP Servers: Xero, Odoo, NetSuite, Holded Setups](https://agentsfinance.io/mcp-servers-accounting-erp/) - Documented setups linking AI agents to accounting ERPs over MCP, with read and write tools and evidence levels marked.
+- [I Had My Own Security Tool Audited Before Opening It](https://basartuncay.github.io/notes/firebreak-six-reviews/) - Six independent reviews of an MCP security gateway and the bypasses they found.
+- [A .mcp.json in a Parent Folder Starts Its Servers](https://docs.valorbrain.com.br/en/docs/guides/mcp-json-in-a-parent-folder-starts-its-servers) - Measured `claude -p` and `codex exec` runs on which MCP configs load from folders above the repo root.
+- [GH-600 MCP & Agent Guardrails Quick Reference](https://nextgencertprep.com/tools/gh-600-mcp-cheat-sheet/) - Searchable reference for MCP primitives, Streamable HTTP OAuth 2.1, HITL gates and pass^k evals with a 6-question check.
+- [Best AI MCP Tools (2026): 12 Clients, Servers & Gateways](https://aiworkflows.tools/blog/best-ai-mcp-tools-2026) - Comparison of 12 MCP hosts, official servers, and gateways covering context token overhead, December 2026 pricing, and role-based stacks.
+
+## Videos
+
+- [The Model Context Protocol (MCP) -- Anthropic](https://www.youtube.com/watch?v=CQywdSdi5iA) - Official overview of Model Context Protocol.
+- [Build a Real-world MCP Server in One TypeScript File](https://www.youtube.com/watch?v=kXuRJXEzrE0) - Full tutorial by Nader Dabit.
+- [Building Agents with MCP - Full Workshop](https://www.youtube.com/watch?v=kQmXtrmQ5Zg) - Mahesh Murag (Anthropic) full workshop on building MCP servers and agents.
+- [What is MCP? Integrate AI Agents with Databases and APIs](https://www.youtube.com/watch?v=eur8dUO9mvE) - IBM Technology explainer on MCP connecting agents to databases and APIs.
+
+## Community
+
+- [MCP GitHub Discussions](https://github.com/modelcontextprotocol/modelcontextprotocol/discussions) - Official community discussions.
+- [r/ClaudeAI](https://www.reddit.com/r/ClaudeAI/) - Reddit community with MCP discussions.
+- [MCP Servers Directory](https://mcpservers.org/) - Web directory of MCP servers.
+- [MCPMails Open Directory](https://mcpmails.com/directory) - Free open directory of 450+ MCP servers, Agent Skills and HTTP x402 APIs with live JSON, RSS and llms.txt feeds.
+- [MCP Contributors Discord](https://discord.gg/6CSzBmMkjX) - Official Discord for MCP spec, SDK and working group discussion.
+- [Glama MCP Registry](https://glama.ai/mcp/servers) - Searchable registry of open-source MCP servers.
+- [Smithery](https://smithery.ai/) - Hosted MCP server registry and marketplace for agent tool connections.
+- [Socketlist](https://socketlist.com/) - Directory of MCP servers from the official MCP Registry, scored 0-100 on maintenance, security hygiene and adoption.
+- [Awesome Agent Skills](https://github.com/Sagargupta16/awesome-skills) - The sister list: Agent Skills, curated and checked by the same CI.
+- [TradingAIHub](https://tradingaihub.com) - Free directory of finance MCP servers, agent skills and APIs, re-checked weekly.
+- [AllMCPs](https://allmcps.com/) - Directory of 33,500 MCP servers with install configs and live health checks.
+- [Best MCP Servers](https://bestmcpservers.ai/) - A directory of all the best MCP servers.
+- [MCP Server List](https://mcpserverlist.dev/) - Directory of open-source MCP servers that shows which tools read, change or delete data.
+- [NetAI Directory](https://netai-directory.pages.dev/?from=awesome-mcp-sagargupta) - Free directory of AI use cases, agents and MCP servers for network engineers, each linked to its public source.
+
+---
+- [BestMCPServers.dev](https://bestmcpservers.dev/) - Searchable directory of Model Context Protocol (MCP) servers categorized by use case, setup requirements, and client compatibility.
+
+## Contributing
+
+**Anyone can contribute, including your own server.** Your project needs no minimum star count and no minimum age -- if it works, is licensed and is documented, it qualifies. A hosted server with closed source qualifies too, under the [hosted-server rules](CONTRIBUTING.md#hosted-servers). Read [CONTRIBUTING.md](CONTRIBUTING.md) for the details.
+
+To add a server:
+
+1. Fork the repo and branch off `main`.
+2. Add **one** row to the most appropriate existing category. Alphabetical order is preferred, not required.
+3. Follow the format: `| [Name](URL) | Description | Language |` with the description at 80 characters or fewer.
+4. Run `python scripts/validate.py` and fix what it reports.
+5. Star the repository. A pull request only merges itself once its author has starred.
+6. Open a pull request and answer the affiliation question. Submitting your own project is welcome; not disclosing it is not.
+
+What happens after that, from the checks to the website:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/submission-pipeline-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/diagrams/submission-pipeline-light.svg">
+  <img width="880" src="docs/diagrams/submission-pipeline-light.svg" alt="How a submission gets listed. A contributor opens a fork pull request, or fills in the Suggest a server issue form, which the Issue to PR workflow turns into a one-row pull request. The pull request runs the required checks, Lint and Submission check, and the star gate, which holds it as missing-star until its author stars the repository. When the checks are all green and the author has starred, auto merge squash merges it into main. From main the website rebuilds on GitHub Pages with live stars and the contributor gets a thank-you comment with a badge. Once a month the List health workflow audits every entry and files a health report issue labelled maintenance.">
+</picture>
+
+The spec behind the picture is [`docs/diagrams/submission-pipeline.yaml`](docs/diagrams/submission-pipeline.yaml), rendered with [orrery](https://github.com/Sagargupta16/orrery).
+
+Once it merges, a bot thanks you on the pull request with a badge for your project's README. It links back here, so people who find your server can find the rest of the list:
+
+```markdown
+[![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers)
+```
+
+A star is what lets your pull request merge itself. Without one it waits, labelled `missing-star`, until you star or a maintainer merges it by hand.
+
+Other ways to help, no pull request needed: report rot (a dead link, an archived upstream, a project that no longer speaks MCP) by [opening an issue](https://github.com/Sagargupta16/awesome-mcp-servers/issues/new/choose), since pruning is as useful as adding; fix a description that is too terse or reads like marketing; fill a thin category, of which the Clients and Tutorials sections are the thinnest; or triage the monthly [health report](https://github.com/Sagargupta16/awesome-mcp-servers/issues?q=is%3Aissue+label%3Amaintenance), where confirming or dismissing an item is a real contribution.
+
+## Footnotes
+
+### Using a server from this list
+
+Two shapes cover the list. A **stdio** server is one your client starts itself and talks to over stdin and stdout. A **remote** server is hosted by the vendor, so the client needs only the endpoint; those rows carry `Remote` in the Language column.
+
+Two stdio servers, run straight from their published packages:
+
+```json
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/allowed/dir"]
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"]
+    }
+  }
+}
+```
+
+A remote server. `type` is not optional here: an entry with a `url` and no `type` is read as a stdio server and [skipped by Claude Code](https://code.claude.com/docs/en/mcp), which reports that the server has a `url` but no `type`.
+
+```json
+{
+  "mcpServers": {
+    "example": {
+      "type": "http",
+      "url": "https://mcp.example.com/mcp"
+    }
+  }
+}
+```
+
+Where that JSON lives, and which extra keys it takes, differs per client -- check your own client's docs. The protocol's [guide to connecting a local server](https://modelcontextprotocol.io/docs/develop/connect-local-servers) walks through the stdio case, and each server's README lists the arguments, tokens and environment variables it expects.
+- [YWave Global Studio MCP](https://github.com/yuanweizhang94-crypto/ywave-ai-video-mcp) - Zero-dependency stdio & hosted 16-tool Streamable HTTP MCP (`https://studio.imzyw.com/api/mcp`) for 40+ AI video/image/audio models, Infinite Canvas workflows (`https://studio.imzyw.com/canvas`), and CapCut/FCPXML timeline export.
+- **[Jianying / CapCut & DaVinci Draft MCP](https://github.com/imzyw/jianying-capcut-draft-mcp)** - Zero-dependency local CLI & 6-tool stdio MCP server to batch-assemble AI videos, voiceovers & SRT subtitles into Jianying Pro 5.x/6.x (CapCut Desktop) drafts, DaVinci Resolve / Premiere FCPXML v1.9 & EDL timelines.
+- **[AI Subscription Doctor MCP](https://github.com/imzyw/ai-subscription-doctor)** - Zero-dependency CLI & 5-tool stdio MCP server for read-only OpenAI/Claude/Gemini/Grok network checks, Clash/Mihomo/Shadowrocket/Sing-box routing rules, and 57 offline payment error solutions.
