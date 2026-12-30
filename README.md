@@ -2192,6 +2192,7 @@ but not all of resources and prompts.
 - [MCP for Claude Desktop](https://modelcontextprotocol.io/quickstart/user) - Getting started as a user.
 - [Build an MCP Server (Python / Node / Java)](https://modelcontextprotocol.io/docs/develop/build-server) - Multi-language build guide.
 - [MCP for Beginners](https://github.com/microsoft/mcp-for-beginners) - Microsoft open curriculum with hands-on MCP lessons and labs.
+- [YouTube MCP transcript lab](https://arcmira.com/speech-glossary/spoken-nlp/youtube-mcp) - Interactive reference for MCP schema, YouTube quota math and runnable CLI recipes.
 - [Writing Effective Tools for AI Agents](https://www.anthropic.com/engineering/writing-tools-for-agents) - Anthropic guide to designing effective tools for AI agents.
 - [Code Execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp) - Anthropic write-up on calling MCP tools as code to cut token usage.
 - [MCP Architecture Overview](https://modelcontextprotocol.io/docs/learn/architecture) - Official docs on how MCP hosts, clients, servers and transports fit together.
