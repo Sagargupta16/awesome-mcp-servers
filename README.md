@@ -540,6 +540,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Well Stockd](https://github.com/SamWylde/wellstockd-skills)                                                                                     | See your kitchen, recipes and meal plan, and add to your shopping list           | Remote            |
 | [Worklittle Jobs](https://docs.worklittle.com/mcp)                                                                                               | Search 7.5M+ jobs with visa, salary and distance filters, and apply from chat    | Remote            |
 | [wowstudents-gpa-calc](https://github.com/zestifym1771-sketch/wowstudents-gpa-calc)                                                              | Weighted and unweighted GPA and final exam grade calculator for students         | JavaScript        |
+| [Yihetong Electronic Contract](https://github.com/Echo-Huang0010/yihetong-contract-mcp) | Electronic contract workflows, clause risk review, and CA e-signing via OAuth | Remote |
 | [Zitieku](https://www.zitieku.com/developers/)                                                                                                   | Generate printable Chinese and English A4 handwriting worksheets (24 templates)  | Remote            |
 
 ### Search & Knowledge
