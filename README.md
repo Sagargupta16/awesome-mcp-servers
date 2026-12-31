@@ -543,6 +543,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [AskTender](https://asktender.com.au/mcp/) | Search Australian government tenders, contract awards, buyers and suppliers | Remote |
 | [Kestrel Data MCP](https://github.com/kestreldatadev-lgtm/kestrel-data-mcp) | 7 zero-key web tools: AI SEO audit, SEC Form D, jobs, news, reviews & YT | JavaScript |
 | [Libo MCP](https://github.com/AskKumptenchen/libo-mcp) | BaZi, Zi Wei Dou Shu, Qi Men and Liu Yao charts via remote MCP with OAuth | Remote |
 | [Academic and Biomedical MCP](https://github.com/logunderscoren/apify-mcp-servers) | Search papers and clinical trials and verify up to 25 citations per call | Remote |
