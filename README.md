@@ -2123,6 +2123,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [PADAM NOCTURNE](https://github.com/MaksimGalatin/padam-nocturne)                                                                                | Local sovereign SQLite AI memory with injection quarantine and secret masking    | Python            |
 | [PobSense](https://github.com/ruskalong/pobsense) | Offline Mac voice typing, 24h audio timeline, meeting notes and local MCP | Swift |
 | [PulseAgent Enterprise Knowledge](https://console.pulseagent.io/api/knowledge/skill.md)                                                          | B2B product ontology, case proof, sales playbooks and hybrid doc search          | Remote            |
+| [remio Harness Plugin](https://github.com/ShakeLv/remio-harness-plugin) | Search a local remio desktop knowledge base through the CLI | TypeScript |
 | [Retenu](https://github.com/krug-mikhail/retenu-for-agents)                                                                                      | Search the notes made from your saved Instagram, TikTok and Facebook videos      | Remote            |
 | [Scholarize](https://scholar.0xpi.com/llms.txt)                                                                                                  | Study plans, citations and thesis options; quizzes and flashcards on Pro         | Remote            |
 | [Team Memory MCP](https://team.mentionmcp.com/llms.txt) | Share governed company memory across AI agents with human approvals | Remote |
