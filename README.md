@@ -1431,6 +1431,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Ironheights](https://github.com/Frank-Masciopinto/ironheights)                                                                                  | Checks AI agent skills and MCP configs for risky patterns before install         | TypeScript        |
 | [Kylrix](https://github.com/Kylrix/kylrix)                                                                                                       | Local-first encrypted vault and persistent memory for AI agents over MCP         | Multiple          |
 | [LaunchShield MCP](https://github.com/iix-ai/launchshield-mcp)                                                                                   | Deterministic 25-point security, SEO, legal & launch readiness site auditor      | Python            |
+| [License As-Of](https://github.com/jarbaslabs/license-as-of) | Which license a GitHub repo had at a tag or date, with proof and change dates | JavaScript |
 | [LinkPreflight](https://github.com/linkpreflight/linkpreflight)                                                                                  | Checks whether a URL is safe, live, and what it is: status, redirects, phishing  | TypeScript        |
 | [Little Snitch MCP Server](https://github.com/Orhan-Said/little-snitch-mcp-server) | Read Little Snitch firewall rules and traffic on macOS; opt-in rule changes | TypeScript |
 | [LiveAPISec MCP](https://github.com/LiveApiSec/liveapisec-mcp) | API security scans, findings and CI verdict for AI agents | Python |
