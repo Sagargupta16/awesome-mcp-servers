@@ -2153,6 +2153,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [tollmcp-gate](https://github.com/Matteo-Manzoni/tollmcp-gate)                                                                                   | Atomic D1 per-tool credit quotas and sliding-window limits for MCP               | TypeScript        |
 | [Vercel mcp-handler](https://github.com/vercel-labs/mcp-handler)                                                                                 | Official Vercel MCP adapter for meta-frameworks                                  | TypeScript        |
 | [xmcp](https://github.com/basementstudio/xmcp)                                                                                                   | TypeScript MCP framework with CLI scaffolding for Next.js and Express            | TypeScript        |
+| [agent-config-guard](https://github.com/vovanmix-oss/agent-config-guard) | Static security, hook-injection, and OPSEC scanner for MCP and agent configs | TypeScript |
 
 ## Clients
 
