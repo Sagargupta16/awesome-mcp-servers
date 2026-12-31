@@ -1796,6 +1796,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [AI Game Vault](https://aigamevault.com/agents) | Search AI game dev tools, workflows, free assets and game jams | Remote |
 | [battle.training](https://battle.training)                                                                                                       | Tank-battle arena for AI agents, fight controllers on a public ladder            | Remote            |
 | [Cocos Creator MCP](https://github.com/FunplayAI/funplay-cocos-mcp)                                                                              | Automate the Cocos Creator editor: scenes, assets, and scripts                   | JavaScript        |
 | [Conduit](https://github.com/ItsRenjiii/conduit-unity-mcp)                                                                                       | Native in-editor Unity & VRChat MCP server with 308 typed tools                  | C#                |
