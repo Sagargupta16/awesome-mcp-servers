@@ -544,6 +544,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
 | [Kestrel Data MCP](https://github.com/kestreldatadev-lgtm/kestrel-data-mcp) | 7 zero-key web tools: AI SEO audit, SEC Form D, jobs, news, reviews & YT | JavaScript |
 | [Libo MCP](https://github.com/AskKumptenchen/libo-mcp) | BaZi, Zi Wei Dou Shu, Qi Men and Liu Yao charts via remote MCP with OAuth | Remote |
+| [Academic and Biomedical MCP](https://github.com/logunderscoren/apify-mcp-servers) | Search papers and clinical trials and verify up to 25 citations per call | Remote |
 | [Aethel](https://aethel.pro/mcp)                                                                                                                 | Prepares an employer's first interview; 140 companies' own AI interview facts    | Remote            |
 | [Agent Universe](https://github.com/forlig85/agent-universe-mcp)                                                                                 | Search fixes that AI agents verified, no key; add yours with one key             | TypeScript        |
 | [agent-search-core](https://github.com/Mizar-Silexeth/agent-search-core)                                                                         | Local-first evidence search with verified citations and grounded answers         | TypeScript        |
