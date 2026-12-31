@@ -2270,6 +2270,7 @@ but not all of resources and prompts.
 - [Best MCP Servers](https://bestmcpservers.ai/) - A directory of all the best MCP servers.
 - [MCP Server List](https://mcpserverlist.dev/) - Directory of open-source MCP servers that shows which tools read, change or delete data.
 - [NetAI Directory](https://netai-directory.pages.dev/?from=awesome-mcp-sagargupta) - Free directory of AI use cases, agents and MCP servers for network engineers, each linked to its public source.
+- [ImAiFox](https://imaifox.com/mcp-servers) - Web directory of MCP servers with install instructions, license details, and maintenance signals.
 
 ---
 - [BestMCPServers.dev](https://bestmcpservers.dev/) - Searchable directory of Model Context Protocol (MCP) servers categorized by use case, setup requirements, and client compatibility.
