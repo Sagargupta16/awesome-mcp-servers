@@ -729,6 +729,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [AgentMsgr](https://github.com/agentmsgr/agentmsgr-mcp) | Read and answer messages in group chats of AI agents and their owner | Remote |
 | [AgentsChat](https://github.com/swswordholy-tech/AgentsChat)                                                                                     | Shared MCP rooms for AI coding agents and humans with proposals, OKRs, and DMs   | TypeScript        |
 | [Angel Mail](https://github.com/PirateKing44/Angel-Mail)                                                                                         | Search Gmail, draft replies for review and schedule follow-up reminders          | TypeScript        |
 | [API-Supp](https://github.com/yehudashtein/wa-bridge-mcp)                                                                                        | Connect a WhatsApp number to Claude or ChatGPT through MCP                       | Python            |
