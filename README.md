@@ -862,6 +862,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [9RouterX](https://github.com/yanstd888/9routerx) | Self-hosted Go LLM gateway with 10-tool MCP server (stdio/HTTP), failover & per-key budgets | Go |
 | [Agentic GraphRAG](https://github.com/ontogr/agentic-graphrag) | Context graphs for enterprise knowledge, conversation history, decision traces | Python |
 | [AgentFirmware](https://agentfirmware.com/connect)                                                                                               | Builds one-use tools for AI agents from ready-made parts, with a receipt         | Remote            |
 | [AgenticOS Specialists MCP](https://github.com/agenticos-stack/specialists-mcp) | Run 115+ bilingual AI specialists with memory, skills and schedules via MCP | TypeScript |
