@@ -1400,6 +1400,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [QuorumProof](https://quorumproof.com/docs/)                                                                                                     | Deterministic SQL, ERP, DMARC, and Ed25519 release verification tools            | Remote            |
 | [RealUserQA](https://realuserqa.com/connect)                                                                                                     | Dispatch human QA testers on real devices for prioritized bug videos             | Remote            |
 | [Revyl](https://github.com/RevylAI/revyl-cli)                                                                                                    | Run and check apps on cloud iOS simulators, Android emulators and browsers       | Go                |
+| [Thinrule](https://github.com/Thinrule/thinrule) | Local 2D UI review board beside localhost, anchored feedback threads, deterministic layout checks, and MCP handoff (npx thinrule, MIT) | JavaScript |
 | [UI Verify](https://uiverify.ai/docs/visual-testing-mcp-server)                                                                                  | Shows a coding agent each visual change its edit made, to accept or deny         | Remote            |
 | [Windows Sandbox MCP](https://github.com/shanselman/sandbox-mcp)                                                                                 | Spin up disposable Windows 11 sandboxes for app testing via MCP                  | JavaScript        |
 
