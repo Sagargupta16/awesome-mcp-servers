@@ -560,6 +560,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [AASB Corpus](https://github.com/ryanduguid/aasb-corpus)                                                                                         | Offline SQLite FTS5 search and 9 MCP tools for local AASB accounting standards   | Rust              |
 | [AskTender](https://asktender.com.au/mcp/) | Search Australian government tenders, contract awards, buyers and suppliers | Remote |
 | [Kestrel Data MCP](https://github.com/kestreldatadev-lgtm/kestrel-data-mcp) | 7 zero-key web tools: AI SEO audit, SEC Form D, jobs, news, reviews & YT | JavaScript |
 | [Libo MCP](https://github.com/AskKumptenchen/libo-mcp) | BaZi, Zi Wei Dou Shu, Qi Men and Liu Yao charts via remote MCP with OAuth | Remote |
