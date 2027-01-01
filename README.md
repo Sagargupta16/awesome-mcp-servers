@@ -160,6 +160,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [YunCMS](https://github.com/Yunsoft-Software/yuncms)                                                                                             | Inspect CMS schema and read or write collection data with YunCMS RBAC            | JavaScript        |
 
 ### Developer Tools
+- [Domain GEO DNS Intel MCP](https://github.com/diyqiao/domain-geo-dns-intel-mcp) - Zero-proxy hosted Apify MCP server for domain RDAP expiry, Cloudflare DoH DNS, AI/GEO readiness audit, and Wayback CDX history (`streamable-http`).
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
@@ -919,6 +920,10 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Zambo](https://zambo.dev/mcp)                                                                                                                   | Remote MCP server: 153 tools, cross-AI continuity, AER-1 receipt per job         | Remote            |
 
 ### Finance
+- [Crypto Funding Arb MCP](https://github.com/diyqiao/crypto-funding-arb-mcp) - Zero-proxy hosted Apify MCP server for 6-venue crypto perp funding spreads, Pendle Boros fixed-rate arb, and liquidation stress math (`streamable-http`).
+- [DeFi Stable Yield MCP](https://github.com/diyqiao/defi-stable-yield-mcp) - Zero-proxy hosted Apify MCP server for DeFiLlama tiered stablecoin yields, Pendle v2 fixed PT markets, and HLP risk-adjusted allocation (`streamable-http`).
+- [Polymarket CLOB Edge MCP](https://github.com/diyqiao/polymarket-clob-edge-mcp) - Zero-proxy hosted Apify MCP server for Polymarket CLOB scanning, VWAP edge sizing, rewards safety, and NegRisk multi-outcome arb (`streamable-http`).
+- [SEC EDGAR Filings MCP](https://github.com/diyqiao/sec-edgar-filings-mcp) - Zero-proxy hosted Apify MCP server for official US SEC EDGAR CIK lookup, 10-K/10-Q/8-K filings, and US GAAP XBRL financials (`streamable-http`).
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
