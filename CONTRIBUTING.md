@@ -157,10 +157,11 @@ Being new is not a reason to hold back. If you would rather not open a pull requ
    marked as pre-existing and does not count against you.
 5. **It merges itself once you have starred.** If your pull request only touches `README.md` or `CHANGELOG.md` and you have starred the repository, auto-merge is switched on for you: GitHub squash-merges it the moment every required check passes. No approval, no waiting for a maintainer to be awake. It will not merge while any required check is red, star or not.
 
-A maintainer still reads what lands, and may follow up if a description reads promotionally or it is unclear what the server does. Three things keep a pull request from merging itself:
+A maintainer still reads what lands, and may follow up if a description reads promotionally or it is unclear what the server does. Four things keep a pull request from merging itself:
 
 - **It touches anything beyond the list** -- a workflow, a script, a test, tooling config. Those change what the checks verify, so a person looks first.
 - **You have not starred the repository.** A star is required before a pull request merges itself. Without one it waits, marked `missing-star`, and starring releases it: the label comes off and it merges once the checks pass. A maintainer can also merge it by hand. A star never gets an entry past a failing check.
+- **It removes an entry.** A removal needs a stated reason, which only a person can read, so **Submission check** stays red until a maintainer applies `maintainer-override` and merges it by hand. Correcting a link or a name is not a removal.
 - **It carries the `maintainer-override` label**, which bypasses the submission gate. That is a maintainer's judgement call, so whoever applied it merges by hand.
 
 Anyone can also stop auto-merge on a specific pull request by adding the `no-auto-merge` label.

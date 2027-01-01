@@ -712,6 +712,20 @@ def test_a_web_page_at_an_mcp_path_is_not_taken_for_the_endpoint(monkeypatch):
     assert any("text/html" in note for note in sub.soft)
 
 
+# --- removals ----------------------------------------------------------------
+
+
+def test_removed_entries_reports_a_dropped_row_and_not_a_new_link(
+    git_repo: Path, monkeypatch
+):
+    commit_readme(git_repo, f"## Clients\n{ROW_A}\n{ROW_B}\n")
+    moved = ROW_A.replace("acme/alpha", "acme/alpha-2")
+    (git_repo / "README.md").write_text(f"## Clients\n{moved}\n", encoding="utf-8")
+    monkeypatch.chdir(git_repo)
+
+    assert check_submission.removed_entries("HEAD") == ["Beta (Clients)"]
+
+
 # --- exit code --------------------------------------------------------------
 
 

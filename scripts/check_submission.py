@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import base64
 import http.client
+import io
 import ipaddress
 import json
 import os
@@ -38,6 +39,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import gitref
+import validate
 
 API = "https://api.github.com"
 
@@ -320,11 +322,21 @@ def file_text(path: str) -> str | None:
         return None
 
 
+def readme_lines(text: str) -> list:
+    """README lines split where validate.py and GitHub split them.
+
+    That is a newline, a carriage return or both, and nothing else:
+    str.splitlines() also breaks on a form feed or U+2028, so a row hidden
+    behind one would be missed here and accepted by validate.py.
+    """
+    return io.StringIO(text, newline="").readlines()
+
+
 def parse_rows(text: str) -> dict:
     """Map normalised URL to Submission for every table row in a README."""
     rows = {}
-    for line in text.splitlines():
-        m = ROW_RE.match(line)
+    for line in readme_lines(text):
+        m = ROW_RE.match(line.rstrip("\r\n"))
         if not m:
             continue
         cells = [c.strip() for c in m.group("rest").split("|")]
@@ -369,6 +381,43 @@ def added_rows(base_ref: str) -> list:
     before = parse_rows(text)
     after = parse_rows(Path("README.md").read_text(encoding="utf-8"))
     return [sub for key, sub in after.items() if key not in before]
+
+
+def listed(text: str) -> list:
+    """Every entry on the list, table rows and bullets alike."""
+    entries, _, _ = validate.parse(readme_lines(text))
+    return [
+        e
+        for section, rows in entries.items()
+        if section not in validate.NON_ENTRY_SECTIONS
+        for e in rows
+    ]
+
+
+def removed_entries(base_ref: str) -> list:
+    """Entries this change drops: neither their link nor their name is left.
+
+    A removal needs a stated reason (CONTRIBUTING.md), which only a person can
+    read, and nothing else here looks at a row that is gone. The comparison is
+    with the commit the change branched from, so an entry that reached main
+    since then does not read as removed. A new link or a new name alone is a
+    correction, not a removal.
+    """
+    base = gitref.fork_point(base_ref) if gitref.is_valid_ref(base_ref) else None
+    text, _ = gitref.show(base, "README.md") if base else (None, "")
+    if text is None:
+        print(
+            f"warning: cannot tell what this removes from {base_ref!r}", file=sys.stderr
+        )
+        return []
+    head = listed(Path("README.md").read_text(encoding="utf-8"))
+    urls = {validate.normalize_url(e.url) for e in head}
+    names = {e.name.casefold() for e in head}
+    return [
+        f"{e.name} ({e.section})"
+        for e in listed(text)
+        if validate.normalize_url(e.url) not in urls and e.name.casefold() not in names
+    ]
 
 
 def inspect(sub: Submission) -> None:
@@ -725,13 +774,33 @@ def check_implementation(sub: Submission, slug: str) -> None:
         )
 
 
-def render(subs: list, override: bool) -> tuple[str, bool]:
+def render_removed(removed: list, override: bool) -> list:
+    """The block that holds a removal for a maintainer."""
+    if not removed:
+        return []
+    lines = ["### Removed entries", ""]
+    lines.extend(f"- {name.replace('`', chr(39))}" for name in removed)
+    lines.append("")
+    if override:
+        lines.append(f"Accepted by the `{OVERRIDE_LABEL}` label.")
+    else:
+        lines.append(
+            "**Blocking:** a removal needs a stated reason, so a maintainer reads it "
+            f"and adds the `{OVERRIDE_LABEL}` label to merge."
+        )
+    lines.append("")
+    return lines
+
+
+def render(subs: list, override: bool, removed: list = ()) -> tuple[str, bool]:
     lines = ["## Submission check", ""]
     hard_total = sum(len(s.hard) for s in subs)
+    held = bool(removed) and not override
+    lines.extend(render_removed(removed, override))
 
     if not subs:
-        lines.append("No new entries detected in `README.md`. Nothing to check.")
-        return "\n".join(lines) + "\n", False
+        lines.append("No new entries detected in `README.md`. Nothing else to check.")
+        return "\n".join(lines) + "\n", held
 
     servers = len(subs)
     lines.append(f"Found **{servers}** new entr{'y' if servers == 1 else 'ies'}.")
@@ -755,9 +824,10 @@ def render(subs: list, override: bool) -> tuple[str, bool]:
 
     # Only a real defect in a submitted entry fails the check.
     failing = hard_total > 0 and not override
-    lines.append(render_result(subs, hard_total, override, failing))
+    if failing or not held:
+        lines.append(render_result(subs, hard_total, override, failing))
 
-    return "\n".join(lines) + "\n", failing
+    return "\n".join(lines) + "\n", failing or held
 
 
 def render_submission(s: Submission) -> list:
@@ -808,7 +878,7 @@ def main() -> int:
         inspect(s)
 
     override = OVERRIDE_LABEL in {label.strip() for label in args.labels.split(",")}
-    report, failing = render(subs, override)
+    report, failing = render(subs, override, removed_entries(args.base_ref))
 
     print(report)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")

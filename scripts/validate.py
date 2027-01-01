@@ -383,6 +383,35 @@ def check_table_headers(lines, heading_lines, rep: Report) -> None:
             rep.err(line_no, f"section '{section}' header is {got}, expected {cols}")
 
 
+def check_table_rows(lines, heading_lines, rep: Report) -> None:
+    """Reject a line inside a table that is not an entry row.
+
+    GitHub renders an indented row, a row with no leading pipe and a row of raw
+    HTML as part of the table above it, and none of them parses as an entry, so
+    they reached the list with neither this check nor the submission gate
+    reading them.
+    """
+    for section in TABLE_HEADERS:
+        start = heading_lines.get(section)
+        if start is None:
+            continue
+        header = next(
+            (i for i in range(start, len(lines)) if lines[i].startswith("|")), None
+        )
+        if header is None:
+            continue
+        for i in range(header + 2, len(lines)):
+            line = lines[i].rstrip("\r\n")
+            if not line.strip() or HEADING_RE.match(line):
+                break
+            if not ROW_RE.match(line):
+                rep.err(
+                    i + 1,
+                    f"line in the '{section}' table is not an entry row: "
+                    f"{line.strip()[:80]}",
+                )
+
+
 def check_description(e: Entry, is_bullet: bool, rep: Report) -> None:
     """Length, capitalisation and terminal punctuation for one entry."""
     cap = MAX_BULLET_DESC if is_bullet else MAX_DESC
@@ -760,6 +789,7 @@ def run_checks(lines) -> tuple:
     check_toc(lines, heading_lines, rep)
     check_table_headers(lines, heading_lines, rep)
     check_split_tables(lines, rep)
+    check_table_rows(lines, heading_lines, rep)
     check_table_widths(lines, rep)
     check_entry_syntax(lines, rep)
     check_entries(entries, rep)

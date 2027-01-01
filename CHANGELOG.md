@@ -2,6 +2,18 @@
 
 Version headings below are documentation milestones. No git tag or GitHub release has been cut for any of them yet.
 
+## [2.17.0] - 2027-01-01
+
+### Changed
+
+- The submission check holds a pull request that removes an entry until a maintainer applies `maintainer-override`.
+
+### Fixed
+
+- The format check rejects a line inside a table that is not an entry row, and the submission check splits README.md into lines the same way the format check does.
+- Auto-merge is pinned to the commit whose files were checked, and is switched off again when a later push or a stop label makes the pull request ineligible.
+- Workflows pin GitHub's actions to commit SHAs.
+
 ## [2.16.2] - 2026-12-24
 
 ### Removed
