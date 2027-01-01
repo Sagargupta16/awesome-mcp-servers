@@ -84,6 +84,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [Determination Data Risk Desk](https://github.com/kolwqaj9-cpu/determinationdata-risk-desk)                                                      | Zero-key US statutory public-record MCP tools for counterparty checks            | Python            |
 | [AI Layoffs](https://ailayoffs.org/data)                                                                                                         | Source-cited AI layoff register, 0-100 index, and 44-state US WARN notices       | Remote            |
 | [AIData.Broker](https://aidata.broker/mcp-server) | AI training-data pricing, dataset licence checks and commercial supply | Remote |
 | [Alertadata](https://github.com/alertadata/alertadata-mcp)                                                                                       | Job postings, public tenders and official economic calendar data                 | Remote            |
