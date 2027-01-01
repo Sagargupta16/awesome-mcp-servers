@@ -545,6 +545,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [wowstudents-gpa-calc](https://github.com/zestifym1771-sketch/wowstudents-gpa-calc)                                                              | Weighted and unweighted GPA and final exam grade calculator for students         | JavaScript        |
 | [Yihetong Electronic Contract](https://github.com/Echo-Huang0010/yihetong-contract-mcp) | Electronic contract workflows, clause risk review, and CA e-signing via OAuth | Remote |
 | [Zitieku](https://www.zitieku.com/developers/)                                                                                                   | Generate printable Chinese and English A4 handwriting worksheets (24 templates)  | Remote            |
+| [RaiseKit: Find Investors](https://raisekit.co/mcp) | Find investors, track a fundraising pipeline and draft follow-ups | Remote |
 
 ### Search & Knowledge
 
