@@ -1341,6 +1341,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [worldir](https://github.com/darg-labs/worldir)                                                                                                  | Read STEP CAD assemblies: fastener stacks, screw-by-screw assembly steps, DFM    | Rust              |
 | [YapCam](https://yapcam.cc/assistants)                                                                                                           | Time spoken video scripts and open them in a web or iPhone teleprompter          | Remote            |
 | [Zebracat](https://www.zebracat.ai/mcp)                                                                                                          | Plan, price and make short AI videos with voiceover, music and captions          | Remote            |
+| [SVG Diagram](https://github.com/tonyzedginidze/svgdiagram) | Editable SVG diagrams from 1,073 templates in 15 languages, no API keys | JavaScript |
 
 ### Testing & QA
 
