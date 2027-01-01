@@ -2,6 +2,12 @@
 
 Version headings below are documentation milestones. No git tag or GitHub release has been cut for any of them yet.
 
+## [2.17.1] - 2027-01-01
+
+### Removed
+
+- Three entries that no longer open: Human Intelligence Memory (#2252), whose repository returns 404, ROAZ (#2362), whose host answers "Application not found" on every page, and ImAiFox (#2426), whose whole site answers 402 because its deployment is disabled. The link check on main failed on these.
+
 ## [2.17.0] - 2027-01-01
 
 ### Changed

@@ -619,7 +619,6 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Hirebase](https://www.hirebase.org/docs/mcp-server)                                                                                             | Search 7M+ live job postings from employer career pages and 80+ ATSs             | Remote            |
 | [HireSignal MCP](https://github.com/dovafy-labs/hire-signal-mcp)                                                                                 | Query B2B hiring intent, tech stacks and USD salaries across 1,285 ATS boards    | JavaScript        |
 | [Holos33 MCP](https://github.com/aiagentcycle/holos33-mcp)                                                                                       | Public Holos33 knowledge with sourced, read-only answers                         | Python            |
-| [Human Intelligence Memory](https://github.com/thehumanintelligence/human-intelligence-memory)                                                   | Search what real people said about their lives, consented and anonymized         | JavaScript        |
 | [HypePaper](https://hypepaper.app/docs/mcp)                                                                                                      | Benchmark SOTA results, arXiv paper analyses and code status -- freemium         | Remote            |
 | [InciShield MCP](https://github.com/folkkey/mcp-compliance-servers/tree/main/packages/incishield-mcp)                                            | EU 2023/1545 cosmetic 82-allergen 10/100 ppm threshold and HICC/Lilial checks    | Python            |
 | [Indian Opinion](https://github.com/IndianOpinion/mcp)                                                                                           | Indian news briefs from 600+ outlets, with corroboration counts and framing      | Remote            |
@@ -2057,7 +2056,6 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [reccd](https://app.getreccd.app/developers)                                                                                                     | Whether ChatGPT, Gemini, Perplexity and Claude recommend your app, and the fixes | Remote            |
 | [RestoSignals](https://github.com/paperandbeyond23-gif/restosignals-mcp)                                                                         | Pre-opening US restaurant and bar leads from liquor, permit and business filings | Remote            |
 | [ReviewCensus](https://reviewcensus.com/trustpilot-mcp-server)                                                                                   | Trustpilot scores, star splits, filtered reviews and category listings           | Remote            |
-| [ROAZ](https://roaz.app/mcp) | Read-only Meta Ads and Google Ads analytics MCP for campaigns, ads, and ROAS | Remote |
 | [RoboDebut](https://robodebut.com/llms.txt)                                                                                                      | Submit websites and startups to a reviewed directory and check their status      | Remote            |
 | [RZLT](https://github.com/therzlt/rzlt-mcp)                                                                                                      | Free GEO & AEO checks for any website, plus RZLT's services and case studies     | Remote            |
 | [SaaSCity](https://saascity.io/mcp)                                                                                                              | Keyless launch audit, 1,600+ startup directories, backlink checks and metrics    | Remote            |
@@ -2302,7 +2300,6 @@ but not all of resources and prompts.
 - [Best MCP Servers](https://bestmcpservers.ai/) - A directory of all the best MCP servers.
 - [MCP Server List](https://mcpserverlist.dev/) - Directory of open-source MCP servers that shows which tools read, change or delete data.
 - [NetAI Directory](https://netai-directory.pages.dev/?from=awesome-mcp-sagargupta) - Free directory of AI use cases, agents and MCP servers for network engineers, each linked to its public source.
-- [ImAiFox](https://imaifox.com/mcp-servers) - Web directory of MCP servers with install instructions, license details, and maintenance signals.
 
 ---
 - [BestMCPServers.dev](https://bestmcpservers.dev/) - Searchable directory of Model Context Protocol (MCP) servers categorized by use case, setup requirements, and client compatibility.
