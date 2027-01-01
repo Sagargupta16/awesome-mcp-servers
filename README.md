@@ -1321,6 +1321,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [SolidWorks MCP](https://github.com/fcf147/SolidWorks-MCP) | Drive SOLIDWORKS 2019/2024 for CAD modeling, mates, drawings and export | Python |
 | [Spark for Mac](https://sparkformac.com/mcp) | Search local Mac visual library by color, OCR text or visual similarity | Built-in |
 | [SpriteSheetGen](https://github.com/terror668/spritesheetgen)                                                                                    | Generate 2D game sprite sheets with PNG, JSON, and Godot export                  | TypeScript        |
+| [StarVeil AI](https://starveilai.com/agents) | Character-locked AI comic, webtoon & 5s anime studio with 0-cr OC wardrobe, box-edit & 6-lang translation | Remote |
 | [StatikCMS](https://statikcms.com/build-with-ai)                                                                                                 | Edit drafts, preview, upload and request publishing of static HTML websites      | Remote            |
 | [SVGMaker MCP](https://github.com/GenWaveLLC/svgmaker-mcp)                                                                                       | Generate, edit and convert SVGs, and remove image backgrounds                    | TypeScript        |
 | [Tesseract Decks & Designs](https://tesseract.dev/mcp/design/)                                                                                   | Turn what an agent writes into slide decks, diagrams, charts and designs         | Remote            |
