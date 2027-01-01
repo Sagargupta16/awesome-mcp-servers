@@ -12,6 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 import validate
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -690,3 +691,28 @@ def test_fix_removes_a_blank_line_between_table_rows_only():
 
     assert validate.split_table_lines(fixed) == []
     assert fixed[-2:] == ["\n", "Prose after the table.\n"]
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        " | [x](http://x.test) | Anything | Python |",
+        "[x](http://x.test) | Anything | Python |",
+        '| <a href="http://x.test">x</a> | Anything | Python |',
+    ],
+)
+def test_a_table_line_that_is_not_an_entry_row_is_an_error(row):
+    body = [
+        "## Clients",
+        "",
+        "| Client | Description | MCP Support |",
+        "| --- | --- | --- |",
+        "| [a](https://a.test) | A | Full |",
+        row,
+    ]
+    lines = [f"{line}\n" for line in body]
+    rep = validate.Report()
+
+    validate.check_table_rows(lines, {"Clients": 1}, rep)
+
+    assert len(rep.errors) == 1

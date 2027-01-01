@@ -23,6 +23,7 @@ import sys
 from pathlib import Path
 
 import validate
+from check_submission import NEW_ROW_RE
 
 ROOT = Path(__file__).resolve().parent.parent
 AUTOMATED = {"Servers", "Frameworks & Libraries"}
@@ -112,6 +113,12 @@ def build_row(fields: dict[str, str]) -> tuple[str, str]:
         if category not in validate.SERVER_CATEGORIES:
             raise Rejected("A server needs one of the server categories, not `n/a`.")
         section = category
+    # the row check_submission.py would hold, said here where it can still be fixed
+    if not NEW_ROW_RE.fullmatch(f"|[{name}]({url})|{desc}|{lang}|"):
+        raise Rejected(
+            "The name and description must be plain text, without a link, HTML, an "
+            "HTML entity, `@`, `\\`, `[` or `]`, and the URL plain ASCII."
+        )
     return section, f"| [{name}]({url}) | {desc} | {lang} |"
 
 
