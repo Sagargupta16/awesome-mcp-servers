@@ -12,6 +12,9 @@ Version headings below are documentation milestones. No git tag or GitHub releas
 
 - The format check rejects a line inside a table that is not an entry row, and the submission check splits README.md into lines the same way the format check does.
 - Auto-merge is pinned to the commit whose files were checked, and is switched off again when a later push or a stop label makes the pull request ineligible.
+- A pull request into a branch other than main never merges itself and never has its held or failed checks started by the star check. Only main has required checks, so a star alone was enough to merge one.
+- Auto-merge compares whole file names. A file whose name holds a line break no longer passes as README.md.
+- The submission check accepts a `<` or `>` that opens no HTML, as in `<50ms`, and the suggestion form turns down a name, description or URL that the check would hold.
 - Workflows pin GitHub's actions to commit SHAs.
 
 ## [2.16.2] - 2026-12-24

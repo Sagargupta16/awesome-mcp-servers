@@ -386,8 +386,10 @@ def added_rows(base_ref: str) -> list:
 
 
 # Cells hold plain text: no link, autolink, HTML, escape or entity, each of which
-# would put something on the list that inspect() never looks at.
-CELL = r"(?:(?!://|www\.|&#?\w+;)[^|\\<>@\[\]])+"
+# would put something on the list that inspect() never looks at. HTML and autolinks
+# start with `<` and one of a letter, `/`, `!` or `?`; any other `<`, as in "<50ms",
+# is text.
+CELL = r"(?:(?!://|www\.|&#?\w+;|<[a-z/!?])[^|\\@\[\]])+"
 NEW_ROW_RE = re.compile(
     rf"\|\[{CELL}\]\(https://[a-z0-9.-]+(?:[/?#][\w./~%+=&:@!,;*#?-]*)?\)"
     rf"\|{CELL}\|{CELL}\|",

@@ -76,7 +76,7 @@ jobs:
           # the submission check reads. Nothing looks at an edit of CHANGELOG.md.
           is_allowed() {
             case "$1" in
-              README.md) return 0 ;;
+              '"README.md"') return 0 ;;
               *) return 1 ;;
             esac
           }
@@ -106,14 +106,17 @@ jobs:
 
           # The file list belongs to whatever the head is when it is read, so it
           # must be this event's head before and after the read. A push in between
-          # started a newer run, which decides instead.
-          head=$(gh api "repos/$REPO/pulls/$PR" --jq .head.sha)
-          if [ "$head" != "$HEAD_SHA" ]; then
-            echo "Not decided here: the head moved past $HEAD_SHA, and the newer run decides." >> "$GITHUB_STEP_SUMMARY"
+          # started a newer run, which decides instead. The base is read with it: the
+          # author can change it after the event, and only main has required checks.
+          head=$(gh api "repos/$REPO/pulls/$PR" --jq '.head.sha + " " + .base.ref')
+          if [ "$head" != "$HEAD_SHA main" ]; then
+            echo "Not decided here: the head moved past $HEAD_SHA, so the newer run decides, or the base is no longer main." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
 
-          files=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename')
+          # As JSON strings, one a line: a file name may hold a newline, and printed
+          # raw it would read as two names, or as none.
+          files=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename | @json')
           blocked=""
           while IFS= read -r f; do
             [ -z "$f" ] && continue
@@ -122,9 +125,9 @@ jobs:
             fi
           done <<< "$files"
 
-          head=$(gh api "repos/$REPO/pulls/$PR" --jq .head.sha)
-          if [ "$head" != "$HEAD_SHA" ]; then
-            echo "Not decided here: the head moved while its files were read, and the newer run decides." >> "$GITHUB_STEP_SUMMARY"
+          head=$(gh api "repos/$REPO/pulls/$PR" --jq '.head.sha + " " + .base.ref')
+          if [ "$head" != "$HEAD_SHA main" ]; then
+            echo "Not decided here: the head moved while its files were read, so the newer run decides, or the base is no longer main." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
 

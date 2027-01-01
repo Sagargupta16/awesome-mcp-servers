@@ -44,6 +44,9 @@ MARKER = "<!-- awesome-mcp-servers:star-check -->"
 BOT = "github-actions[bot]"
 REPO_URL = f"https://github.com/{REPO}"
 
+# The only branch with required checks: a merge into any other would pass none.
+BASE_BRANCH = "main"
+
 # Mirrors auto-merge.yml: a pull request touching anything else is never merged
 # unattended, star or not, and neither is one a maintainer has stopped.
 AUTO_MERGE_FILES = {"README.md"}
@@ -208,8 +211,14 @@ def clear(pr: dict, dry_run: bool) -> None:
     upsert_comment(number, THANKS_BODY, create=False)
 
 
+def base_of(pr: dict) -> str | None:
+    return (pr.get("base") or {}).get("ref")
+
+
 def may_auto_merge(pr: dict) -> bool:
-    """The same draft, file and label rules auto-merge.yml applies."""
+    """The same base, draft, file and label rules auto-merge.yml applies."""
+    if base_of(pr) != BASE_BRANCH:
+        return False
     if pr.get("draft") or labels_of(pr) & STOP_LABELS:
         return False
     number = pr["number"]
@@ -224,8 +233,9 @@ def checked_head(pr: dict) -> dict | None:
     """The pull request as it stands now, if it may merge unattended at that head.
 
     The file list belongs to whatever the head is when it is read, so the head is
-    read before and after it. A push in between could carry a workflow change, so
-    that answers None too. Whatever the caller then does is pinned to this head.
+    read before and after it. A push in between could carry a workflow change, and
+    the author can change the base branch, so either answers None too. Whatever the
+    caller then does is pinned to this head.
     """
     number = pr["number"]
     before, err = api("GET", f"repos/{REPO}/pulls/{seg(number)}")
@@ -235,6 +245,9 @@ def checked_head(pr: dict) -> dict | None:
     after, err = api("GET", f"repos/{REPO}/pulls/{seg(number)}")
     if err or ((after or {}).get("head") or {}).get("sha") != sha:
         print(f"  #{number}: head moved during the file check; left alone")
+        return None
+    if base_of(after) != BASE_BRANCH:
+        print(f"  #{number}: base changed during the file check; left alone")
         return None
     return after
 
@@ -255,7 +268,9 @@ def release(pr: dict, dry_run: bool) -> None:
     number = pr["number"]
     full = checked_head(pr)
     if full is None:
-        print(f"  #{number}: stays with a maintainer (draft, files, labels or head)")
+        print(
+            f"  #{number}: stays with a maintainer (base, draft, files, labels or head)"
+        )
         return
     print(f"  #{number}: starred, so it merges once the checks pass")
     if dry_run:

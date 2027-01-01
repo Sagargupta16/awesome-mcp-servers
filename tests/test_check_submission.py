@@ -798,6 +798,36 @@ def test_anything_else_is_held(git_repo: Path, monkeypatch, head: str, reason: s
     assert reason in held
 
 
+@pytest.mark.parametrize("text", ["(<50ms search)", "a < b", "x <= 5 -> y", "<"])
+def test_an_angle_bracket_that_opens_no_html_is_plain_text(text: str):
+    row = f"|[A](https://github.com/a/b)|{text}|Go|"
+
+    assert check_submission.NEW_ROW_RE.fullmatch(row)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "a <b>c",
+        "a </b>",
+        "<IMG src=x>",
+        "<!-- x",
+        "<?x?>",
+        "<<a>",
+        "<https://evil.test>",
+        "<mailto:x>",
+        "<x+y:z>",
+        "<1@evil.test>",
+    ],
+)
+def test_html_and_autolinks_are_not_plain_text(text: str):
+    for row in (
+        f"|[A](https://github.com/a/b)|{text}|Go|",
+        f"|[A {text}](https://github.com/a/b)|Plain|Go|",
+    ):
+        assert not check_submission.NEW_ROW_RE.fullmatch(row)
+
+
 def test_a_base_that_cannot_be_read_is_held(git_repo: Path, monkeypatch):
     commit_readme(git_repo, LIST)
     monkeypatch.chdir(git_repo)
