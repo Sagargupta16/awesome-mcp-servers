@@ -2239,6 +2239,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [xmcp](https://github.com/basementstudio/xmcp)                                                                                                   | TypeScript MCP framework with CLI scaffolding for Next.js and Express            | TypeScript        |
 | [agent-config-guard](https://github.com/vovanmix-oss/agent-config-guard) | Static security, hook-injection, and OPSEC scanner for MCP and agent configs | TypeScript |
 | [ward](https://github.com/whereisdw/ward) | Offline read-only static security scanner for MCP servers and agent skills | Rust |
+| [AgentShield](https://github.com/elmagdouby-sudo/agentshield) | Zero-dependency Python stdio firewall for MCP tool poisoning, SSRF, and DLP | Python |
 
 ## Clients
 
