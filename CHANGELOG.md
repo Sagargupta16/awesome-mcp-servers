@@ -17,6 +17,13 @@ Version headings below are documentation milestones. No git tag or GitHub releas
 - The submission check accepts a `<` or `>` that opens no HTML, as in `<50ms`, and the suggestion form turns down a name, description or URL that the check would hold.
 - Workflows pin GitHub's actions to commit SHAs.
 
+## [2.16.3] - 2027-01-01
+
+### Removed
+
+- Six entries whose repositories return 404: Hyperglove MCP (#1039), Oriancy Sovereign B2B MCP (#848), Soloknuckle (#671), and Play3rs MCP (#1820), VAT Number API (#1685) and Site Access Check (#1686), whose `ricco020` account is gone.
+- Three hosted servers that are gone: OpenFile (#318) answers 404 on its whole site, and `nucmesh.com` (Nucmesh Gateway, #1673) and `cravigil.zybric.com` (CRAVigil, #1248) no longer resolve. The link check on main failed on these on 2026-12-30 and 2026-12-31.
+
 ## [2.16.2] - 2026-12-24
 
 ### Removed
