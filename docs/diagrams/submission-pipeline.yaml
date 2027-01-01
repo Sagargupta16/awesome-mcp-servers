@@ -34,7 +34,7 @@ nodes:
     label: Issue to PR
     note: issue_to_pr.py
     align: pr
-    evidence: [.github/workflows/issue-to-pr.yml:120#issue_to_pr, .github/workflows/issue-to-pr.yml:162#create]
+    evidence: [.github/workflows/issue-to-pr.yml:129#issue_to_pr, .github/workflows/issue-to-pr.yml:178#create]
   lint:
     icon: github:checklist
     label: Lint
@@ -51,22 +51,22 @@ nodes:
     icon: github:star
     label: Star gate
     note: missing-star until the author stars
-    evidence: [.github/workflows/star-check.yml:55#star_check, .github/workflows/auto-merge.yml:120#star_check]
+    evidence: [.github/workflows/star-check.yml:67#star_check, .github/workflows/auto-merge.yml:166#star_check]
   automerge:
     icon: github:git-merge
     label: Auto merge
-    note: README or CHANGELOG only
-    evidence: .github/workflows/auto-merge.yml:129#squash
+    note: README.md only
+    evidence: .github/workflows/auto-merge.yml:176#squash
   main:
     icon: github:git-branch
     label: main
     note: README.md
-    evidence: .github/workflows/auto-merge.yml:28#main
+    evidence: .github/workflows/auto-merge.yml:29#main
   site:
     icon: github:globe
     label: Website
     note: GitHub Pages, live stars
-    evidence: [.github/workflows/pages.yml:89#build_site, .github/workflows/pages.yml:109#deploy-pages]
+    evidence: [.github/workflows/pages.yml:92#build_site, .github/workflows/pages.yml:112#deploy-pages]
   thanks:
     icon: github:comment
     label: Thank contributors

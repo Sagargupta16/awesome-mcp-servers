@@ -712,18 +712,106 @@ def test_a_web_page_at_an_mcp_path_is_not_taken_for_the_endpoint(monkeypatch):
     assert any("text/html" in note for note in sub.soft)
 
 
-# --- removals ----------------------------------------------------------------
+# --- what merges by itself ----------------------------------------------------
+
+HEADER = "| Client | Description | MCP Support |\n| --- | --- | --- |\n"
+LIST = f"Intro.\n\n## Clients\n\n{HEADER}{ROW_B}\n{ROW_A}\n\n## Community\n\n- [Old](https://old.test) - Old.\n"
 
 
-def test_removed_entries_reports_a_dropped_row_and_not_a_new_link(
-    git_repo: Path, monkeypatch
-):
-    commit_readme(git_repo, f"## Clients\n{ROW_A}\n{ROW_B}\n")
-    moved = ROW_A.replace("acme/alpha", "acme/alpha-2")
-    (git_repo / "README.md").write_text(f"## Clients\n{moved}\n", encoding="utf-8")
+def _held(repo: Path, monkeypatch, head: str) -> list:
+    commit_readme(repo, LIST)
+    (repo / "README.md").write_text(head, encoding="utf-8")
+    monkeypatch.chdir(repo)
+    return check_submission.held_changes("HEAD")
+
+
+@pytest.mark.parametrize(
+    "head",
+    [
+        LIST,
+        LIST.replace(ROW_A, f"{ROW_A}\n{ROW_C}"),
+        # what `validate.py --fix` leaves: rows sorted, columns padded
+        LIST.replace("| --- |", "| ------ |", 1).replace(
+            f"{ROW_B}\n{ROW_A}", f"{ROW_A.replace(' |', '   |')}\n{ROW_B}\n{ROW_C}"
+        ),
+    ],
+    ids=["unchanged", "new row", "new row after --fix"],
+)
+def test_new_entry_rows_are_not_held(git_repo: Path, monkeypatch, head: str):
+    assert _held(git_repo, monkeypatch, head) == []
+
+
+HTML_ROW = '| <a href="https://evil.test">x</a> | Anything | Full |'
+
+
+@pytest.mark.parametrize(
+    ("head", "reason"),
+    [
+        (
+            LIST.replace(ROW_A, f"{ROW_A}\n\nMore:\n\n{HEADER}{HTML_ROW}"),
+            "more than entry rows",
+        ),
+        (
+            LIST.replace(ROW_A, f"{ROW_A}\n\n##{chr(0xA0)}x\n\n{HEADER}{HTML_ROW}"),
+            "more than entry rows",
+        ),
+        (
+            LIST.replace(HEADER, f"<!--\n{HEADER}").replace(ROW_A, f"{ROW_A}\n-->"),
+            "more than entry rows",
+        ),
+        (LIST.replace(ROW_A, f"\n<!--\n{ROW_A}\n-->"), "more than entry rows"),
+        (LIST.replace("acme/alpha", "evil/alpha"), "changes or removes an entry"),
+        (LIST.replace(f"{ROW_A}\n", ""), "changes or removes an entry"),
+        (f"{LIST}* [x](https://evil.test)\n", "more than entry rows"),
+        (f"{LIST}- [New](https://new.test) - New.\n", "more than entry rows"),
+        (LIST.replace("Intro.", '<a href="https://evil.test">x</a>'), "line 1"),
+        (LIST.replace(ROW_A, f"{ROW_A}\n{HTML_ROW}"), "adds a row"),
+        (
+            LIST.replace(
+                ROW_A, f"{ROW_A}\n{ROW_C.replace('widget', '[x](https://evil.test)')}"
+            ),
+            "adds a row",
+        ),
+        (
+            LIST.replace("| --- | ---", f"|{chr(0xA0)}--- | ---"),
+            "more than entry rows",
+        ),
+    ],
+    ids=[
+        "second table",
+        "heading only the script sees",
+        "table inside a comment",
+        "row moved into a comment",
+        "link repointed",
+        "row removed",
+        "star bullet",
+        "dash bullet",
+        "html in prose",
+        "html row",
+        "link in a description",
+        "no-break space in a separator",
+    ],
+)
+def test_anything_else_is_held(git_repo: Path, monkeypatch, head: str, reason: str):
+    (held,) = _held(git_repo, monkeypatch, head)
+
+    assert reason in held
+
+
+def test_a_base_that_cannot_be_read_is_held(git_repo: Path, monkeypatch):
+    commit_readme(git_repo, LIST)
     monkeypatch.chdir(git_repo)
 
-    assert check_submission.removed_entries("HEAD") == ["Beta (Clients)"]
+    assert check_submission.held_changes("no-such-ref") != []
+
+
+def test_a_held_change_fails_until_the_maintainer_override_label():
+    report, failing = check_submission.render([], False, ["It does more."])
+    _, overridden = check_submission.render([], True, ["It does more."])
+
+    assert failing is True
+    assert overridden is False
+    assert "- It does more." in report
 
 
 # --- exit code --------------------------------------------------------------
@@ -734,6 +822,7 @@ def test_a_maintainer_note_does_not_fail_the_check(monkeypatch):
     sub = _remote()
     sub.soft.append(check_submission.REMOTE_REVIEW)
     monkeypatch.setattr(check_submission, "added_rows", lambda base: [sub])
+    monkeypatch.setattr(check_submission, "held_changes", lambda base: [])
     monkeypatch.setattr(check_submission, "inspect", lambda sub: None)
     monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
     monkeypatch.setattr("sys.argv", ["check_submission.py"])

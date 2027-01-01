@@ -1,9 +1,10 @@
 name: Auto merge
 
-# Turns on GitHub's native auto-merge for pull requests that only add or correct
-# list content, so a community entry lands as soon as the checks go green with
-# nobody having to press a button. GitHub does the waiting: the merge fires when
-# every required status check on `main` passes, and never before.
+# Turns on GitHub's native auto-merge for pull requests that only touch the list,
+# so a community entry lands as soon as the checks go green with nobody having to
+# press a button. scripts/check_submission.py holds every change to the list
+# besides new table rows. GitHub does the waiting: the merge fires when every
+# required status check on `main` passes, and never before.
 #
 # Why an allowlist rather than "auto-merge everything". On a `pull_request` event
 # the workflow definition comes from the pull request itself, so a fork can edit
@@ -71,11 +72,11 @@ jobs:
         run: |
           set -euo pipefail
 
-          # Files a pull request may touch and still merge unattended. Content
-          # only: nothing here can change what the checks do.
+          # Files a pull request may touch and still merge unattended: the one file
+          # the submission check reads. Nothing looks at an edit of CHANGELOG.md.
           is_allowed() {
             case "$1" in
-              README.md|CHANGELOG.md) return 0 ;;
+              README.md) return 0 ;;
               *) return 1 ;;
             esac
           }

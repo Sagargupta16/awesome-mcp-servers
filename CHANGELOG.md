@@ -6,7 +6,7 @@ Version headings below are documentation milestones. No git tag or GitHub releas
 
 ### Changed
 
-- The submission check holds a pull request that removes an entry until a maintainer applies `maintainer-override`.
+- The submission check passes a pull request by itself only when it adds entry rows to the tables and changes nothing else in README.md. An edited or removed entry, a corrected link included, a bullet, prose, a new table or a row with a link or HTML in a cell is held until a maintainer applies `maintainer-override`. A pull request that also edits `CHANGELOG.md` no longer merges itself.
 
 ### Fixed
 

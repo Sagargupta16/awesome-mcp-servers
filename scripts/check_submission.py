@@ -34,8 +34,10 @@ import tomllib
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from itertools import zip_longest
 from pathlib import Path
 
 import gitref
@@ -383,41 +385,81 @@ def added_rows(base_ref: str) -> list:
     return [sub for key, sub in after.items() if key not in before]
 
 
-def listed(text: str) -> list:
-    """Every entry on the list, table rows and bullets alike."""
-    entries, _, _ = validate.parse(readme_lines(text))
-    return [
-        e
-        for section, rows in entries.items()
-        if section not in validate.NON_ENTRY_SECTIONS
-        for e in rows
-    ]
+# Cells hold plain text: no link, autolink, HTML, escape or entity, each of which
+# would put something on the list that inspect() never looks at.
+CELL = r"(?:(?!://|www\.|&#?\w+;)[^|\\<>@\[\]])+"
+NEW_ROW_RE = re.compile(
+    rf"\|\[{CELL}\]\(https://[a-z0-9.-]+(?:[/?#][\w./~%+=&:@!,;*#?-]*)?\)"
+    rf"\|{CELL}\|{CELL}\|",
+    re.IGNORECASE,
+)
+ENTRY_HEADERS = {f"|{'|'.join(cols)}|" for cols in validate.TABLE_HEADERS.values()}
 
 
-def removed_entries(base_ref: str) -> list:
-    """Entries this change drops: neither their link nor their name is left.
+def split_readme(text: str) -> tuple:
+    """([(line number, line)] outside the entry rows, [a Counter of rows per table]).
 
-    A removal needs a stated reason (CONTRIBUTING.md), which only a person can
-    read, and nothing else here looks at a row that is gone. The comparison is
-    with the commit the change branched from, so an entry that reached main
-    since then does not read as removed. A new link or a new name alone is a
-    correction, not a removal.
+    Only the padding of a table line is dropped, and only ASCII spaces count as
+    padding: GitHub reads a no-break space as text, which ends a table early.
+    """
+    rest, tables = [], []
+    in_table = False
+    for n, raw in enumerate(readme_lines(text), 1):
+        line = raw.rstrip("\r\n")
+        if line.startswith("|"):
+            line = re.sub(r" *(?<!\\)\| *", "|", line)
+            if in_table:
+                tables[-1][line] += 1
+                continue
+            if set(line) <= set("|:-"):
+                line = re.sub(r"-+", "-", line)
+                in_table = bool(rest) and rest[-1][1] in ENTRY_HEADERS
+                if in_table:
+                    tables.append(Counter())
+        else:
+            in_table = False
+        rest.append((n, line))
+    return rest, tables
+
+
+def held_changes(base_ref: str) -> list:
+    """Why a maintainer has to read this change; empty when it only adds entries.
+
+    An allow list: every line outside the entry tables is as it was, every row a
+    table had is still in it, and every row it gained is one plain entry. Row
+    order and padding are free, because `validate.py --fix` changes both.
+    Whatever else a change does is held, whether or not anyone has thought of it.
+
+    The comparison is with the commit the change branched from, so an entry that
+    reached main since then does not read as removed.
     """
     base = gitref.fork_point(base_ref) if gitref.is_valid_ref(base_ref) else None
     text, _ = gitref.show(base, "README.md") if base else (None, "")
     if text is None:
-        print(
-            f"warning: cannot tell what this removes from {base_ref!r}", file=sys.stderr
-        )
-        return []
-    head = listed(Path("README.md").read_text(encoding="utf-8"))
-    urls = {validate.normalize_url(e.url) for e in head}
-    names = {e.name.casefold() for e in head}
-    return [
-        f"{e.name} ({e.section})"
-        for e in listed(text)
-        if validate.normalize_url(e.url) not in urls and e.name.casefold() not in names
-    ]
+        return [f"README.md at {base_ref} could not be read, so nothing was compared."]
+
+    def show(line: str) -> str:
+        text = line.replace("`", "'")[:160]
+        return f"`{text}`" if text.strip() else "a blank line"
+
+    before, had = split_readme(text)
+    after, has = split_readme(Path("README.md").read_text(encoding="utf-8"))
+    for (_, old), (n, new) in zip_longest(before, after, fillvalue=(None, None)):
+        if old != new:
+            where = f"line {n}: {show(new)}" if n else "the end of the file"
+            return [f"It changes more than entry rows, first at {where}."]
+    reasons = []
+    for old, new in zip(had, has):
+        reasons += [
+            f"It changes or removes an entry that is on the list: {show(row)}."
+            for row in old - new
+        ]
+        reasons += [
+            f"It adds a row that is not one link and two plain-text cells: {show(row)}."
+            for row in new - old
+            if not (row.isprintable() and NEW_ROW_RE.fullmatch(row))
+        ]
+    return reasons
 
 
 def inspect(sub: Submission) -> None:
@@ -774,33 +816,32 @@ def check_implementation(sub: Submission, slug: str) -> None:
         )
 
 
-def render_removed(removed: list, override: bool) -> list:
-    """The block that holds a removal for a maintainer."""
-    if not removed:
+def render_held(held: list, override: bool) -> list:
+    """The block that holds a change for a maintainer."""
+    if not held:
         return []
-    lines = ["### Removed entries", ""]
-    lines.extend(f"- {name.replace('`', chr(39))}" for name in removed)
-    lines.append("")
+    lines = ["### Held for the maintainer", "", *(f"- {reason}" for reason in held), ""]
     if override:
         lines.append(f"Accepted by the `{OVERRIDE_LABEL}` label.")
     else:
         lines.append(
-            "**Blocking:** a removal needs a stated reason, so a maintainer reads it "
-            f"and adds the `{OVERRIDE_LABEL}` label to merge."
+            "**Blocking:** only a change that adds entry rows and nothing else merges "
+            "by itself. A maintainer reads this one and adds the "
+            f"`{OVERRIDE_LABEL}` label to merge it."
         )
     lines.append("")
     return lines
 
 
-def render(subs: list, override: bool, removed: list = ()) -> tuple[str, bool]:
+def render(subs: list, override: bool, held: list = ()) -> tuple[str, bool]:
     lines = ["## Submission check", ""]
     hard_total = sum(len(s.hard) for s in subs)
-    held = bool(removed) and not override
-    lines.extend(render_removed(removed, override))
+    waiting = bool(held) and not override
+    lines.extend(render_held(held, override))
 
     if not subs:
         lines.append("No new entries detected in `README.md`. Nothing else to check.")
-        return "\n".join(lines) + "\n", held
+        return "\n".join(lines) + "\n", waiting
 
     servers = len(subs)
     lines.append(f"Found **{servers}** new entr{'y' if servers == 1 else 'ies'}.")
@@ -824,10 +865,10 @@ def render(subs: list, override: bool, removed: list = ()) -> tuple[str, bool]:
 
     # Only a real defect in a submitted entry fails the check.
     failing = hard_total > 0 and not override
-    if failing or not held:
+    if failing or not waiting:
         lines.append(render_result(subs, hard_total, override, failing))
 
-    return "\n".join(lines) + "\n", failing or held
+    return "\n".join(lines) + "\n", failing or waiting
 
 
 def render_submission(s: Submission) -> list:
@@ -878,7 +919,7 @@ def main() -> int:
         inspect(s)
 
     override = OVERRIDE_LABEL in {label.strip() for label in args.labels.split(",")}
-    report, failing = render(subs, override, removed_entries(args.base_ref))
+    report, failing = render(subs, override, held_changes(args.base_ref))
 
     print(report)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
