@@ -2294,6 +2294,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Vercel mcp-handler](https://github.com/vercel-labs/mcp-handler)                                                                                 | Official Vercel MCP adapter for meta-frameworks                                  | TypeScript        |
 | [ward](https://github.com/whereisdw/ward)                                                                                                        | Offline read-only static security scanner for MCP servers and agent skills       | Rust              |
 | [xmcp](https://github.com/basementstudio/xmcp)                                                                                                   | TypeScript MCP framework with CLI scaffolding for Next.js and Express            | TypeScript        |
+| [vitest-mcp-conformance](https://github.com/vovanmix-oss/vitest-mcp-conformance) | MCP 2025-11-25 and 2026-07-28 protocol conformance runner and Vitest matcher | TypeScript |
 
 ## Clients
 
