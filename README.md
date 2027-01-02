@@ -2305,6 +2305,7 @@ but not all of resources and prompts.
 
 | Client                                                                                                                                           | Description                                                                      | MCP Support       |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [Align](https://github.com/kevinflynn0503/align)                                                                                                 | Local macOS Git worktree workbench with built-in align coordination MCP          | Tools only        |
 | [Amazon Q Developer CLI](https://github.com/aws/amazon-q-developer-cli)                                                                          | AWS terminal coding agent                                                        | Partial           |
 | [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm)                                                                                     | All-in-one desktop and Docker RAG chat app                                       | Tools only        |
 | [Chatbox](https://github.com/chatboxai/chatbox)                                                                                                  | Desktop and web LLM chat client                                                  | Tools only        |
