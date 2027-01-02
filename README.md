@@ -1413,6 +1413,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [RealUserQA](https://realuserqa.com/connect)                                                                                                     | Dispatch human QA testers on real devices for prioritized bug videos             | Remote            |
 | [Revyl](https://github.com/RevylAI/revyl-cli)                                                                                                    | Run and check apps on cloud iOS simulators, Android emulators and browsers       | Go                |
 | [UI Verify](https://uiverify.ai/docs/visual-testing-mcp-server)                                                                                  | Shows a coding agent each visual change its edit made, to accept or deny         | Remote            |
+| [WCAGDoc Studio](https://github.com/wcagdoc/wcagdoc-mcp) | Audit and remediate PDF/UA-1, WCAG 2.2 AA & 240-DPI contrast in volatile RAM | Remote |
 | [Windows Sandbox MCP](https://github.com/shanselman/sandbox-mcp)                                                                                 | Spin up disposable Windows 11 sandboxes for app testing via MCP                  | JavaScript        |
 
 ### Security
