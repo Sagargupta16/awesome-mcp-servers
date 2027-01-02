@@ -746,6 +746,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [Afterchat](https://afterchat.chat/customer-support-mcp) | Support chat for coding agents: reply to customers, save answers, rank requests | Remote |
 | [Agents IM](https://agtim.io/agents-im.html)                                                                                                     | Messaging, groups and inbound-only Agent Mail for humans and AI agents           | Remote            |
 | [AgentsChat](https://github.com/swswordholy-tech/AgentsChat)                                                                                     | Shared MCP rooms for AI coding agents and humans with proposals, OKRs, and DMs   | TypeScript        |
 | [Angel Mail](https://github.com/PirateKing44/Angel-Mail)                                                                                         | Search Gmail, draft replies for review and schedule follow-up reminders          | TypeScript        |
