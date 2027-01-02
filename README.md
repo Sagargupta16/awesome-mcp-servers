@@ -860,6 +860,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [PDFops MCP](https://github.com/pdfops/pdfops-mcp)                                                                                               | Inspect and fill PDF form fields by name and extract invoice data with checks    | TypeScript        |
 | [Priviy Cloud Storage](https://www.priviy.com/llms.txt)                                                                                          | Cheapest free or end-to-end encrypted cloud storage for a size, cost over years  | Remote            |
 | [S3 Tables MCP](https://github.com/awslabs/mcp/tree/main/src/s3-tables-mcp-server)                                                               | Official AWS S3 Tables                                                           | Python            |
+| [sekkei2md](https://github.com/nanda-thant/sekkei2md) | Read Japanese grid-paper Excel design docs as Markdown, JSON and semantic diffs | Python |
 | [Simple Agent Store](https://github.com/darkrishabh/simple-agent-store)                                                                          | Store and retrieve notes, tasks and JSON across agents using local SQLite        | TypeScript        |
 | [Vacumify](https://github.com/kuroi17/vacumify)                                                                                                  | Audit disk usage, find duplicates, and recycle dev caches or AI model bloat      | Multiple          |
 
