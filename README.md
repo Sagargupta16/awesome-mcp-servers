@@ -351,6 +351,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [XcodeBuildMCP](https://github.com/getsentry/MobileBuildMCP)                                                                                     | Build, run and debug Xcode iOS and macOS projects from an agent                  | TypeScript        |
 | [XRef](https://github.com/alex09x/xref)                                                                                                          | Find cross-references in compiled binaries through a read-only MCP server        | Rust              |
 | [Zaru](https://myzaru.com/guides/one-endpoint-for-every-tool)                                                                                    | Hosted MCP gateway: one endpoint, per-key tool profiles, writes need approval    | Remote            |
+- [Findadomain.name](https://findadomain.name/mcp) - Free keyless remote MCP server (`https://findadomain.name/api/mcp`) for live domain registry availability across 500+ TLDs, 60+ TLD registration, renewal, and transfer price comparisons, and USPTO trademark checks.
 
 
 ### Cloud & Infrastructure
