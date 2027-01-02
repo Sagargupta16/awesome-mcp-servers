@@ -44,9 +44,12 @@ MARKER = "<!-- awesome-mcp-servers:star-check -->"
 BOT = "github-actions[bot]"
 REPO_URL = f"https://github.com/{REPO}"
 
+# The only branch with required checks: a merge into any other would pass none.
+BASE_BRANCH = "main"
+
 # Mirrors auto-merge.yml: a pull request touching anything else is never merged
 # unattended, star or not, and neither is one a maintainer has stopped.
-AUTO_MERGE_FILES = {"README.md", "CHANGELOG.md"}
+AUTO_MERGE_FILES = {"README.md"}
 STOP_LABELS = {"no-auto-merge", "maintainer-override"}
 
 # The fallback reads newest stars first; past this many pages it gives up.
@@ -191,7 +194,8 @@ def flag(pr: dict, dry_run: bool) -> None:
     print(f"  #{number}: {login} has not starred, labelling {LABEL}")
     if dry_run:
         return
-    api("POST", f"repos/{REPO}/issues/{seg(number)}/labels", {"labels": [LABEL]})
+    if LABEL not in labels_of(pr):
+        api("POST", f"repos/{REPO}/issues/{seg(number)}/labels", {"labels": [LABEL]})
     upsert_comment(number, ask_body(login), create=True)
 
 
@@ -207,8 +211,14 @@ def clear(pr: dict, dry_run: bool) -> None:
     upsert_comment(number, THANKS_BODY, create=False)
 
 
+def base_of(pr: dict) -> str | None:
+    return (pr.get("base") or {}).get("ref")
+
+
 def may_auto_merge(pr: dict) -> bool:
-    """The same draft, file and label rules auto-merge.yml applies."""
+    """The same base, draft, file and label rules auto-merge.yml applies."""
+    if base_of(pr) != BASE_BRANCH:
+        return False
     if pr.get("draft") or labels_of(pr) & STOP_LABELS:
         return False
     number = pr["number"]
@@ -219,39 +229,69 @@ def may_auto_merge(pr: dict) -> bool:
     return {f["filename"] for f in files} <= AUTO_MERGE_FILES
 
 
+def checked_head(pr: dict) -> dict | None:
+    """The pull request as it stands now, if it may merge unattended at that head.
+
+    The file list belongs to whatever the head is when it is read, so the head is
+    read before and after it. A push in between could carry a workflow change, and
+    the author can change the base branch, so either answers None too. Whatever the
+    caller then does is pinned to this head.
+    """
+    number = pr["number"]
+    before, err = api("GET", f"repos/{REPO}/pulls/{seg(number)}")
+    sha = ((before or {}).get("head") or {}).get("sha")
+    if err or not sha or not may_auto_merge(before | {"number": number}):
+        return None
+    after, err = api("GET", f"repos/{REPO}/pulls/{seg(number)}")
+    if err or ((after or {}).get("head") or {}).get("sha") != sha:
+        print(f"  #{number}: head moved during the file check; left alone")
+        return None
+    if base_of(after) != BASE_BRANCH:
+        print(f"  #{number}: base changed during the file check; left alone")
+        return None
+    return after
+
+
 # Merge states in which every required check has passed, so GitHub refuses to
 # switch auto-merge on and the pull request has to be merged directly.
 MERGEABLE_NOW = {"clean", "unstable", "has_hooks"}
 
 AUTO_MERGE_QUERY = (
-    "mutation($id: ID!) { enablePullRequestAutoMerge("
-    "input: {pullRequestId: $id, mergeMethod: SQUASH}) { clientMutationId } }"
+    "mutation($id: ID!, $head: GitObjectID!) { enablePullRequestAutoMerge("
+    "input: {pullRequestId: $id, mergeMethod: SQUASH, expectedHeadOid: $head})"
+    " { clientMutationId } }"
 )
 
 
 def release(pr: dict, dry_run: bool) -> None:
     """Let a starrer's held pull request merge once its checks pass."""
     number = pr["number"]
-    if not may_auto_merge(pr):
-        print(f"  #{number}: stays with a maintainer (draft, files or labels)")
+    full = checked_head(pr)
+    if full is None:
+        print(
+            f"  #{number}: stays with a maintainer (base, draft, files, labels or head)"
+        )
         return
     print(f"  #{number}: starred, so it merges once the checks pass")
     if dry_run:
         approve_held(pr, dry_run)
         return
-    full, err = api("GET", f"repos/{REPO}/pulls/{seg(number)}")
-    merge_now = not err and full.get("mergeable_state") in MERGEABLE_NOW
+    sha = full["head"]["sha"]
+    merge_now = full.get("mergeable_state") in MERGEABLE_NOW
     if merge_now:
         _, err = api(
             "PUT",
             f"repos/{REPO}/pulls/{seg(number)}/merge",
-            {"merge_method": "squash"},
+            {"merge_method": "squash", "sha": sha},
         )
     else:
         data, err = api(
             "POST",
             "graphql",
-            {"query": AUTO_MERGE_QUERY, "variables": {"id": pr["node_id"]}},
+            {
+                "query": AUTO_MERGE_QUERY,
+                "variables": {"id": pr["node_id"], "head": sha},
+            },
         )
         err = err or (data or {}).get("errors")
     if err:
@@ -273,14 +313,10 @@ def approve_held(pr: dict, dry_run: bool) -> None:
     are approved, so a push in between cannot slip a workflow change in.
     """
     number = pr["number"]
-    before, err = api("GET", f"repos/{REPO}/pulls/{seg(number)}")
-    sha = ((before or {}).get("head") or {}).get("sha")
-    if err or not sha or not may_auto_merge(before | {"number": number}):
+    full = checked_head(pr)
+    if full is None:
         return
-    after, err = api("GET", f"repos/{REPO}/pulls/{seg(number)}")
-    if err or ((after or {}).get("head") or {}).get("sha") != sha:
-        print(f"  #{number}: head moved during the file check; runs left held")
-        return
+    sha = full["head"]["sha"]
     runs, err = api(
         "GET",
         f"repos/{REPO}/actions/runs?head_sha={seg(sha)}&status=action_required",
@@ -369,11 +405,25 @@ def check(pr: dict, dry_run: bool, release_held: bool = False) -> None:
 
 
 def open_prs() -> list[dict]:
-    prs, err = api("GET", f"repos/{REPO}/pulls?state=open&per_page=100")
-    if err:
-        print(f"error: could not list open pull requests ({err})", file=sys.stderr)
-        return []
-    return prs
+    """Every open pull request, newest first.
+
+    One page holds 100. With 245 open, a single page hid the older ones: the
+    sweep never reached them, and a star from one of their authors was logged as
+    "no open pull request of theirs" and released nothing.
+    """
+    prs: list[dict] = []
+    page = 1
+    while True:
+        batch, err = api(
+            "GET", f"repos/{REPO}/pulls?state=open&per_page=100&page={page}"
+        )
+        if err:
+            print(f"error: could not list open pull requests ({err})", file=sys.stderr)
+            return prs
+        prs += batch or []
+        if len(batch or []) < 100:
+            return prs
+        page += 1
 
 
 def on_star(login: str, dry_run: bool) -> None:

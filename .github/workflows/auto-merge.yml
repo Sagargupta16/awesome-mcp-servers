@@ -1,9 +1,10 @@
 name: Auto merge
 
-# Turns on GitHub's native auto-merge for pull requests that only add or correct
-# list content, so a community entry lands as soon as the checks go green with
-# nobody having to press a button. GitHub does the waiting: the merge fires when
-# every required status check on `main` passes, and never before.
+# Turns on GitHub's native auto-merge for pull requests that only touch the list,
+# so a community entry lands as soon as the checks go green with nobody having to
+# press a button. scripts/check_submission.py holds every change to the list
+# besides new table rows. GitHub does the waiting: the merge fires when every
+# required status check on `main` passes, and never before.
 #
 # Why an allowlist rather than "auto-merge everything". On a `pull_request` event
 # the workflow definition comes from the pull request itself, so a fork can edit
@@ -44,11 +45,11 @@ jobs:
     steps:
       # `main`, not the pull request: on pull_request_target the default ref is
       # the base branch. Only main's star_check.py runs.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version-file: .python-version
 
@@ -60,34 +61,78 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           # optional: lets star_check.py read the stargazer list directly
           STARGAZERS_TOKEN: ${{ secrets.STARGAZERS_TOKEN }}
+          # who switched auto-merge on, read by disarm()
+          ARMED_BY_QUERY: >-
+            query($owner: String!, $name: String!, $pr: Int!) {
+            repository(owner: $owner, name: $name) { pullRequest(number: $pr) {
+            autoMergeRequest { enabledBy { login } } } } }
         run: |
           set -euo pipefail
 
-          # Files a pull request may touch and still merge unattended. Content
-          # only: nothing here can change what the checks do.
+          # Files a pull request may touch and still merge unattended: the one file
+          # the submission check reads. Nothing looks at an edit of CHANGELOG.md.
           is_allowed() {
             case "$1" in
-              README.md|CHANGELOG.md) return 0 ;;
+              '"README.md"') return 0 ;;
               *) return 1 ;;
             esac
           }
 
-          blocked=""
-          while IFS= read -r f; do
-            [ -z "$f" ] && continue
-            if ! is_allowed "$f"; then
-              blocked="$blocked$f"$'\n'
+          # Every GitHub read below is its own assignment, never inside an `if` or
+          # `< <(...)`, so a failed call fails this step under `set -e` instead of
+          # reading as "not armed", "head moved" or "no files".
+
+          # Switch off an auto-merge this workflow armed once a later file change or
+          # stop label makes the pull request ineligible. Only the Actions bot's
+          # own: one a maintainer armed by hand is theirs to keep.
+          disarm() {
+            local armed_by
+            armed_by=$(gh api graphql -F owner="${REPO%/*}" -F name="${REPO#*/}" -F pr="$PR" \
+              -f query="$ARMED_BY_QUERY" \
+              --jq '.data.repository.pullRequest.autoMergeRequest.enabledBy.login // ""')
+            if [ "$armed_by" = github-actions ]; then
+              gh pr merge "$PR" --repo "$REPO" --disable-auto
+              echo "Auto merge was on and is now off." >> "$GITHUB_STEP_SUMMARY"
             fi
-          done < <(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename')
+          }
 
           {
             echo "## Auto merge"
             echo
           } >> "$GITHUB_STEP_SUMMARY"
 
+          # The file list belongs to whatever the head is when it is read, so it
+          # must be this event's head before and after the read. A push in between
+          # started a newer run, which decides instead. The base is read with it: the
+          # author can change it after the event, and only main has required checks.
+          head=$(gh api "repos/$REPO/pulls/$PR" --jq '.head.sha + " " + .base.ref')
+          if [ "$head" != "$HEAD_SHA main" ]; then
+            echo "Not decided here: the head moved past $HEAD_SHA, so the newer run decides, or the base is no longer main." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          # As JSON strings, one a line: a file name may hold a newline, and printed
+          # raw it would read as two names, or as none.
+          files=$(gh api "repos/$REPO/pulls/$PR/files" --paginate --jq '.[].filename | @json')
+          blocked=""
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            if ! is_allowed "$f"; then
+              blocked="$blocked$f"$'\n'
+            fi
+          done <<< "$files"
+
+          head=$(gh api "repos/$REPO/pulls/$PR" --jq '.head.sha + " " + .base.ref')
+          if [ "$head" != "$HEAD_SHA main" ]; then
+            echo "Not decided here: the head moved while its files were read, so the newer run decides, or the base is no longer main." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
           if [ -n "$blocked" ]; then
+            disarm
             {
               echo "Not enabled. This pull request changes files outside the list itself:"
               echo
@@ -103,10 +148,12 @@ jobs:
 
           case ",$LABELS," in
             *,no-auto-merge,*)
+              disarm
               echo "Not enabled: the \`no-auto-merge\` label is set." >> "$GITHUB_STEP_SUMMARY"
               exit 0
               ;;
             *,maintainer-override,*)
+              disarm
               {
                 echo "Not enabled: the \`maintainer-override\` label is set."
                 echo
@@ -117,6 +164,8 @@ jobs:
               ;;
           esac
 
+          # No disarm here: issue-to-pr.yml and tidy.yml arm their own bot pull
+          # requests, whose author never stars, and GitHub has no unstar event.
           if ! python scripts/star_check.py --starred "$AUTHOR"; then
             {
               echo "Not enabled: @$AUTHOR has not starred the repository (\`missing-star\`)."
@@ -126,7 +175,8 @@ jobs:
             exit 0
           fi
 
-          gh pr merge "$PR" --repo "$REPO" --auto --squash
+          # pinned: GitHub refuses to arm it if the head is no longer the checked one
+          gh pr merge "$PR" --repo "$REPO" --auto --squash --match-head-commit "$HEAD_SHA"
 
           {
             echo "Enabled. @$AUTHOR has starred and this pull request only touches list"

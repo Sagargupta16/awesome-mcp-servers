@@ -22,6 +22,17 @@ def is_valid_ref(ref: str) -> bool:
     return bool(REF_RE.match(ref))
 
 
+def fork_point(ref: str) -> str | None:
+    """The commit where HEAD and `ref` part ways, or None when git finds none."""
+    proc = subprocess.run(
+        ["git", "merge-base", ref, "HEAD"],
+        capture_output=True,
+        check=False,
+        shell=False,
+    )
+    return proc.stdout.decode("ascii").strip() if proc.returncode == 0 else None
+
+
 def show(ref: str, path: str) -> tuple[str | None, str]:
     """Return (contents, error) for `path` at `ref`.
 

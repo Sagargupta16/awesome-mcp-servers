@@ -37,10 +37,10 @@ Server entries are table rows in this exact shape:
 | [Name](URL) | Description | Language |
 ```
 
-You do not need to line up the pipes with the rows around yours. The tables are padded so the list passes [awesome-lint](https://github.com/sindresorhus/awesome-lint), and a bot pads new rows after they land. Every table shares one width per column, set by the widest cell in the whole list, so padding a new row leaves the other rows alone. Only a row wider than every other one widens the tables, and that can leave an open pull request in conflict with `main`; merging `main` into your branch, keeping `main`'s version of the table plus your row, and running `python scripts/validate.py --fix` clears it, or a maintainer can.
+You do not need to line up the pipes with the rows around yours. The tables are padded so the list passes [awesome-lint](https://github.com/sindresorhus/awesome-lint), and a bot pads new rows after they land. Every table has the same fixed column widths, so padding a new row leaves the other rows alone. Please do not re-pad or reformat the tables: it changes every row, puts every other open pull request in conflict, and fails the format check. `python scripts/validate.py --fix` puts the widths back. If your own pull request is in conflict with `main`, merge `main` into your branch and keep `main`'s version of the table plus your row, or leave it to a maintainer.
 
 - **Name** -- the project name, as a user would recognise it. Keep it short.
-- **URL** -- a direct `https://` link to the repository or official project page. No tracking parameters, no redirect shorteners.
+- **URL** -- a direct `https://` link to the repository or official project page. No tracking parameters, no redirect shorteners. Name and link together, written as `[Name](URL)`, take at most 144 characters.
 - **Description** -- what it does, in **80 characters or fewer**. Start with a capital letter. No trailing period. No em-dash or en-dash; write `--` or `-` instead. Describe the function, not the pitch: "Query and optimise PostgreSQL databases" rather than "The ultimate AI-powered database companion".
 - **Language** -- the primary implementation language, one of: `TypeScript`, `JavaScript`, `Python`, `Go`, `Rust`, `Java`, `Kotlin`, `C#`, `C++`, `C`, `Ruby`, `PHP`, `Swift`, `Elixir`, `Scala`, `Dart`, `Lua`, `Shell`, `Zig`, `Multiple` for a polyglot monorepo, `Remote` for a hosted endpoint with no public source (see [hosted servers](#hosted-servers)), or `Built-in` for a server shipped inside another product.
 
@@ -150,17 +150,18 @@ Being new is not a reason to hold back. If you would rather not open a pull requ
 4. Make sure all checks pass:
    - **Validate format** -- structure, ordering, duplicates, description length
    - **Check links** -- every URL resolves
-   - **Submission check** -- licence, maintenance, archived state, real implementation
+   - **Check submitted entries** -- licence, maintenance, archived state, real implementation; it holds any change besides new table rows for a maintainer
 
    On a pull request, **Validate format** only fails on problems your change
    introduces. If `main` already has a bad row, it is listed for the record but
    marked as pre-existing and does not count against you.
-5. **It merges itself once you have starred.** If your pull request only touches `README.md` or `CHANGELOG.md` and you have starred the repository, auto-merge is switched on for you: GitHub squash-merges it the moment every required check passes. No approval, no waiting for a maintainer to be awake. It will not merge while any required check is red, star or not.
+5. **It merges itself once you have starred.** If your pull request only touches `README.md` and you have starred the repository, auto-merge is switched on for you: GitHub squash-merges it the moment every required check passes. No approval, no waiting for a maintainer to be awake. It will not merge while any required check is red, star or not.
 
-A maintainer still reads what lands, and may follow up if a description reads promotionally or it is unclear what the server does. Three things keep a pull request from merging itself:
+A maintainer still reads what lands, and may follow up if a description reads promotionally or it is unclear what the server does. Four things keep a pull request from merging itself:
 
-- **It touches anything beyond the list** -- a workflow, a script, a test, tooling config. Those change what the checks verify, so a person looks first.
+- **It touches anything beyond the list** -- `CHANGELOG.md`, a workflow, a script, a test, tooling config. Those change what the checks verify, so a person looks first.
 - **You have not starred the repository.** A star is required before a pull request merges itself. Without one it waits, marked `missing-star`, and starring releases it: the label comes off and it merges once the checks pass. A maintainer can also merge it by hand. A star never gets an entry past a failing check.
+- **It does anything to `README.md` besides adding table rows.** Changing or removing an entry, a corrected link included, needs a reason that only a person can read, and nothing checks a bullet, a heading or prose. A row whose cells hold a link, HTML or `@` is held too; a plain `<` or `>`, as in `<50ms`, is fine. **Check submitted entries** stays red until a maintainer applies `maintainer-override` and merges it by hand. Reordering rows or changing their padding, as `validate.py --fix` does, is fine.
 - **It carries the `maintainer-override` label**, which bypasses the submission gate. That is a maintainer's judgement call, so whoever applied it merges by hand.
 
 Anyone can also stop auto-merge on a specific pull request by adding the `no-auto-merge` label.
@@ -191,7 +192,7 @@ python scripts/validate.py
 python scripts/validate.py --fix
 ```
 
-`--fix` repairs alphabetical order, table alignment, trailing whitespace, and dashes. Everything else -- an over-long description, a duplicate, an unknown category -- needs a real edit. It will not touch a file that still has merge conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`), because re-padding would mangle the table around them: resolve the conflict first. `validate.py` reports any marker left behind as an error.
+`--fix` repairs alphabetical order, table alignment, a blank line inside a table (GitHub ends the table there and shows the rows after it as plain text), trailing whitespace, and dashes. Everything else -- an over-long description, a duplicate, an unknown category -- needs a real edit. It will not touch a file that still has merge conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`), because re-padding would mangle the table around them: resolve the conflict first. `validate.py` reports any marker left behind as an error.
 
 To preview the submission gate the way CI runs it:
 
@@ -207,7 +208,7 @@ lychee --config lychee.toml README.md CONTRIBUTING.md
 
 ## Updating or removing an entry
 
-**Updating** -- open a pull request and explain what changed. Renames, moved repositories, and corrected descriptions are all welcome, and correcting someone else's entry is a genuinely useful contribution.
+**Updating** -- open a pull request and explain what changed. Renames, moved repositories, and corrected descriptions are all welcome, and correcting someone else's entry is a genuinely useful contribution. A maintainer reads and merges these by hand.
 
 **Removing** -- if a listed server is dead, archived, no longer implements MCP, or has become malicious, open an issue or a pull request that says which and why. Removals need a stated reason: people rely on this list, so entries are not dropped silently.
 

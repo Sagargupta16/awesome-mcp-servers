@@ -131,6 +131,10 @@ CLIENT_SUPPORT = {
 # get more room.
 MAX_DESC = 80
 MAX_BULLET_DESC = 160
+# What every table on the list is padded to: link, description, third column.
+# Fixed on purpose, see align_tables. Changing one re-pads every row, so it puts
+# every open pull request in conflict.
+COLUMN_WIDTHS = (144, MAX_DESC, 17)
 DASHES = {chr(0x2014): "em-dash", chr(0x2013): "en-dash"}
 
 ROW_RE = re.compile(
@@ -379,6 +383,35 @@ def check_table_headers(lines, heading_lines, rep: Report) -> None:
             rep.err(line_no, f"section '{section}' header is {got}, expected {cols}")
 
 
+def check_table_rows(lines, heading_lines, rep: Report) -> None:
+    """Reject a line inside a table that is not an entry row.
+
+    GitHub renders an indented row, a row with no leading pipe and a row of raw
+    HTML as part of the table above it, and none of them parses as an entry, so
+    they reached the list with neither this check nor the submission gate
+    reading them.
+    """
+    for section in TABLE_HEADERS:
+        start = heading_lines.get(section)
+        if start is None:
+            continue
+        header = next(
+            (i for i in range(start, len(lines)) if lines[i].startswith("|")), None
+        )
+        if header is None:
+            continue
+        for i in range(header + 2, len(lines)):
+            line = lines[i].rstrip("\r\n")
+            if not line.strip() or HEADING_RE.match(line):
+                break
+            if not ROW_RE.match(line):
+                rep.err(
+                    i + 1,
+                    f"line in the '{section}' table is not an entry row: "
+                    f"{line.strip()[:80]}",
+                )
+
+
 def check_description(e: Entry, is_bullet: bool, rep: Report) -> None:
     """Length, capitalisation and terminal punctuation for one entry."""
     cap = MAX_BULLET_DESC if is_bullet else MAX_DESC
@@ -417,6 +450,24 @@ def check_entry(e: Entry, section: str, is_bullet: bool, rep: Report) -> None:
     check_description(e, is_bullet, rep)
     if not is_bullet:
         check_third_column(e, section, rep)
+        check_cell_widths(e, rep)
+
+
+def check_cell_widths(e: Entry, rep: Report) -> None:
+    """The two cells no other rule limits must fit the width the tables have."""
+    link = _width(f"[{e.name}]({e.url})")
+    if link > COLUMN_WIDTHS[0]:
+        rep.err(
+            e.line,
+            f"'{e.name}' name and link take {link} characters, max "
+            f"{COLUMN_WIDTHS[0]}; drop tracking parameters or link a shorter page",
+        )
+    if _width(e.third) > COLUMN_WIDTHS[2]:
+        rep.err(
+            e.line,
+            f"'{e.name}' last column is {_width(e.third)} characters, max "
+            f"{COLUMN_WIDTHS[2]}",
+        )
 
 
 def check_entries(entries, rep: Report) -> None:
@@ -547,6 +598,50 @@ def check_conflict_markers(lines, rep: Report) -> None:
             )
 
 
+def split_table_lines(lines) -> list:
+    """Line numbers of blank lines that sit between two table rows.
+
+    A blank line ends a GFM table, so GitHub shows every row after it as plain
+    text with the pipes in it. Nothing else catches this: the rows still parse
+    as entries and awesome-lint reads them as a paragraph. On 2026-12-21 two of
+    them hid the end of Developer Tools and Web Browsing & Scraping.
+    """
+    prose = dict(prose_lines(lines))
+    return [
+        i
+        for i, line in prose.items()
+        if line.strip() == ""
+        and prose.get(i - 1, "").startswith("|")
+        and prose.get(i + 1, "").startswith("|")
+    ]
+
+
+def check_split_tables(lines, rep: Report) -> None:
+    for i in split_table_lines(lines):
+        rep.err(
+            i,
+            "a blank line splits this table, so GitHub shows the rows after it "
+            "as plain text; delete the blank line",
+        )
+
+
+def check_table_widths(lines, rep: Report) -> None:
+    """Reject a re-padded table: it conflicts every other open pull request."""
+    previous = []
+    for i, line in prose_lines(lines):
+        row = _cells(line) if line.startswith("|") else []
+        if previous in TABLE_HEADERS.values() and row:
+            widths = tuple(_width(c) for c in row)
+            if widths != COLUMN_WIDTHS:
+                rep.err(
+                    i,
+                    f"this table's columns are {' / '.join(map(str, widths))} wide, "
+                    f"not {' / '.join(map(str, COLUMN_WIDTHS))}, which re-pads every "
+                    "row and puts every other open pull request in conflict; run --fix",
+                )
+        previous = row
+
+
 def check_whitespace_and_dashes(lines, rep: Report) -> None:
     for i, raw in enumerate(lines, 1):
         line = raw.rstrip("\n")
@@ -608,48 +703,46 @@ def align_tables(lines):
     measures them, and a column's separator colons set how its cells justify.
     Lines inside fenced code blocks are examples, not tables, and stay as written.
 
-    Every table in the file shares one width per column: the widest cell in that
-    column anywhere. With per-table widths a new row only slightly longer than
-    its neighbours re-padded its whole table, and every open pull request adding
-    to that table then conflicted (19 of 31 open on 2026-11-10). The shared width
-    is the widest of 500-odd rows, and descriptions stop at 80, so a new row
-    almost never moves it and padding touches only the rows that need it.
+    The list's own tables are always padded to COLUMN_WIDTHS, and a longer cell
+    sticks out instead of widening its column. A width taken from the contents
+    moves with one row, re-pads every table and puts every open pull request in
+    conflict: per-table widths did it to 19 of 31 on 2026-11-10, and a shared
+    width did it to all 224 on 2026-12-24, when --fix ran over an 85-character
+    description. Any other table is as wide as its own cells.
     """
-    segments, i, in_fence = [], 0, False
+    out, i, in_fence = [], 0, False
     while i < len(lines):
         if lines[i].lstrip().startswith("```"):
             in_fence = not in_fence
         if in_fence or not lines[i].startswith("|"):
-            segments.append(lines[i])
+            out.append(lines[i])
             i += 1
             continue
         block = []
         while i < len(lines) and lines[i].startswith("|"):
             block.append(_cells(lines[i]))
             i += 1
-        segments.append(block)
-    widths = []
-    for block in (s for s in segments if isinstance(s, list)):
-        for row in block:
-            if all(SEPARATOR_CELL_RE.match(c) for c in row):
-                continue
-            widths += [3] * (len(row) - len(widths))
-            for col, cell in enumerate(row):
-                widths[col] = max(widths[col], _width(cell))
-    out = []
-    for segment in segments:
-        if isinstance(segment, list):
-            out.extend(_align_block(segment, widths))
-        else:
-            out.append(segment)
+        out.extend(_align_block(block))
     return out
 
 
-def _align_block(block: list, shared: list) -> list:
-    """Render one table, given as rows of cells, at the file's shared widths."""
+def _table_widths(block: list) -> list:
+    """The column widths one table, given as rows of cells, is padded to."""
+    if block[0] in TABLE_HEADERS.values():
+        return list(COLUMN_WIDTHS)
+    widths = [3] * max(len(row) for row in block)
+    for row in block:
+        if not all(SEPARATOR_CELL_RE.match(c) for c in row):
+            for col, cell in enumerate(row):
+                widths[col] = max(widths[col], _width(cell))
+    return widths
+
+
+def _align_block(block: list) -> list:
+    """Render one table, given as rows of cells, with its pipes lined up."""
     is_separator = [all(SEPARATOR_CELL_RE.match(c) for c in row) for row in block]
     columns = max(len(row) for row in block)
-    widths = (shared + [3] * columns)[:columns]
+    widths = (_table_widths(block) + [3] * columns)[:columns]
     separators = [row for row, sep in zip(block, is_separator) if sep]
     aligns = [_alignment(c) for c in separators[0]] if separators else []
     aligns += ["left"] * (len(widths) - len(aligns))
@@ -665,7 +758,8 @@ def _align_block(block: list, shared: list) -> list:
 
 def fix(lines):
     """Repair the mechanical problems: ordering, alignment, whitespace, dashes."""
-    out = list(lines)
+    split = set(split_table_lines(lines))
+    out = [ln for i, ln in enumerate(lines, 1) if i not in split]
     entries, _, _ = parse(out)
 
     for section, rows in entries.items():
@@ -694,6 +788,9 @@ def run_checks(lines) -> tuple:
     check_structure(lines, order, heading_lines, rep)
     check_toc(lines, heading_lines, rep)
     check_table_headers(lines, heading_lines, rep)
+    check_split_tables(lines, rep)
+    check_table_rows(lines, heading_lines, rep)
+    check_table_widths(lines, rep)
     check_entry_syntax(lines, rep)
     check_entries(entries, rep)
     check_duplicates(entries, rep)

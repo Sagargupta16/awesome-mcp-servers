@@ -12,6 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 import validate
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -270,14 +271,51 @@ def test_align_tables_lines_up_every_pipe():
     assert aligned[1].startswith("| ---")
 
 
-def test_tables_in_one_file_share_column_widths():
-    lines = _lines(
-        "| A | B |\n|---|---|\n| short | x |\n\n| A | B |\n|---|---|\n| a much longer cell | y |"
+def test_a_description_that_is_too_long_widens_no_other_row():
+    """--fix over an 85-character one re-padded 1,548 rows and conflicted all 224
+    open pull requests (#1712, 2026-12-24)."""
+    good = _lines(
+        "| Server | Description | Language |\n"
+        "|---|---|---|\n"
+        "| [Alpha](https://x.dev/a) | Alpha widget | Go |"
+    )
+    base = validate.align_tables(good)
+    long_row = f"| [Zeta](https://x.dev/z) | {'Z' * 85} | Go |\n"
+
+    aligned = validate.align_tables([*good, long_row])
+
+    assert aligned[:-1] == base
+    assert "Z" * 85 in aligned[-1]
+
+
+def test_list_tables_are_padded_to_the_fixed_widths():
+    aligned = validate.align_tables(
+        _lines("| Server | Description | Language |\n|---|---|---|")
     )
 
-    aligned = validate.align_tables(lines)
+    widths = tuple(len(c) for c in validate._cells(aligned[1]))
+    assert widths == validate.COLUMN_WIDTHS
 
-    assert aligned[2].index("x") == aligned[6].index("y")
+
+def test_a_table_padded_to_any_other_width_is_reported():
+    header = "| Server | Description | Language |\n"
+    rep = validate.Report()
+    wide = "| " + " | ".join("-" * w for w in (144, 85, 17)) + " |\n"
+    right = "| " + " | ".join("-" * w for w in validate.COLUMN_WIDTHS) + " |\n"
+
+    validate.check_table_widths([header, right, "\n", header, wide], rep)
+
+    assert len(rep.errors) == 1
+    assert "144 / 85 / 17" in rep.errors[0]
+
+
+def test_a_link_too_long_for_its_column_is_reported():
+    url = "https://x.dev/?utm_source=" + "a" * 130
+    row = f"| [Acme]({url}) | Acme widget API | Go |"
+
+    errors = entry_errors(f"### Security\n\n{row}")
+
+    assert any("tracking parameters" in e for e in errors)
 
 
 def test_a_row_narrower_than_the_widest_changes_no_other_line():
@@ -295,6 +333,23 @@ def test_a_row_narrower_than_the_widest_changes_no_other_line():
     aligned = validate.align_tables(added)
 
     assert [ln for ln in aligned if "Beta" not in ln] == base
+
+
+def test_removing_the_widest_row_changes_no_other_line():
+    """Narrowing a column re-padded 1,300 rows on 2026-12-21."""
+    base = validate.align_tables(
+        _lines(
+            "| Server | Description | Language |\n"
+            "|---|---|---|\n"
+            "| [Alpha](https://x.dev/a) | Alpha widget | Go |\n"
+            "| [Zeta](https://x.dev/zeta-with-a-very-long-path) | Zeta | TypeScript |"
+        )
+    )
+    removed = [ln for ln in base if "Zeta" not in ln]
+
+    aligned = validate.align_tables(removed)
+
+    assert aligned == removed
 
 
 def test_align_tables_keeps_alignment_colons():
@@ -609,3 +664,55 @@ def test_fix_flag_leaves_a_file_with_conflict_markers_unwritten(tmp_path, monkey
     run_fix_flag(readme, monkeypatch)
 
     assert readme.read_text(encoding="utf-8") == CONFLICTED
+
+
+SPLIT_TABLE = (
+    "| Server | Description | Language |\n"
+    "|---|---|---|\n"
+    "| [Alpha](https://x.dev/a) | Alpha widget | Go |\n"
+    "\n"
+    "| [Beta](https://x.dev/b) | Beta widget | Go |\n"
+    "\n"
+    "Prose after the table.\n"
+)
+
+
+def test_a_blank_line_between_table_rows_is_reported():
+    """GitHub shows every row after it as plain text (2026-12-21, two tables)."""
+    rep = validate.Report()
+
+    validate.check_split_tables(SPLIT_TABLE.splitlines(keepends=True), rep)
+
+    assert [e.split(":")[1] for e in rep.errors] == ["4"]
+
+
+def test_fix_removes_a_blank_line_between_table_rows_only():
+    fixed = validate.fix(SPLIT_TABLE.splitlines(keepends=True))
+
+    assert validate.split_table_lines(fixed) == []
+    assert fixed[-2:] == ["\n", "Prose after the table.\n"]
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        " | [x](http://x.test) | Anything | Python |",
+        "[x](http://x.test) | Anything | Python |",
+        '| <a href="http://x.test">x</a> | Anything | Python |',
+    ],
+)
+def test_a_table_line_that_is_not_an_entry_row_is_an_error(row):
+    body = [
+        "## Clients",
+        "",
+        "| Client | Description | MCP Support |",
+        "| --- | --- | --- |",
+        "| [a](https://a.test) | A | Full |",
+        row,
+    ]
+    lines = [f"{line}\n" for line in body]
+    rep = validate.Report()
+
+    validate.check_table_rows(lines, {"Clients": 1}, rep)
+
+    assert len(rep.errors) == 1

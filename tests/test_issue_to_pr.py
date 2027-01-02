@@ -80,6 +80,13 @@ def test_build_row_normalises_the_answers():
     )
 
 
+def test_build_row_takes_a_less_than_sign():
+    fields = issue_to_pr.parse_form(FORM)
+    fields["Description"] = "Local SQLite memory (<50ms search)"
+
+    assert "(<50ms search)" in issue_to_pr.build_row(fields)[1]
+
+
 @pytest.mark.parametrize(
     ("field", "value", "message"),
     [
@@ -87,6 +94,10 @@ def test_build_row_normalises_the_answers():
         ("Repository or project URL", "http://github.com/a/b", "https://"),
         ("Repository or project URL", "https://x.com/a b", "https://"),
         ("Description", "x" * 81, "81 characters"),
+        ("Description", "Runs <b>fast</b>", "plain text"),
+        ("Description", "See <https://evil.test>", "plain text"),
+        ("Description", "Ask @someone", "plain text"),
+        ("Name", "Acme <b>", "plain text"),
         ("Language", "Cobol", "not a language"),
         ("Category", "n/a", "server categories"),
     ],

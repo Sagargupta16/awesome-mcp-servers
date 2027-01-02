@@ -205,12 +205,21 @@ def _files(*names):
     return ([{"filename": n} for n in names], None)
 
 
-def _release_routes(state: str, *files: str) -> dict:
+def _release_routes(
+    state: str, *files: str, labels=(), draft=False, base="main"
+) -> dict:
+    pull = {
+        "mergeable_state": state,
+        "head": {"sha": "abc"},
+        "labels": [{"name": n} for n in labels],
+        "draft": draft,
+        "base": {"ref": base},
+    }
     return {
         ("GET", f"repos/{star_check.REPO}/pulls/7/files"): _files(
             *(files or ("README.md",))
         ),
-        ("GET", f"repos/{star_check.REPO}/pulls/7"): ({"mergeable_state": state}, None),
+        ("GET", f"repos/{star_check.REPO}/pulls/7"): (pull, None),
     }
 
 
@@ -221,7 +230,7 @@ def test_a_held_pull_request_with_pending_checks_gets_auto_merge(fake):
 
     graphql = [payload for m, p, payload in api.calls if p == "graphql"]
     assert len(graphql) == 1
-    assert graphql[0]["variables"] == {"id": "PR_7"}
+    assert graphql[0]["variables"] == {"id": "PR_7", "head": "abc"}
     assert not any(m == "PUT" for m, _ in api.writes())
 
 
@@ -233,7 +242,7 @@ def test_a_held_pull_request_that_can_merge_now_is_merged(fake, state):
     star_check.release(_pr(labels=["missing-star"]), dry_run=False)
 
     assert api.writes() == [("PUT", f"repos/{star_check.REPO}/pulls/7/merge")]
-    assert api.calls[-1][2] == {"merge_method": "squash"}
+    assert api.calls[-1][2] == {"merge_method": "squash", "sha": "abc"}
 
 
 def test_a_pull_request_touching_a_workflow_is_never_released(fake):
@@ -247,7 +256,7 @@ def test_a_pull_request_touching_a_workflow_is_never_released(fake):
 
 @pytest.mark.parametrize("stop", sorted(star_check.STOP_LABELS))
 def test_a_maintainer_stop_label_keeps_a_pull_request_held(fake, stop):
-    api = fake(_release_routes("clean"))
+    api = fake(_release_routes("clean", labels=[stop]))
 
     star_check.release(_pr(labels=[stop]), dry_run=False)
 
@@ -255,7 +264,7 @@ def test_a_maintainer_stop_label_keeps_a_pull_request_held(fake, stop):
 
 
 def test_a_draft_is_never_released(fake):
-    api = fake(_release_routes("clean"))
+    api = fake(_release_routes("clean", draft=True))
 
     star_check.release(_pr() | {"draft": True}, dry_run=False)
 
@@ -328,7 +337,7 @@ def _held_routes(*files: str, heads=("abc",)) -> dict:
 
     def pull(_path):
         last[0] = next(seen, last[0])
-        return {"head": {"sha": last[0]}, "labels": [], "draft": False}, None
+        return {"head": {"sha": last[0]}, "base": {"ref": "main"}}, None
 
     runs = [
         {"id": 11, "name": "Lint", "event": "pull_request", "head_sha": "abc"},
@@ -403,7 +412,7 @@ def _failed_routes(*files: str, attempt: int = 1) -> dict:
     ]
     return {
         ("GET", f"repos/{star_check.REPO}/pulls/7"): (
-            {"head": {"sha": "abc"}, "labels": [], "draft": False},
+            {"head": {"sha": "abc"}, "base": {"ref": "main"}},
             None,
         ),
         ("GET", f"repos/{star_check.REPO}/pulls/7/files"): _files(
@@ -443,6 +452,39 @@ def test_a_failed_check_on_a_workflow_change_is_never_retried(fake):
     assert api.writes() == []
 
 
+@pytest.mark.parametrize("act", ["release", "approve_held", "retry_failed"])
+def test_a_pull_request_to_another_branch_is_left_alone(fake, act):
+    """Only main has required checks, so a merge elsewhere would pass none."""
+    failed = {
+        "id": 21,
+        "event": "pull_request",
+        "head_sha": "abc",
+        "run_attempt": 1,
+    }
+    runs = {
+        ("GET", f"repos/{star_check.REPO}/actions/runs?"): (
+            {"workflow_runs": [failed]},
+            None,
+        )
+    }
+    api = fake(runs | _release_routes("clean", base="submission/issue-1"))
+
+    getattr(star_check, act)(_pr(), dry_run=False)
+
+    assert api.writes() == []
+
+
+def test_a_pull_request_moved_off_main_during_the_file_check_is_left(fake):
+    bases = iter(["main", "other"])
+
+    def pull(_path):
+        return {"head": {"sha": "abc"}, "base": {"ref": next(bases)}}, None
+
+    fake(_release_routes("clean") | {("GET", f"repos/{star_check.REPO}/pulls/7"): pull})
+
+    assert star_check.checked_head(_pr()) is None
+
+
 def test_dry_run_writes_nothing(fake):
     api = fake({STARGAZERS: ([], None)})
 
@@ -460,3 +502,58 @@ def test_starred_probe_exit_code(fake, monkeypatch, stars, code):
     monkeypatch.setattr("sys.argv", ["star_check.py", "--starred", "fan"])
 
     assert star_check.main() == code
+
+
+# --- more than one page of open pull requests --------------------------------------
+
+
+def _two_pages(path: str):
+    """100 pull requests on page 1, one older one by `early` on page 2."""
+    if path.endswith("&page=2"):
+        return [_pr("early", labels=[star_check.LABEL])], None
+    return [_pr("other", number=n) for n in range(200, 100, -1)], None
+
+
+OPEN_LIST = ("GET", f"repos/{star_check.REPO}/pulls?state=open")
+
+
+def test_every_page_of_open_pull_requests_is_read(fake):
+    """The sweep saw the newest 100 of 245 open pull requests (2026-12-22)."""
+    fake({OPEN_LIST: _two_pages})
+
+    prs = star_check.open_prs()
+
+    assert len(prs) == 101
+    assert prs[-1]["number"] == 7
+
+
+def test_a_star_reaches_a_pull_request_past_the_first_page(fake):
+    pull = f"repos/{star_check.REPO}/pulls/7"
+    api = fake(
+        {
+            OPEN_LIST: _two_pages,
+            NO_COMMENTS: ([], None),
+            ("GET", f"{pull}/files"): ([{"filename": "README.md"}], None),
+            ("GET", pull): (
+                {
+                    "mergeable_state": "clean",
+                    "head": {"sha": "abc"},
+                    "base": {"ref": "main"},
+                },
+                None,
+            ),
+        }
+    )
+
+    star_check.on_star("early", dry_run=False)
+
+    label = f"repos/{star_check.REPO}/issues/7/labels/{star_check.LABEL}"
+    assert api.writes() == [("DELETE", label), ("PUT", f"{pull}/merge")]
+
+
+def test_a_label_already_there_is_not_added_again(fake):
+    api = fake({NO_COMMENTS: ([], None)})
+
+    star_check.flag(_pr(labels=[star_check.LABEL]), dry_run=False)
+
+    assert not [p for _, p in api.writes() if p.endswith("/labels")]
