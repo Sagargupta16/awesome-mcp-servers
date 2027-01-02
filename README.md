@@ -1644,6 +1644,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 | [Xiaohongshu MCP](https://github.com/xpzouying/xiaohongshu-mcp)                                                                                  | Access RedNote (Xiaohongshu) data for AI assistants via MCP                      | Go                |
 | [Xquik MCP](https://github.com/Xquik-dev/x-twitter-scraper)                                                                                      | X/Twitter search, profile tweets, posting, and media tools                       | TypeScript        |
 | [XTikAPI](https://github.com/xtikapi/xtikapi)                                                                                                    | Public social data from 21 platforms (Douyin, Xiaohongshu, TikTok, YouTube, X)   | TypeScript        |
+| [ZeroCharge Apify MCP](https://github.com/zerocharge-labs/zerocharge-apify-mcp)                                                                  | 5 zero-proxy, $0-on-empty tools: B2B leads, email MX, ATS jobs, App Store, News    | JavaScript        |
 
 ### Media & Entertainment
 
