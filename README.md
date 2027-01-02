@@ -423,6 +423,7 @@ An MCP server runs as a trusted extension of your assistant, with your files and
 
 | Server                                                                                                                                           | Description                                                                      | Language          |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ----------------- |
+| [MachineTranslation.com MCP by Tomedes](https://github.com/Tomedes-Org/machinetranslation.com-mcp) | Translate text with Tomedes SMART multi-model consensus translation | Remote |
 | [AI Lawyer](https://ailawyer.pro/docs/use-ai-lawyer-in-claude-and-chatgpt)                                                                       | Search case files, draft agreements and export them to Word or PDF               | Remote            |
 | [AI Tasker](https://ai-tasker.theboomer.dev)                                                                                                     | Hosted task, workspace, and agent coordination for AI teams                      | Remote            |
 | [AIAgentCycle](https://github.com/aiagentcycle/aiagentcycle-mcp)                                                                                 | Read-only AIAgentCycle company knowledge, services, prices and integrations      | Python            |
